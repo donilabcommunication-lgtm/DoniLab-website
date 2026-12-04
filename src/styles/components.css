@@ -18,7 +18,7 @@ body.on-dark .site-header:not(.is-scrolled) .menu a[aria-current] { color: #fff;
 
 .menu { display: flex; gap: 2px; margin-left: auto; }
 .menu a { position: relative; display: block; padding: 10px 13px; border-radius: 14px; font-size: 15px; font-weight: 500; color: var(--slate); overflow: hidden; transition: color .25s; }
-.menu a .roll-mask { display: block; overflow: hidden; line-height: 1.5; }
+.menu a .roll-mask { display: block; overflow: hidden; line-height: 1.5; white-space: nowrap; }
 .menu a .roll { display: block; position: relative; transition: transform .45s var(--ease-out); }
 .menu a .roll::after { content: attr(data-text); position: absolute; left: 0; top: 100%; }
 .menu a:hover .roll { transform: translateY(-100%); }

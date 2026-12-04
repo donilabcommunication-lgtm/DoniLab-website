@@ -250,7 +250,7 @@
 .carousel .story-card.is-cta .btn::before { background: var(--blue); }
 .carousel-progress { height: 6px; margin-top: 28px; border-radius: 3px; background: var(--mist); overflow: hidden; }
 .carousel-progress span { display: block; height: 100%; width: 25%; border-radius: 3px; background: var(--blue); transform-origin: left; }
-.reports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.reports { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .report { position: relative; display: flex; flex-direction: column; padding: 30px; border-radius: 30px; background: #fff; transition: transform .5s var(--ease-out), background .35s, color .35s; }
 .report:hover { transform: translateY(-8px); background: var(--blue); color: #fff; }
 .report .ai { width: 60px; height: 60px; margin-bottom: 28px; }

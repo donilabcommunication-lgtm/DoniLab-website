@@ -254,11 +254,10 @@ export const FAQ = [
   ['Le DoniFab est-il ouvert à tous ?', 'Le fablab accueille les porteurs de projets, seuls ou en équipe, pour prototyper, tester et fabriquer avec l’appui de notre équipe.'],
 ];
 
-// Couvertures des rapports publiés sur donilab.ml
+// Couvertures des rapports publiés sur donilab.ml (la fiche 2018 du site reprend la couverture 2019)
 export const REPORTS = [
   { year: '2024', cover: DL + '1744127503119.jpg' },
   { year: '2023', cover: DL + '1737731112002.jpg' },
   { year: '2022', cover: DL + '1737731206799.jpg' },
   { year: '2019', cover: DL + '1737559396271.png' },
-  { year: '2018', cover: DL + '1737047090070.png' },
 ];
