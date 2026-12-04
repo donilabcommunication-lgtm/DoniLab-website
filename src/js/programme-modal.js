@@ -10,7 +10,6 @@ import { REDUCED, lenis } from './motion.js';
 const BY_SLUG = new Map(PROGRAMMES.map((p, i) => [p.slug, i]));
 let dlg, current = -1, opener = null, busy = false, baseTitle = document.title;
 
-const pad = (n) => String(n).padStart(2, '0');
 const FACTS = [
   ['partners', 'Partenaires', 'handshake'],
   ['zones', 'Zones d’intervention', 'pin'],
@@ -27,7 +26,6 @@ function template(p, i) {
       ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="">` : `<span class="pm-hero-icon">${icon('pin')}</span>`}
       <div class="pm-hero-top">
         <span class="pm-tag">${esc(p.cat)}</span>
-        <span class="pm-count">Fiche programme · ${pad(i + 1)} / ${pad(PROGRAMMES.length)}</span>
       </div>
       ${p.logo ? `<span class="pm-logo"><img src="img/${p.logo}.jpg" alt="${esc(p.name)}"></span>` : ''}
     </div>
@@ -130,7 +128,7 @@ function animateIn(dir = 0) {
   if (!dir) tl.fromTo(dlg.querySelector('.pm-hero-img, .pm-hero-icon'), { scale: 1.25 }, { scale: 1, duration: 1.6 }, 0);
   tl.fromTo(c.querySelector('.pm-title'), { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1 }, .1)
     .fromTo(c.querySelectorAll('.pm-meta, .pm-fig, .pm-sec, .pm-side > *, .pm-step'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .05 }, .18)
-    .fromTo(c.querySelectorAll('.pm-tag, .pm-count, .pm-logo'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06 }, .2);
+    .fromTo(c.querySelectorAll('.pm-tag, .pm-logo'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06 }, .2);
   return tl;
 }
 

@@ -7,7 +7,6 @@ const $ = (s) => document.querySelector(s);
 export function render() {
   $('#hub-list').innerHTML = HUBS.map((h, i) => `
     <button type="button" class="hub-item" role="listitem" data-i="${i}" aria-pressed="false">
-      <span class="hub-pin">${String(i + 1).padStart(2, '0')}</span>
       <span><b>${esc(h.name)}</b><small>${esc(h.role)}</small></span>
       ${h.isNew ? '<span class="hub-new">Nouveau</span>' : ''}
     </button>`).join('');

@@ -11,7 +11,6 @@ export function render() {
   $('#expertise-steps').innerHTML = EXPERTISES.map((x, i) => `
     <article class="exp-step" id="${x.id}" data-i="${i}">
       <span class="icon-box">${icon(x.icon)}</span>
-      <p class="num">0${i + 1}</p>
       <h2 class="split">${esc(x.title)}</h2>
       <p class="who">Pour <b>${esc(x.who)}</b></p>
       <p class="lead">${esc(x.text)}</p>

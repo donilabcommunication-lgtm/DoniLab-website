@@ -10,7 +10,7 @@ export function render() {
   $('#home-figures').innerHTML = FIGURES.map((f) => figureItem(f)).join('');
   $('#home-expertises').innerHTML = EXPERTISES.map((x, i) => `
     <a class="card exp-card" href="expertise.html#${x.id}" data-tilt>
-      <div class="top"><span class="icon-box">${icon(x.icon)}</span><span class="num">0${i + 1}</span></div>
+      <div class="top"><span class="icon-box">${icon(x.icon)}</span></div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.text.split('.')[0])}.</p>
       <span class="link-arrow">Découvrir ${arrow()}</span>
