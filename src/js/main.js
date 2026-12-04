@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initMotion, REDUCED } from './motion.js';
 import { initUi } from './ui.js';
 import { initProgrammeModal } from './programme-modal.js';
+import { initIconHover } from './icon-hover.js';
 
 gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('js');
@@ -32,7 +33,8 @@ async function boot() {
   const motion = initMotion(); // 3. animations au défilement
   mod.init?.({ gsap, ScrollTrigger, reduced: REDUCED, motion }); // 4. interactions propres à la page
 
-  initProgrammeModal();      // 5. fiches programmes en pop-up (#slug)
+  initIconHover();           // 5. icônes animées au survol seulement
+  initProgrammeModal();      // 6. fiches programmes en pop-up (#slug)
 
   ScrollTrigger.refresh();
   window.addEventListener('load', () => ScrollTrigger.refresh());

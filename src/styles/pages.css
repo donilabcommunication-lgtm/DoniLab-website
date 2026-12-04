@@ -125,7 +125,7 @@
 .label-year { position: absolute; bottom: 10%; padding: 9px 20px; border-radius: 20px; background: var(--lime); color: #fff; font: 600 13px var(--font-body); }
 .label-grid h2 { margin-bottom: 18px; }
 .criteria { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.criteria li { display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 22px; background: rgba(255, 255, 255, .1); font: 700 19px var(--font-title); transition: background .3s, transform .4s var(--ease-out); }
+.criteria li { display: flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 22px; background: rgba(255, 255, 255, .1); font: 700 19px var(--font-title); transition: background .3s, transform .4s var(--ease-out); }
 .criteria li:hover { background: rgba(255, 255, 255, .18); transform: translateY(-4px); }
 .criteria .ai { width: 36px; height: 36px; }
 
@@ -180,7 +180,7 @@
 .prog-photo { position: relative; height: 230px; margin: 8px; border-radius: 24px; overflow: hidden; background: var(--navy); }
 .prog-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
 .prog:hover .prog-photo img { transform: scale(1.08); }
-.prog-photo .prog-icon { position: absolute; inset: 0; display: grid; place-items: center; }
+.prog-photo .prog-icon { position: absolute; inset: 0; display: grid; place-items: center; background: var(--mist); }
 .prog-photo .prog-icon .ai { width: 110px; height: 110px; }
 .prog-tag { position: absolute; left: 14px; top: 14px; padding: 6px 14px; border-radius: 16px; background: #fff; color: var(--blue); font: 600 12px var(--font-body); }
 .prog-logo { position: absolute; left: 14px; bottom: 14px; height: 58px; padding: 6px 12px; border-radius: 16px; background: #fff; display: grid; place-items: center; transform: translateY(10px); transition: transform .5s var(--ease-out); }
@@ -201,7 +201,7 @@
 .hub-item { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 18px 14px 14px; border: 0; border-radius: 22px; background: var(--navy-2); color: #fff; text-align: left; cursor: pointer; transition: background .35s, transform .5s var(--ease-out); }
 .hub-item:hover { transform: translateX(8px); }
 .hub-item.is-on { background: var(--blue); }
-.hub-item .hub-pin { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); }
+.hub-item .hub-pin { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; background: rgba(255, 255, 255, .08); font: 700 20px var(--font-title); color: #fff; }
 .hub-item .hub-pin .ai { width: 34px; height: 34px; }
 .hub-item b { display: block; font: 700 21px/1.1 var(--font-title); }
 .hub-item small { font-size: 13px; color: var(--sky); }

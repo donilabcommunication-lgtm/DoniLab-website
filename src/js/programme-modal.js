@@ -24,7 +24,7 @@ function template(p, i) {
   const facts = FACTS.filter(([k]) => p.facts?.[k]);
   return `
     <div class="pm-hero">
-      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="">` : `<span class="pm-hero-icon">${icon('pin', 'light')}</span>`}
+      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="">` : `<span class="pm-hero-icon">${icon('pin')}</span>`}
       <div class="pm-hero-top">
         <span class="pm-tag">${esc(p.cat)}</span>
         <span class="pm-count">Fiche programme · ${pad(i + 1)} / ${pad(PROGRAMMES.length)}</span>
@@ -56,7 +56,7 @@ function template(p, i) {
               <p>${esc(p.target)}</p>
             </div>
             <div class="pm-card is-blue">
-              <p class="eyebrow">${icon('accel', 'light')}Impact</p>
+              <p class="eyebrow">Impact</p>
               <p>${esc(p.impact)}</p>
             </div>
           </section>
@@ -65,12 +65,12 @@ function template(p, i) {
         <aside class="pm-side">
           <p class="pm-side-title">En bref</p>
           <dl>
-            <div><dt>${icon('people')}Thématique</dt><dd>${esc(p.cat)}</dd></div>
-            ${facts.map(([k, label, ic]) => `<div><dt>${icon(ic)}${label}</dt><dd>${esc(p.facts[k])}</dd></div>`).join('')}
-            ${p.facts?.slogan ? `<div><dt>${icon('star')}Signature</dt><dd>${esc(p.facts.slogan)}</dd></div>` : ''}
+            <div><dt>Thématique</dt><dd>${esc(p.cat)}</dd></div>
+            ${facts.map(([k, label, ic]) => `<div><dt>${label}</dt><dd>${esc(p.facts[k])}</dd></div>`).join('')}
+            ${p.facts?.slogan ? `<div><dt>Signature</dt><dd>${esc(p.facts.slogan)}</dd></div>` : ''}
           </dl>
           <a class="btn btn-lime btn-sm pm-cta" href="contact.html#formulaire">Candidater ou nous écrire <span class="ar">${ARROW}</span></a>
-          <button type="button" class="pm-share" data-pm-share>${icon('megaphone')}<span>Copier le lien de la fiche</span></button>
+          <button type="button" class="pm-share" data-pm-share><span>Copier le lien de la fiche</span></button>
         </aside>
       </div>
 

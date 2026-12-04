@@ -14,7 +14,7 @@ export function render() {
   $('#programmes').innerHTML = PROGRAMMES.map((p) => `
     <article class="prog" data-cat="${esc(p.cat)}" data-tilt data-cursor="Voir la fiche">
       <div class="prog-photo">
-        ${p.photo ? `<img src="img/${p.photo}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="prog-icon">${icon('pin', 'light')}</span>`}
+        ${p.photo ? `<img src="img/${p.photo}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="prog-icon">${icon('pin')}</span>`}
         <span class="prog-tag">${esc(p.cat)}</span>
         ${p.logo ? `<span class="prog-logo"><img src="img/${p.logo}.jpg" alt=""></span>` : ''}
       </div>

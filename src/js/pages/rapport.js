@@ -5,7 +5,7 @@ import { magnetic } from '../ui.js';
 const $ = (s) => document.querySelector(s);
 
 export function render() {
-  $('#impact-panel').innerHTML = FIGURES.map((f) => figureItem(f, 'light')).join('');
+  $('#impact-panel').innerHTML = FIGURES.map((f) => figureItem(f, null, false)).join('');
   $('#changes').innerHTML = CHANGES.map(([ic, t, p]) => `<div class="card"><span class="icon-box">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
   $('#carousel').innerHTML = ENTREPRENEURS.map(storyCard).join('') + storyCta();
   $('#reports').innerHTML = REPORTS.map((y) => `

@@ -119,13 +119,9 @@ function reveals() {
     const items = [...group.children];
     if (!items.length) return;
     enter(items, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08 }, group, 'top 86%');
-    // Les icônes « éclosent » juste après leur carte
-    const icons = $$('.ai', group);
-    if (icons.length) enter(icons, { scale: .4, rotate: -25, opacity: 0, duration: .9, ease: 'back.out(2)', stagger: .08, delay: .25 }, group, 'top 86%');
   });
 
-  // Icônes des sur-titres
-  $$('.eyebrow .ai').forEach((ic) => enter(ic, { scale: 0, rotate: -90, duration: .9, ease: 'back.out(2.2)' }, ic, 'top 92%'));
+  // Les icônes restent immobiles : elles ne s'animent qu'au survol (voir icons.css)
 }
 
 // Apparition unique au défilement. Les transitions CSS sont coupées pendant

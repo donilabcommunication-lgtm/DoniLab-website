@@ -5,9 +5,9 @@ export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 export const initials = (s) => s.split(/\s+/).filter((w) => w.length > 1).slice(0, 2).map((w) => w[0]).join('');
 export const arrow = () => `<span class="ar">${ARROW}</span>`;
 
-export const figureItem = (f, tone) => `
+export const figureItem = (f, tone, withIcon = true) => `
   <div class="figure">
-    ${icon(f.icon, tone)}
+    ${withIcon ? icon(f.icon, tone) : ''}
     <div><b data-count="${f.value}" data-dec="${f.dec}" data-suffix="${esc(f.suffix)}">${esc(String(f.value).replace('.', ','))}${esc(f.suffix)}</b><small>${esc(f.label)}</small></div>
   </div>`;
 
@@ -23,7 +23,6 @@ export const storyCard = (e) => `
 
 export const storyCta = () => `
   <article class="story-card is-cta">
-    ${icon('rocket')}
     <h3>Votre histoire, la prochaine ?</h3>
     <p>Rejoignez une prochaine cohorte et faites grandir votre entreprise avec Donilab.</p>
     <a class="btn btn-sm magnetic" href="contact.html#formulaire">Candidater ${arrow()}</a>
