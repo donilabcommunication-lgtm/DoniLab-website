@@ -13,7 +13,7 @@ export const figureItem = (f, tone, withIcon = true) => `
 
 export const storyCard = (e) => `
   <article class="story-card">
-    <div class="story-top tone-${e.color}"><b>${esc(initials(e.company))}</b><span>${esc(e.sector)}</span></div>
+    <div class="story-top tone-${e.color}${e.photo ? ' has-photo' : ''}">${e.photo ? `<img src="${e.photo}" alt="" loading="lazy" decoding="async">` : `<b>${esc(initials(e.company))}</b>`}<span>${esc(e.sector)}</span></div>
     <div class="story-body">
       <h3>${esc(e.company)}</h3>
       <p class="who">${esc(e.name)} · ${esc(e.place)}</p>

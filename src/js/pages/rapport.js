@@ -8,10 +8,10 @@ export function render() {
   $('#impact-panel').innerHTML = FIGURES.map((f) => figureItem(f, null, false)).join('');
   $('#changes').innerHTML = CHANGES.map(([ic, t, p]) => `<div class="card"><span class="icon-box">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
   $('#carousel').innerHTML = ENTREPRENEURS.map(storyCard).join('') + storyCta();
-  $('#reports').innerHTML = REPORTS.map((y) => `
+  $('#reports').innerHTML = REPORTS.map((r) => `
     <a class="report" href="#" data-cursor="PDF">
-      ${icon('doc')}
-      <h3>Rapport d’activité ${y}</h3>
+      <span class="report-cover"><img src="${r.cover}" alt="Couverture du rapport d’activité ${r.year}" loading="lazy" decoding="async"></span>
+      <h3>Rapport d’activité ${r.year}</h3>
       <span class="dl">Télécharger le PDF <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2v9M3 7l4 4 4-4"/></svg></span>
     </a>`).join('');
 }

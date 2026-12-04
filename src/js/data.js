@@ -10,24 +10,33 @@ export const FIGURES = [
   { icon: 'coins', value: 1.15, dec: 2, suffix: ' Md', label: 'FCFA mobilisés pour les entreprises' },
 ];
 
+// Photos hébergées sur le site actuel de Donilab (donilab.ml)
+export const DL = 'https://api.donilab.ml/uploads/';
+export const PHOTOS = {
+  hero: DL + '1736996016966.jpg',      // espace de coworking Donilab
+  group: DL + '1737047477466.jpg',     // jeunes entrepreneurs
+  handshake: DL + '1738062937762.jpg', // partenariat
+};
+
+// [nom, poste, photo]
 export const TEAM = [
-  ['Tidiane Ball', 'Directeur'],
-  ['Adama Aliou Maiga', 'Informaticien'],
-  ['Zancho Madeleine Dembélé', 'Chargée des ressources humaines'],
-  ['Issa Koné', 'Responsable administratif et financier'],
-  ['Dienebou Keita', 'Responsable communication'],
-  ['Hawa Traoré', 'Chargée des programmes'],
-  ['Wé Diarra', 'Responsable suivi-évaluation'],
-  ['Djrilla Maiga', 'Photographe et réalisateur'],
-  ['Idrissa Sylla', 'Graphiste'],
-  ['Kadidiatou Sissoko', 'Assistante comptable'],
-  ['Ousmane Serry', 'Chargé d’accompagnement'],
-  ['Djenebou Diabaté', 'Assistante de projet'],
-  ['Esaïe Diallo', 'Assistant chargé d’accompagnement'],
-  ['N’Daga Jean Luc Koné', 'Chargé d’accompagnement'],
-  ['Sidiki Diarra', 'Chargé d’accompagnement'],
-  ['Amara Koné', 'Comptable'],
-  ['Kadiatou Diarra', 'Chargée d’accompagnement'],
+  ['Tidiane Ball', 'Directeur', DL + '1737457699937.jpg'],
+  ['Adama Aliou Maiga', 'Informaticien', DL + '1742201409671.jpg'],
+  ['Zancho Madeleine Dembélé', 'Chargée des ressources humaines', DL + '1737458082016.jpg'],
+  ['Issa Koné', 'Responsable administratif et financier', DL + '1742201558120.jpg'],
+  ['Dienebou Keita', 'Responsable communication', DL + '1737460393308.jpg'],
+  ['Hawa Traoré', 'Chargée des programmes', DL + '1737460669011.jpg'],
+  ['Wé Diarra', 'Responsable suivi-évaluation', DL + '1737460761727.jpg'],
+  ['Djrilla Maiga', 'Photographe et réalisateur', DL + '1742201442764.jpg'],
+  ['Idrissa Sylla', 'Graphiste', DL + '1742201476685.jpg'],
+  ['Kadidiatou Sissoko', 'Assistante comptable', DL + '1742201633669.jpg'],
+  ['Ousmane Serry', 'Chargé d’accompagnement', DL + '1742201673937.jpg'],
+  ['Djenebou Diabaté', 'Assistante de projet', DL + '1737548505573.jpg'],
+  ['Esaïe Diallo', 'Assistant chargé d’accompagnement', DL + '1737548792960.jpg'],
+  ['N’Daga Jean Luc Koné', 'Chargé d’accompagnement', DL + '1737548869887.jpg'],
+  ['Sidiki Diarra', 'Chargé d’accompagnement', DL + '1737548949114.jpg'],
+  ['Amara Koné', 'Comptable', DL + '1742201973441.jpg'],
+  ['Kadiatou Diarra', 'Chargée d’accompagnement', DL + '1742202773010.jpg'],
 ];
 
 export const EXPERTISES = [
@@ -204,14 +213,15 @@ export const CHANGES = [
   ['people', 'Confiance et leadership', 'Prise de parole, gestion du stress, posture d’entrepreneur : l’accompagnement transforme aussi la personne.'],
 ];
 
+// photo : image d'illustration (Unsplash), à remplacer par une vraie photo de l'entrepreneur
 export const ENTREPRENEURS = [
-  { company: 'Kone Agroécologique', name: 'Mariétou KONE', place: 'Zégoua, Sikasso', sector: 'Agriculture durable', wins: ['Formalisation de l’entreprise lancée', 'Ventes en hausse grâce à une production planifiée'], color: 'lime' },
-  { company: 'Fini Sô', name: 'Fatoumata Titai DIARRA', place: 'Korofina, Bamako', sector: 'Transformation du fonio', wins: ['Chiffre d’affaires en hausse, coûts maîtrisés', 'Plus de visibilité sur les réseaux sociaux'], color: 'blue' },
-  { company: 'Agri Sam', name: 'Aboubacar Sidiki DRAMÉ', place: 'Sébougou, Ségou', sector: 'Embouche bovine', wins: ['Plan d’affaires structuré', 'Réseau commercial élargi'], color: 'navy' },
-  { company: 'Natu Agro', name: 'Kadidia BALLO dite Tindiè', place: 'Ségou', sector: 'Chips de pommes de terre', wins: ['Modèle d’affaires clarifié', 'Une page Facebook pro qui fait vendre'], color: 'lime' },
-  { company: 'An Ka', name: 'Rokia Siaka KANTÉ', place: 'Hamadaye, Sikasso', sector: 'Farine enrichie', wins: ['5 nouveaux points de vente', 'Lauréate « Her Progress Story » d’UBA'], color: 'blue' },
-  { company: 'Mira Délice', name: 'Mariam SANOGO', place: 'Macourani, Sikasso', sector: 'Agroalimentaire', wins: ['Entreprise formalisée', 'Présente dans 5 points de vente'], color: 'navy' },
-  { company: 'Ferme Agro Amala', name: 'Cheick Amad Amala DOUMBIA', place: 'Pelengana, Ségou', sector: 'Agriculture et élevage', wins: ['RCCM et compte bancaire obtenus', 'Gestion comptable tracée'], color: 'lime' },
+  { photo: 'https://images.unsplash.com/photo-1509100194014-d49809396daa?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Kone Agroécologique', name: 'Mariétou KONE', place: 'Zégoua, Sikasso', sector: 'Agriculture durable', wins: ['Formalisation de l’entreprise lancée', 'Ventes en hausse grâce à une production planifiée'], color: 'lime' },
+  { photo: 'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Fini Sô', name: 'Fatoumata Titai DIARRA', place: 'Korofina, Bamako', sector: 'Transformation du fonio', wins: ['Chiffre d’affaires en hausse, coûts maîtrisés', 'Plus de visibilité sur les réseaux sociaux'], color: 'blue' },
+  { photo: 'https://images.unsplash.com/photo-1607240204413-e51a4afa6f12?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Agri Sam', name: 'Aboubacar Sidiki DRAMÉ', place: 'Sébougou, Ségou', sector: 'Embouche bovine', wins: ['Plan d’affaires structuré', 'Réseau commercial élargi'], color: 'navy' },
+  { photo: 'https://images.unsplash.com/photo-1611432579402-7037e3e2c1e4?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Natu Agro', name: 'Kadidia BALLO dite Tindiè', place: 'Ségou', sector: 'Chips de pommes de terre', wins: ['Modèle d’affaires clarifié', 'Une page Facebook pro qui fait vendre'], color: 'lime' },
+  { photo: 'https://images.unsplash.com/photo-1573496799515-eebbb63814f2?w=640&h=520&fit=crop&crop=faces&q=75', company: 'An Ka', name: 'Rokia Siaka KANTÉ', place: 'Hamadaye, Sikasso', sector: 'Farine enrichie', wins: ['5 nouveaux points de vente', 'Lauréate « Her Progress Story » d’UBA'], color: 'blue' },
+  { photo: 'https://images.unsplash.com/photo-1563132337-f159f484226c?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Mira Délice', name: 'Mariam SANOGO', place: 'Macourani, Sikasso', sector: 'Agroalimentaire', wins: ['Entreprise formalisée', 'Présente dans 5 points de vente'], color: 'navy' },
+  { photo: 'https://images.unsplash.com/photo-1615884764168-3b5d41db1f9f?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Ferme Agro Amala', name: 'Cheick Amad Amala DOUMBIA', place: 'Pelengana, Ségou', sector: 'Agriculture et élevage', wins: ['RCCM et compte bancaire obtenus', 'Gestion comptable tracée'], color: 'lime' },
 ];
 
 export const STORY = {
@@ -244,4 +254,11 @@ export const FAQ = [
   ['Le DoniFab est-il ouvert à tous ?', 'Le fablab accueille les porteurs de projets, seuls ou en équipe, pour prototyper, tester et fabriquer avec l’appui de notre équipe.'],
 ];
 
-export const REPORTS = ['2025', '2024', '2023'];
+// Couvertures des rapports publiés sur donilab.ml
+export const REPORTS = [
+  { year: '2024', cover: DL + '1744127503119.jpg' },
+  { year: '2023', cover: DL + '1737731112002.jpg' },
+  { year: '2022', cover: DL + '1737731206799.jpg' },
+  { year: '2019', cover: DL + '1737559396271.png' },
+  { year: '2018', cover: DL + '1737047090070.png' },
+];
