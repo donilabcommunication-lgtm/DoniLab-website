@@ -2,7 +2,7 @@
 // Ouverture : tout élément avec data-programme="<slug>", ou une adresse en #<slug>
 // (ex. programmes.html#tisal) qui peut être partagée.
 import { gsap } from 'gsap';
-import { PROGRAMMES } from './data.js';
+import { PROGRAMMES, galleryUrl } from './data.js';
 import { icon, ARROW } from './icons.js';
 import { esc } from './render.js';
 import { REDUCED, lenis } from './motion.js';
@@ -16,6 +16,23 @@ const FACTS = [
   ['duration', 'Durée', 'clock'],
   ['budget', 'Budget', 'coins'],
 ];
+
+// Galerie : la photo du programme, puis les photos de p.gallery
+const photos = (p) => [
+  ...(p.photo ? [{ full: `img/${p.photo}.jpg`, thumb: `img/${p.photo}.jpg` }] : []),
+  ...(p.gallery || []).map((g) => ({ full: galleryUrl(g, 1600), thumb: galleryUrl(g, 700) })),
+];
+function gallery(p) {
+  const list = photos(p);
+  if (!list.length) return '';
+  return `
+      <section class="pm-gallery" aria-label="Galerie photos">
+        <p class="eyebrow">${icon('star')}Galerie</p>
+        <div class="pm-gal-grid">
+          ${list.map((ph, k) => `<button type="button" class="pm-gal-item" data-pm-photo="${k}" aria-label="Agrandir la photo ${k + 1} sur ${list.length}"><img src="${ph.thumb}" alt="" loading="lazy" decoding="async"></button>`).join('')}
+        </div>
+      </section>`;
+}
 
 function template(p, i) {
   const prev = PROGRAMMES[(i - 1 + PROGRAMMES.length) % PROGRAMMES.length];
@@ -72,6 +89,8 @@ function template(p, i) {
         </aside>
       </div>
 
+      ${gallery(p)}
+
       <nav class="pm-nav" aria-label="Autres programmes">
         <button type="button" class="pm-step" data-pm-go="${esc(prev.slug)}"><span class="pm-step-ar is-prev">${ARROW}</span><span><small>Programme précédent</small><b>${esc(prev.name)}</b></span></button>
         <button type="button" class="pm-step is-next" data-pm-go="${esc(next.slug)}"><span><small>Programme suivant</small><b>${esc(next.name)}</b></span><span class="pm-step-ar">${ARROW}</span></button>
@@ -88,11 +107,23 @@ function build() {
     <div class="pm-panel" data-lenis-prevent>
       <button type="button" class="pm-close" data-pm-close aria-label="Fermer la fiche"><span></span><span></span></button>
       <div class="pm-content"></div>
+    </div>
+    <div class="pm-lightbox" hidden>
+      <img class="pm-lb-img" alt="">
+      <button type="button" class="pm-lb-btn is-prev" data-lb="-1" aria-label="Photo précédente"><span class="pm-step-ar is-prev">${ARROW}</span></button>
+      <button type="button" class="pm-lb-btn is-next" data-lb="1" aria-label="Photo suivante"><span class="pm-step-ar">${ARROW}</span></button>
+      <button type="button" class="pm-close pm-lb-close" data-lb-close aria-label="Fermer la photo"><span></span><span></span></button>
+      <p class="pm-lb-count"></p>
     </div>`;
   document.body.append(dlg);
 
-  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (lbOpen()) lbClose(); else close(); });
   dlg.addEventListener('click', (e) => {
+    if (e.target.closest('[data-lb-close]') || e.target.classList.contains('pm-lightbox')) return lbClose();
+    const lbStep = e.target.closest('[data-lb]');
+    if (lbStep) return lbShow(lbIndex + +lbStep.dataset.lb);
+    const ph = e.target.closest('[data-pm-photo]');
+    if (ph) return lbShow(+ph.dataset.pmPhoto, true);
     if (e.target.closest('[data-pm-close]')) return close();
     // Lien vers une autre page : on ferme tout de suite pour laisser voir la transition
     if (e.target.closest('a[href]')) { dlg.close(); document.documentElement.classList.remove('pm-lock'); lenis?.start(); return; }
@@ -107,9 +138,41 @@ function build() {
   });
   dlg.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea')) return;
+    if (lbOpen()) {
+      if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+      if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+      return;
+    }
     if (e.key === 'ArrowRight') swap((current + 1) % PROGRAMMES.length, 1);
     if (e.key === 'ArrowLeft') swap((current - 1 + PROGRAMMES.length) % PROGRAMMES.length, -1);
   });
+}
+
+// Visionneuse plein écran
+let lbIndex = 0;
+const lbOpen = () => dlg && !dlg.querySelector('.pm-lightbox').hidden;
+function lbShow(k, opening) {
+  const list = photos(PROGRAMMES[current]);
+  if (!list.length) return;
+  lbIndex = (k + list.length) % list.length;
+  const box = dlg.querySelector('.pm-lightbox'), img = box.querySelector('.pm-lb-img');
+  box.querySelector('.pm-lb-count').textContent = PROGRAMMES[current].name;
+  const set = () => { img.src = list[lbIndex].full; };
+  if (opening) {
+    set(); box.hidden = false;
+    if (!REDUCED) {
+      gsap.fromTo(box, { opacity: 0 }, { opacity: 1, duration: .35 });
+      gsap.fromTo(img, { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: .7, ease: 'expo.out' });
+    }
+    box.querySelector('.pm-lb-close').focus({ preventScroll: true });
+  } else if (REDUCED) set();
+  else gsap.to(img, { opacity: 0, x: -20, duration: .18, onComplete: () => { set(); gsap.fromTo(img, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: .45, ease: 'expo.out' }); } });
+}
+function lbClose() {
+  const box = dlg.querySelector('.pm-lightbox');
+  const done = () => { box.hidden = true; dlg.querySelector(`[data-pm-photo="${lbIndex}"]`)?.focus({ preventScroll: true }); };
+  if (REDUCED) return done();
+  gsap.to(box, { opacity: 0, duration: .25, onComplete: done });
 }
 
 function fill(i) {
@@ -127,7 +190,7 @@ function animateIn(dir = 0) {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   if (!dir) tl.fromTo(dlg.querySelector('.pm-hero-img, .pm-hero-icon'), { scale: 1.25 }, { scale: 1, duration: 1.6 }, 0);
   tl.fromTo(c.querySelector('.pm-title'), { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1 }, .1)
-    .fromTo(c.querySelectorAll('.pm-meta, .pm-fig, .pm-sec, .pm-side > *, .pm-step'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .05 }, .18)
+    .fromTo(c.querySelectorAll('.pm-meta, .pm-fig, .pm-sec, .pm-side > *, .pm-gal-item, .pm-step'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .05 }, .18)
     .fromTo(c.querySelectorAll('.pm-tag, .pm-logo'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06 }, .2);
   return tl;
 }
@@ -174,6 +237,7 @@ function swap(i, dir) {
 export function close() {
   if (!dlg?.open || busy) return;
   const done = () => {
+    dlg.querySelector('.pm-lightbox').hidden = true;
     dlg.close();
     document.documentElement.classList.remove('pm-lock');
     lenis?.start();

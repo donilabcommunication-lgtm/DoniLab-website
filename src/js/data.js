@@ -74,9 +74,14 @@ export const SECTORS = [
 // Fiches programmes. Chaque programme s'ouvre en fenêtre (pop-up) avec une adresse
 // partageable : programmes.html#<slug>. Textes repris de la présentation Donilab.
 // featured : programme phare (affiché en grand en haut de la page, pas dans la grille).
+// gallery : photos de la galerie de chaque fiche. Un identifiant Unsplash (photo d'illustration)
+// ou un chemin d'image du site (ex. 'img/programmes/tisal-1.jpg') pour une vraie photo du programme.
+export const unsplash = (id, w = 1400) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
+export const galleryUrl = (g, w) => (/^\d{10,}-/.test(g) ? unsplash(g, w) : g);
+
 export const PROGRAMMES = [
   {
-    slug: 'orange-corners', featured: true, photo: 'prog_12', logo: 'logo_12', cat: 'Jeunes', name: 'Orange Corners Mali',
+    slug: 'orange-corners', gallery: ['1655720357872-ce227e4164ba', '1655720348590-c739c860beed', '1653669486397-b802144ae64a'], featured: true, photo: 'prog_12', logo: 'logo_12', cat: 'Jeunes', name: 'Orange Corners Mali',
     meta: 'Ministère des Affaires étrangères des Pays-Bas',
     text: 'Formation, mentorat, réseau, financement et espaces de travail pour les jeunes entrepreneurs.',
     fig: '189', figLabel: 'entreprises à fort potentiel en 5 ans',
@@ -89,7 +94,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Ministère des Affaires étrangères des Pays-Bas', zones: 'Bamako, Ségou, Sikasso', duration: '5 ans' },
   },
   {
-    slug: 'sembe-rewbe', photo: 'prog_08', logo: 'logo_08', cat: 'Femmes', name: 'Sembe Rewbe',
+    slug: 'sembe-rewbe', gallery: ['1509099863731-ef4bff19e808', '1515658323406-25d61c141a6e', '1509099896299-af46ad97ff57'], photo: 'prog_08', logo: 'logo_08', cat: 'Femmes', name: 'Sembe Rewbe',
     meta: 'Avec la GIZ · site de Sénou, Bamako',
     text: 'Aider 20 jeunes femmes déplacées internes à lancer leur activité de transformation du lait et des céréales.',
     fig: '+200 %', figLabel: 'd’objectifs atteints',
@@ -102,7 +107,7 @@ export const PROGRAMMES = [
     facts: { partners: 'GIZ · projet PAPSE', zones: 'Site de Sénou, Bamako', slogan: 'La Force des Femmes' },
   },
   {
-    slug: 'facej', photo: 'prog_09', logo: 'logo_09', cat: 'Jeunes', name: 'FACEJ',
+    slug: 'facej', gallery: ['1622295023825-6e319464b810', '1584365098838-50ccef838f4a', '1573496528388-2c5e0088d40f'], photo: 'prog_09', logo: 'logo_09', cat: 'Jeunes', name: 'FACEJ',
     meta: 'Fonds de l’Ambassade du Danemark',
     text: 'Appuyer les jeunes sortant d’une formation à créer leur entreprise, avec un accompagnement technique et financier.',
     fig: '193,6 M', figLabel: 'FCFA levés, 40 entreprises formalisées',
@@ -115,7 +120,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Ambassade du Danemark · PLAN-BØRNEfonden · Swisscontact' },
   },
   {
-    slug: 'wefi-karite', photo: 'prog_10', logo: 'logo_10', cat: 'Femmes', name: 'WeFi · filière karité',
+    slug: 'wefi-karite', gallery: ['1607868894064-2b6e7ed1b324', '1553775927-a071d5a6a39a', '1779357807569-18d3df9df645'], photo: 'prog_10', logo: 'logo_10', cat: 'Femmes', name: 'WeFi · filière karité',
     meta: 'Initié par la Banque mondiale',
     text: 'Renforcer la compétitivité des femmes de la filière karité pour accéder aux marchés internationaux et au financement.',
     fig: '12 842', figLabel: 'femmes formées, 50 coopératives',
@@ -128,7 +133,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Banque mondiale', zones: 'Mali' },
   },
   {
-    slug: 'go-green', photo: 'prog_11', logo: 'logo_11', cat: 'Économie verte', name: 'Go Green',
+    slug: 'go-green', gallery: ['1753881110611-00755160afd2', '1741874299706-2b8e16839aaa', '1761839257144-297ce252742e'], photo: 'prog_11', logo: 'logo_11', cat: 'Économie verte', name: 'Go Green',
     meta: 'SNV · Ambassade des Pays-Bas',
     text: 'Favoriser l’emploi et l’entrepreneuriat vert des jeunes : agriculture durable, énergie, eau, élevage.',
     fig: '92', figLabel: 'MPME accompagnées dans 4 régions',
@@ -141,7 +146,7 @@ export const PROGRAMMES = [
     facts: { partners: 'SNV Mali · Ambassade des Pays-Bas', zones: 'Bamako, Sikasso, Ségou, Mopti' },
   },
   {
-    slug: 'tisal', photo: 'prog_13', logo: 'logo_13', cat: 'Agriculture', name: 'Tisal',
+    slug: 'tisal', gallery: ['1509099381441-ea3c0cf98b94', '1660680298766-935033b988c6', '1710149484964-d966b771c204'], photo: 'prog_13', logo: 'logo_13', cat: 'Agriculture', name: 'Tisal',
     meta: 'WHH · Humanité & Inclusion · 2024–2028',
     text: 'Rendre les systèmes alimentaires de Ségou, Mopti et Bandiagara plus inclusifs et plus résilients.',
     fig: '150', figLabel: 'groupements accompagnés sur 4 ans',
@@ -154,7 +159,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Welthungerhilfe · Humanité & Inclusion · Coopération allemande', zones: 'Ségou, Mopti, Bandiagara', duration: 'Novembre 2024 à décembre 2028', budget: '1 584 000 € (part Donilab)' },
   },
   {
-    slug: 'skill-up', photo: 'prog_14', logo: 'logo_14', cat: 'Économie verte', name: 'Skill Up!',
+    slug: 'skill-up', gallery: ['1535090467336-9501f96eef89', '1688240817677-d28b8e232dd4', '1661328992560-55256f06bdad'], photo: 'prog_14', logo: 'logo_14', cat: 'Économie verte', name: 'Skill Up!',
     meta: 'Welthungerhilfe · 2022–2026',
     text: 'Promouvoir les emplois verts des jeunes dans la région de Ségou, avec les écoles de formation technique.',
     fig: '144', figLabel: 'MPME accompagnées, 379 jeunes formés',
@@ -167,7 +172,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Welthungerhilfe', zones: 'Région de Ségou', duration: 'Avril 2022 à mars 2026' },
   },
   {
-    slug: 'construire-le-mali', photo: 'prog_15', logo: 'logo_15', cat: 'Diaspora', name: 'Construire le Mali',
+    slug: 'construire-le-mali', gallery: ['1573497019418-b400bb3ab074', '1573166953836-06864dc70a21', '1668752515680-075bf648d8fa'], photo: 'prog_15', logo: 'logo_15', cat: 'Diaspora', name: 'Construire le Mali',
     meta: '5 incubateurs · 2019–2021',
     text: 'Accompagner les Maliens de la diaspora qui veulent investir et entreprendre dans leur pays.',
     fig: '100', figLabel: 'entrepreneurs de la diaspora',
@@ -180,7 +185,7 @@ export const PROGRAMMES = [
     facts: { partners: '5 incubateurs, dont Donilab', duration: '2019 à 2021', budget: '1 200 000 €' },
   },
   {
-    slug: 'boot-camps', photo: 'prog_16', logo: 'logo_16', cat: 'Jeunes', name: 'Boot camps entrepreneuriat',
+    slug: 'boot-camps', gallery: ['1639432040765-522194e914f7', '1793697601868-d8770f76bc07', '1757085242641-d829ddde7191'], photo: 'prog_16', logo: 'logo_16', cat: 'Jeunes', name: 'Boot camps entrepreneuriat',
     meta: 'Avec le PNUD · Koulikoro, Mopti, Gao',
     text: 'Trois boot camps et du coaching individuel pour renforcer les compétences entrepreneuriales des jeunes.',
     fig: '120', figLabel: 'jeunes formés, dont 60 femmes',
@@ -192,7 +197,7 @@ export const PROGRAMMES = [
     facts: { partners: 'PNUD', zones: 'Koulikoro, Mopti, Gao', duration: '3 mois', budget: '63 856 530 FCFA' },
   },
   {
-    slug: 'pistes-paix', photo: '', logo: '', cat: 'Territoires', name: 'Pistes et Infrastructures pour la Paix',
+    slug: 'pistes-paix', gallery: ['1795437488114-cf3819a4705b', '1788081112978-602de27d30a5', '1781427012209-7667265cf769'], photo: '', logo: '', cat: 'Territoires', name: 'Pistes et Infrastructures pour la Paix',
     meta: 'Programme PIP III · Kayes et Kita',
     text: 'Renforcer l’impact économique des pistes rurales grâce à des activités génératrices de revenus pour les communautés.',
     fig: '4 ans', figLabel: 'au service de Kayes et Kita',
