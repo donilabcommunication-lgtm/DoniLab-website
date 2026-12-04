@@ -56,6 +56,3 @@
 a:hover .ai *, button:hover .ai *, .card:hover .ai *, [data-hover-icon]:hover .ai *, .ai:hover * { animation-duration: 1s; }
 a:hover .ai .spin, button:hover .ai .spin, .card:hover .ai .spin { animation-duration: 2.4s; }
 
-@media (prefers-reduced-motion: reduce) {
-  .ai * { animation: none !important; }
-}

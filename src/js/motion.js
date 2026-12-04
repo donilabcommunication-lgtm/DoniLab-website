@@ -4,7 +4,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 
-export const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Les animations jouent toujours, même si l'ordinateur a « réduire les animations » activé
+// (choix de Donilab). Pour les couper, ajoutez ?calme à l'adresse de la page.
+export const REDUCED = new URLSearchParams(location.search).has('calme');
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 
 export let lenis = null;

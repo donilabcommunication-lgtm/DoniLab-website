@@ -25,7 +25,8 @@ export function init({ gsap, ScrollTrigger, reduced }) {
 
   // Histoires : la section se fige et les cartes défilent à l'horizontale
   const mm = gsap.matchMedia();
-  mm.add('(min-width: 1001px) and (prefers-reduced-motion: no-preference)', () => {
+  mm.add('(min-width: 1001px)', () => {
+    if (reduced) return;
     const track = $('#stories-track');
     const pin = $('.stories-pin');
     const dist = () => track.scrollWidth - (window.innerWidth - track.getBoundingClientRect().left) + 40;
