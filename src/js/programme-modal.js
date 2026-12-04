@@ -28,7 +28,7 @@ function gallery(p) {
   return `
       <section class="pm-gallery" aria-label="Galerie photos">
         <p class="eyebrow">${icon('star')}Galerie</p>
-        <div class="pm-gal-grid">
+        <div class="pm-gal-grid" data-count="${Math.min(list.length, 5)}">
           ${list.map((ph, k) => `<button type="button" class="pm-gal-item" data-pm-photo="${k}" aria-label="Agrandir la photo ${k + 1} sur ${list.length}"><img src="${ph.thumb}" alt="" loading="lazy" decoding="async"></button>`).join('')}
         </div>
       </section>`;
