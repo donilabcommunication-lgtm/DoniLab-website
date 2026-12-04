@@ -149,8 +149,7 @@ html:not(.js) .curtain { display: none; }
 .social a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .08); transition: background .3s, color .3s, transform .4s var(--ease-out); }
 .social a svg { width: 18px; height: 18px; }
 .social a:hover { background: var(--lime); color: #fff; transform: translateY(-4px) rotate(-8deg); }
-.footer-giant { font: 700 clamp(90px, 21vw, 330px)/.8 var(--font-title); letter-spacing: -.03em; color: var(--navy-2); text-align: center; margin: 72px 0 28px; user-select: none; white-space: nowrap; }
-.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #8a9db6; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 64px; padding-top: 24px; font-size: 13px; color: #8a9db6; }
 
 /* ---------- Retour en haut avec progression ---------- */
 .to-top { position: fixed; right: max(20px, env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 45; width: 56px; height: 56px; border: 0; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--navy) calc(var(--progress, 0) * 1turn), var(--lime) 0); color: #fff; cursor: pointer; opacity: 0; transform: translateY(24px) scale(.7); transition: opacity .4s, transform .5s var(--ease-out); }
