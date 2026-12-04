@@ -1,5 +1,8 @@
-import { PROGRAMMES } from '../data.js';
+import { PROGRAMMES as ALL } from '../data.js';
+
+const PROGRAMMES = ALL.filter((p) => !p.featured);
 import { icon, esc } from '../render.js';
+import { ARROW } from '../icons.js';
 import { tilt } from '../ui.js';
 
 const $ = (s) => document.querySelector(s);
@@ -9,17 +12,18 @@ export function render() {
   const count = (c) => (c === 'Tous' ? PROGRAMMES.length : PROGRAMMES.filter((p) => p.cat === c).length);
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" class="filter${i ? '' : ' is-on'}" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}<sup>${count(c)}</sup></button>`).join('');
   $('#programmes').innerHTML = PROGRAMMES.map((p) => `
-    <article class="prog" data-cat="${esc(p.cat)}" data-tilt data-cursor="Programme">
+    <article class="prog" data-cat="${esc(p.cat)}" data-tilt data-cursor="Voir la fiche">
       <div class="prog-photo">
         ${p.photo ? `<img src="img/${p.photo}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="prog-icon">${icon('pin', 'light')}</span>`}
         <span class="prog-tag">${esc(p.cat)}</span>
         ${p.logo ? `<span class="prog-logo"><img src="img/${p.logo}.jpg" alt=""></span>` : ''}
       </div>
       <div class="prog-body">
-        <h3>${esc(p.name)}</h3>
+        <h3><button type="button" class="prog-open" data-programme="${esc(p.slug)}">${esc(p.name)}</button></h3>
         <p class="prog-meta">${esc(p.meta)}</p>
         <p>${esc(p.text)}</p>
         <div class="prog-impact"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></div>
+        <span class="prog-more" aria-hidden="true">Voir la fiche <span class="ar">${ARROW}</span></span>
       </div>
     </article>`).join('');
 }

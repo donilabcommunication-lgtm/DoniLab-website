@@ -62,16 +62,139 @@ export const SECTORS = [
   ['globe', 'Migration et diaspora'], ['energie', 'Énergie renouvelable'], ['sante', 'Santé'], ['edu', 'Éducation'],
 ];
 
+// Fiches programmes. Chaque programme s'ouvre en fenêtre (pop-up) avec une adresse
+// partageable : programmes.html#<slug>. Textes repris de la présentation Donilab.
+// featured : programme phare (affiché en grand en haut de la page, pas dans la grille).
 export const PROGRAMMES = [
-  { photo: 'prog_08', logo: 'logo_08', cat: 'Femmes', name: 'Sembe Rewbe', meta: 'Avec la GIZ · site de Sénou, Bamako', text: 'Aider 20 jeunes femmes déplacées internes à lancer leur activité de transformation du lait et des céréales.', fig: '+200 %', figLabel: 'd’objectifs atteints' },
-  { photo: 'prog_09', logo: 'logo_09', cat: 'Jeunes', name: 'FACEJ', meta: 'Fonds de l’Ambassade du Danemark', text: 'Appuyer les jeunes sortant d’une formation à créer leur entreprise, avec un accompagnement technique et financier.', fig: '193,6 M', figLabel: 'FCFA levés, 40 entreprises formalisées' },
-  { photo: 'prog_10', logo: 'logo_10', cat: 'Femmes', name: 'WeFi · filière karité', meta: 'Initié par la Banque mondiale', text: 'Renforcer la compétitivité des femmes de la filière karité pour accéder aux marchés internationaux et au financement.', fig: '12 842', figLabel: 'femmes formées, 50 coopératives' },
-  { photo: 'prog_11', logo: 'logo_11', cat: 'Économie verte', name: 'Go Green', meta: 'SNV · Ambassade des Pays-Bas', text: 'Favoriser l’emploi et l’entrepreneuriat vert des jeunes : agriculture durable, énergie, eau, élevage.', fig: '92', figLabel: 'MPME accompagnées dans 4 régions' },
-  { photo: 'prog_13', logo: 'logo_13', cat: 'Agriculture', name: 'Tisal', meta: 'WHH · Humanité & Inclusion · 2024–2028', text: 'Rendre les systèmes alimentaires de Ségou, Mopti et Bandiagara plus inclusifs et plus résilients.', fig: '150', figLabel: 'groupements accompagnés sur 4 ans' },
-  { photo: 'prog_14', logo: 'logo_14', cat: 'Économie verte', name: 'Skill Up!', meta: 'Welthungerhilfe · 2022–2026', text: 'Promouvoir les emplois verts des jeunes dans la région de Ségou, avec les écoles de formation technique.', fig: '144', figLabel: 'MPME accompagnées, 379 jeunes formés' },
-  { photo: 'prog_15', logo: 'logo_15', cat: 'Diaspora', name: 'Construire le Mali', meta: '5 incubateurs · 2019–2021', text: 'Accompagner les Maliens de la diaspora qui veulent investir et entreprendre dans leur pays.', fig: '100', figLabel: 'entrepreneurs de la diaspora' },
-  { photo: 'prog_16', logo: 'logo_16', cat: 'Jeunes', name: 'Boot camps entrepreneuriat', meta: 'Avec le PNUD · Koulikoro, Mopti, Gao', text: 'Trois boot camps et du coaching individuel pour renforcer les compétences entrepreneuriales des jeunes.', fig: '120', figLabel: 'jeunes formés, dont 60 femmes' },
-  { photo: '', logo: '', cat: 'Territoires', name: 'Pistes et Infrastructures pour la Paix', meta: 'Programme PIP III · Kayes et Kita', text: 'Renforcer l’impact économique des pistes rurales grâce à des activités génératrices de revenus pour les communautés.', fig: '4 ans', figLabel: 'au service de Kayes et Kita' },
+  {
+    slug: 'orange-corners', featured: true, photo: 'prog_12', logo: 'logo_12', cat: 'Jeunes', name: 'Orange Corners Mali',
+    meta: 'Ministère des Affaires étrangères des Pays-Bas',
+    text: 'Formation, mentorat, réseau, financement et espaces de travail pour les jeunes entrepreneurs.',
+    fig: '189', figLabel: 'entreprises à fort potentiel en 5 ans',
+    intro: [
+      'Orange Corners est une initiative du ministère des Affaires étrangères des Pays-Bas, offrant aux jeunes entrepreneurs d’Afrique, d’Asie et du Moyen-Orient une formation, un mentorat, un réseau, un financement et des installations pour démarrer et développer leur entreprise.',
+      'Le programme vise à sélectionner et à accompagner des jeunes entrepreneurs, leur donnant les moyens de contribuer au développement économique du Mali ainsi qu’à la création d’entreprises et d’emplois.',
+    ],
+    target: 'Les jeunes entrepreneurs de 18 à 35 ans vivant dans les régions de Sikasso, Ségou et le District de Bamako.',
+    impact: 'Contribuer, sur une période de 5 ans, au développement de 189 entreprises à fort potentiel dans les zones d’intervention du projet, et ainsi participer au développement économique et social du Mali.',
+    facts: { partners: 'Ministère des Affaires étrangères des Pays-Bas', zones: 'Bamako, Ségou, Sikasso', duration: '5 ans' },
+  },
+  {
+    slug: 'sembe-rewbe', photo: 'prog_08', logo: 'logo_08', cat: 'Femmes', name: 'Sembe Rewbe',
+    meta: 'Avec la GIZ · site de Sénou, Bamako',
+    text: 'Aider 20 jeunes femmes déplacées internes à lancer leur activité de transformation du lait et des céréales.',
+    fig: '+200 %', figLabel: 'd’objectifs atteints',
+    intro: [
+      'Programme d’accompagnement à l’entrepreneuriat de jeunes femmes déplacées internes du site de Sénou, ayant antérieurement bénéficié d’une formation sur les techniques de transformation du lait et des céréales.',
+      'Ce programme s’appuie sur le projet de Renforcement de la participation socio-économique des déplacé(e)s internes, des réfugié(e)s et des communautés hôtes vulnérables au Mali (PAPSE), notamment sur la formation professionnelle et sociale, la collaboration avec le secteur privé, la cohésion sociale et le développement communal.',
+    ],
+    target: '20 jeunes femmes déplacées internes du site d’accueil de Sénou.',
+    impact: 'Avec un dépassement des objectifs de plus de 200 %, le programme Sembe Rewbe a eu un impact considérable sur les bénéficiaires : de leur autonomisation à la création d’une autre source de revenu, leur permettant de soutenir et de contribuer au développement de leur communauté.',
+    facts: { partners: 'GIZ · projet PAPSE', zones: 'Site de Sénou, Bamako', slogan: 'La Force des Femmes' },
+  },
+  {
+    slug: 'facej', photo: 'prog_09', logo: 'logo_09', cat: 'Jeunes', name: 'FACEJ',
+    meta: 'Fonds de l’Ambassade du Danemark',
+    text: 'Appuyer les jeunes sortant d’une formation à créer leur entreprise, avec un accompagnement technique et financier.',
+    fig: '193,6 M', figLabel: 'FCFA levés, 40 entreprises formalisées',
+    intro: [
+      'Le Fonds d’appui à la création d’entreprise par les jeunes (FACEJ), créé par l’Ambassade du Danemark, est mis en œuvre par un gestionnaire de fonds, le consortium PLAN-BØRNEfonden et Swisscontact. Il travaille avec un ensemble de « facilitateurs » qui interviennent dans les zones cibles du FACEJ et sont spécialisés dans l’accompagnement des jeunes pour créer ou renforcer leur entreprise.',
+      'Ce Fonds a pour objectif d’appuyer les jeunes sortant d’une formation technique, professionnelle ou supérieure à démarrer leur entreprise.',
+    ],
+    target: '1 200 jeunes entrepreneurs de 18 à 35 ans, évoluant dans divers secteurs d’activités génératrices de revenus.',
+    impact: 'Formalisation juridique et bancaire de 40 entreprises qui composent le tissu économique, avec 193 622 482 FCFA levés pour leur développement.',
+    facts: { partners: 'Ambassade du Danemark · PLAN-BØRNEfonden · Swisscontact' },
+  },
+  {
+    slug: 'wefi-karite', photo: 'prog_10', logo: 'logo_10', cat: 'Femmes', name: 'WeFi · filière karité',
+    meta: 'Initié par la Banque mondiale',
+    text: 'Renforcer la compétitivité des femmes de la filière karité pour accéder aux marchés internationaux et au financement.',
+    fig: '12 842', figLabel: 'femmes formées, 50 coopératives',
+    intro: [
+      'Le Mali est le deuxième pays d’Afrique le mieux doté en parcs de karité, dont l’exploitation mobilise environ 3 millions de femmes en milieu rural, selon le Fonds pour l’application des normes et le développement du commerce.',
+      'Initié par la Banque mondiale et exécuté par Donilab, le programme WeFi vise à renforcer la compétitivité des femmes afin qu’elles rivalisent avec les normes internationales et accèdent aux marchés et au financement, pour renforcer toute la chaîne de valeur du karité.',
+    ],
+    target: '50 coopératives et 10 MPME de femmes, soit 10 000 femmes travaillant dans la filière karité au Mali.',
+    impact: 'Formation et amélioration de la compétitivité de 50 coopératives et 10 MPME, soit 12 842 femmes dans la transformation et la commercialisation du karité sur le marché international.',
+    facts: { partners: 'Banque mondiale', zones: 'Mali' },
+  },
+  {
+    slug: 'go-green', photo: 'prog_11', logo: 'logo_11', cat: 'Économie verte', name: 'Go Green',
+    meta: 'SNV · Ambassade des Pays-Bas',
+    text: 'Favoriser l’emploi et l’entrepreneuriat vert des jeunes : agriculture durable, énergie, eau, élevage.',
+    fig: '92', figLabel: 'MPME accompagnées dans 4 régions',
+    intro: [
+      'Le projet Emplois et Entrepreneuriat Verts par et pour les Jeunes au Mali « GO GREEN » est une initiative de la SNV Mali, financée par l’Ambassade des Pays-Bas au Mali. Il vise à favoriser l’insertion professionnelle des jeunes Maliens par l’employabilité et l’entrepreneuriat dans l’économie verte.',
+      'En mettant l’accent sur l’agriculture durable, l’agroalimentaire, l’énergie renouvelable, la gestion de l’eau, la technologie, la pêche et l’élevage durable, le projet veut concilier croissance économique et préservation de l’environnement.',
+    ],
+    target: '92 MPME des régions de Sikasso, Ségou, Mopti et du District de Bamako.',
+    impact: 'Une résilience accrue des jeunes femmes et des jeunes hommes dans les régions d’intervention, grâce à une croissance accélérée de l’économie verte locale. Plus d’emplois verts pour la jeunesse contribuent à l’adaptation au changement climatique et à la stabilité sociale.',
+    facts: { partners: 'SNV Mali · Ambassade des Pays-Bas', zones: 'Bamako, Sikasso, Ségou, Mopti' },
+  },
+  {
+    slug: 'tisal', photo: 'prog_13', logo: 'logo_13', cat: 'Agriculture', name: 'Tisal',
+    meta: 'WHH · Humanité & Inclusion · 2024–2028',
+    text: 'Rendre les systèmes alimentaires de Ségou, Mopti et Bandiagara plus inclusifs et plus résilients.',
+    fig: '150', figLabel: 'groupements accompagnés sur 4 ans',
+    intro: [
+      'Le projet TISAL, « Transformation Inclusive des Systèmes Alimentaires Locaux dans le centre du Mali », vise à renforcer durablement les moyens de subsistance des jeunes adultes en consolidant des chaînes de valeur centrales et résilientes dans les systèmes alimentaires des régions de Ségou, Mopti et Bandiagara.',
+      'Il est mis en œuvre par un consortium composé de l’ONG Welthungerhilfe (WHH, chef de file), de Humanité & Inclusion (HI) et de Donilab, avec une approche intégrée fondée sur la résilience, l’inclusion socio-économique des personnes en situation de handicap et le renforcement des capacités locales.',
+    ],
+    target: '150 groupements : coopératives, associations et MPME, identifiés et accompagnés par Donilab.',
+    impact: 'Des chaînes de valeur alimentaires plus résilientes et plus inclusives dans le centre du Mali, avec 150 groupements accompagnés pendant les 4 ans du projet.',
+    facts: { partners: 'Welthungerhilfe · Humanité & Inclusion · Coopération allemande', zones: 'Ségou, Mopti, Bandiagara', duration: 'Novembre 2024 à décembre 2028', budget: '1 584 000 € (part Donilab)' },
+  },
+  {
+    slug: 'skill-up', photo: 'prog_14', logo: 'logo_14', cat: 'Économie verte', name: 'Skill Up!',
+    meta: 'Welthungerhilfe · 2022–2026',
+    text: 'Promouvoir les emplois verts des jeunes dans la région de Ségou, avec les écoles de formation technique.',
+    fig: '144', figLabel: 'MPME accompagnées, 379 jeunes formés',
+    intro: [
+      'Le projet Skill Up! vise à promouvoir les emplois verts pour les jeunes dans des secteurs porteurs d’avenir de la région de Ségou.',
+      'Démarré en avril 2022 pour une durée de quatre ans, il s’inscrit dans la recherche d’une croissance qui repose sur la valorisation des ressources humaines et le développement des secteurs porteurs, en particulier l’économie verte.',
+    ],
+    target: 'Les jeunes et les MPME de la région de Ségou, en lien avec les Écoles de Formation Technique et Professionnelle (EFTP).',
+    impact: 'Depuis le début du projet, Donilab a accompagné 144 MPME et suivi la formation de 379 jeunes dans les EFTP de la région de Ségou.',
+    facts: { partners: 'Welthungerhilfe', zones: 'Région de Ségou', duration: 'Avril 2022 à mars 2026' },
+  },
+  {
+    slug: 'construire-le-mali', photo: 'prog_15', logo: 'logo_15', cat: 'Diaspora', name: 'Construire le Mali',
+    meta: '5 incubateurs · 2019–2021',
+    text: 'Accompagner les Maliens de la diaspora qui veulent investir et entreprendre dans leur pays.',
+    fig: '100', figLabel: 'entrepreneurs de la diaspora',
+    intro: [
+      'Construire le Mali était un programme d’accompagnement des Maliens de la diaspora souhaitant investir dans leur pays.',
+      'Il a été mis en œuvre par cinq incubateurs, dont Donilab.',
+    ],
+    target: 'Les Maliens de la diaspora qui souhaitent créer leur entreprise au Mali.',
+    impact: '100 Maliens de la diaspora accompagnés dans la création de leur entreprise au Mali.',
+    facts: { partners: '5 incubateurs, dont Donilab', duration: '2019 à 2021', budget: '1 200 000 €' },
+  },
+  {
+    slug: 'boot-camps', photo: 'prog_16', logo: 'logo_16', cat: 'Jeunes', name: 'Boot camps entrepreneuriat',
+    meta: 'Avec le PNUD · Koulikoro, Mopti, Gao',
+    text: 'Trois boot camps et du coaching individuel pour renforcer les compétences entrepreneuriales des jeunes.',
+    fig: '120', figLabel: 'jeunes formés, dont 60 femmes',
+    intro: [
+      'Renforcer les capacités de 120 jeunes, dont 60 femmes, sur des thématiques clés de l’entrepreneuriat dans les régions de Koulikoro, Mopti et Gao, à travers trois boot camps et des séances de coaching individuel.',
+    ],
+    target: '120 jeunes, dont 60 femmes, des régions de Koulikoro, Mopti et Gao.',
+    impact: 'L’objectif du projet a été atteint avec succès : 120 jeunes formés et coachés.',
+    facts: { partners: 'PNUD', zones: 'Koulikoro, Mopti, Gao', duration: '3 mois', budget: '63 856 530 FCFA' },
+  },
+  {
+    slug: 'pistes-paix', photo: '', logo: '', cat: 'Territoires', name: 'Pistes et Infrastructures pour la Paix',
+    meta: 'Programme PIP III · Kayes et Kita',
+    text: 'Renforcer l’impact économique des pistes rurales grâce à des activités génératrices de revenus pour les communautés.',
+    fig: '4 ans', figLabel: 'au service de Kayes et Kita',
+    intro: [
+      'Programme de réhabilitation des routes rurales, phase III, « Pistes et Infrastructures pour la Paix » (PIP). Son objectif global est de contribuer à la stabilisation des régions de Kayes et Kita par le développement économique, grâce à la construction de routes rurales et à des activités connexes.',
+      'Donilab exécute la composante 2 du programme : des activités menées autour des pistes sélectionnées, qui renforcent leur impact socio-économique et la résilience des communautés.',
+    ],
+    target: 'Les communautés vivant autour des pistes rurales réhabilitées dans les régions de Kayes et Kita.',
+    impact: 'Des pistes qui profitent davantage aux communautés : activités génératrices de revenus, échanges facilités et résilience renforcée.',
+    facts: { partners: 'Programme PIP III', zones: 'Kayes, Kita', duration: '4 ans', budget: '1 500 000 €' },
+  },
 ];
 
 export const CHANGES = [

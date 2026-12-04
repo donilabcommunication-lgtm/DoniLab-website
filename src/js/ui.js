@@ -57,7 +57,7 @@ function cursor() {
   document.addEventListener('pointerover', (e) => {
     const lab = e.target.closest('[data-cursor]');
     const link = e.target.closest('a, button, label, input, select, textarea');
-    c.classList.toggle('is-label', !!lab && !link);
+    c.classList.toggle('is-label', !!lab && (!link || link.matches('.prog-open')));
     c.classList.toggle('is-link', !!link);
     if (lab) label.textContent = lab.dataset.cursor;
   });
