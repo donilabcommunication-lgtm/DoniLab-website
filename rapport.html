@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rapport d’impact · Donilab</title>
+  <meta name="description" content="Les résultats de Donilab : 1 872 entrepreneurs accompagnés, 980 entreprises soutenues, 579 emplois créés et des histoires d’entrepreneurs.">
+  <meta name="theme-color" content="#1f5ea8">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body data-page="rapport">
+<!-- @include header -->
+<main id="contenu">
+
+  <section class="page-hero">
+    <div class="page-hero-art" aria-hidden="true" data-parallax="18"><i data-icon="accel"></i></div>
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Fil d’Ariane" data-load><a href="index.html">Accueil</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg><span>Rapport</span></nav>
+        <p class="eyebrow" data-load><i data-icon="orbit"></i>Rapport d’impact</p>
+        <h1 class="split" data-split-load>Leur réussite est notre plus belle preuve.</h1>
+      </div>
+      <p class="lead" data-load>Nous mesurons notre réussite à celle des entrepreneurs. Derrière chaque chiffre, il y a une personne, une entreprise et une communauté qui grandit.</p>
+    </div>
+    <span class="hero-index" aria-hidden="true">06 / 07</span>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="impact-panel" data-reveal="scale" id="impact-panel"></div>
+      <div class="changes" id="changes" data-stagger></div>
+    </div>
+  </section>
+
+  <section class="band band-blue">
+    <div class="wrap story">
+      <div class="story-portrait" data-reveal="scale">
+        <span class="story-initials">MS</span>
+        <small>Mariama SOKONA · maraîchage écologique et agrumes, Bagadadji (Ségou)</small>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal><i data-icon="sprout" data-tone="light"></i>Orange Corners Mali · Ségou</p>
+        <h2 class="split">Mariama Service</h2>
+        <div class="toggle" role="tablist" aria-label="Avant et après l’accompagnement" data-reveal>
+          <span class="toggle-pill" aria-hidden="true"></span>
+          <button role="tab" aria-selected="true" data-story="before">Avant</button>
+          <button role="tab" aria-selected="false" data-story="after">Après l’accompagnement</button>
+        </div>
+        <div class="story-say" id="story-say"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><i data-icon="people"></i>Ils ont grandi avec nous</p>
+          <h2 class="split">Des entrepreneurs, des histoires, un impact.</h2>
+        </div>
+        <div class="carousel-nav" data-reveal>
+          <button class="round-btn" id="prev" aria-label="Histoire précédente"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4 6 9l5 5"/></svg></button>
+          <button class="round-btn" id="next" aria-label="Histoire suivante"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m7 4 5 5-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="carousel" id="carousel" tabindex="0" aria-label="Histoires d’entrepreneurs" data-cursor="Glisser"></div>
+      <div class="carousel-progress" aria-hidden="true"><span id="carousel-bar"></span></div>
+    </div>
+  </section>
+
+  <section class="band band-mist">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><i data-icon="doc"></i>Publications</p>
+          <h2 class="split">Nos rapports d’activité</h2>
+        </div>
+        <p class="lead" data-reveal>Retrouvez le détail de nos programmes, de nos résultats et de nos comptes, année après année.</p>
+      </div>
+      <div class="reports" id="reports" data-stagger></div>
+    </div>
+  </section>
+
+<!-- @include footer -->
+</body>
+</html>

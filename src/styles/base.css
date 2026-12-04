@@ -1,0 +1,114 @@
+/* =========================================================
+   Donilab 2K27 · fondations
+   Règles de marque : aplats de couleur partout, dégradés réservés
+   aux icônes, aucune ligne décorative (ni filet, ni contour de carte).
+   ========================================================= */
+
+/* Dax est la police de titre de la marque. Déposez les fichiers sous licence
+   dans public/fonts (voir public/fonts/README.md). En attendant, le site utilise
+   Dax si elle est installée sur l'ordinateur, sinon Fira Sans Condensed. */
+@font-face {
+  font-family: 'Dax';
+  src: local('Dax Bold'), local('Dax-Bold'), local('DaxPro-Bold');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --blue: #1f5ea8;
+  --blue-deep: #184b86;
+  --navy: #0e2c52;
+  --navy-2: #163a69;
+  --ink: #0f1e33;
+  --slate: #4b5b70;
+  --mute: #6b7a90;
+  --mist: #eef3fa;
+  --mist-2: #f6f9fd;
+  --sky: #c9daee;
+  --sky-2: #dde8f5;
+  --lime: #94b521;
+  --lime-hover: #a6c62c;
+  --white: #ffffff;
+  --bg: #ffffff;
+
+  --font-title: 'Dax', 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --gutter: max(5vw, 16px);
+  --radius-l: 36px;
+  --radius-m: 26px;
+  --radius-s: 18px;
+  --header-h: 84px;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--font-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-title); font-weight: 700; line-height: 1.02; letter-spacing: -.012em; }
+h1 { font-size: clamp(48px, 7vw, 104px); }
+h2 { font-size: clamp(34px, 4.4vw, 60px); }
+h3 { font-size: clamp(22px, 1.8vw, 26px); line-height: 1.1; }
+
+::selection { background: var(--lime); color: #fff; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 8px; }
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.skip { position: fixed; left: 16px; top: -60px; z-index: 200; padding: 12px 18px; border-radius: 14px; background: var(--navy); color: #fff; font-weight: 600; transition: top .3s var(--ease); }
+.skip:focus { top: 16px; }
+
+.wrap { max-width: 1320px; margin: 0 auto; }
+.band { padding: clamp(72px, 10vw, 140px) var(--gutter); position: relative; }
+.band-mist { background: var(--mist-2); }
+.band-blue { background: var(--blue); color: #fff; }
+.band-navy { background: var(--navy); color: #fff; }
+
+.lead { font-size: clamp(16px, 1.25vw, 18.5px); color: var(--slate); max-width: 600px; }
+.band-blue .lead, .band-navy .lead { color: var(--sky); }
+
+/* Sur-titre : une icône animée, jamais de tiret */
+.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 600 14px/1 var(--font-body); color: var(--blue); letter-spacing: .01em; }
+.eyebrow .ai { width: 30px; height: 30px; flex: none; }
+.eyebrow-light, .band-navy .eyebrow, .band-blue .eyebrow { color: var(--sky); }
+
+.section-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.section-head .lead { justify-self: end; }
+
+/* Masques de texte pour les titres découpés */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .wi { display: inline-block; will-change: transform; }
+
+/* Pastille de validation */
+.ck { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; }
+.ck svg { width: 12px; height: 12px; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 960px) {
+  :root { --header-h: 72px; }
+  .section-head { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .section-head .lead { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

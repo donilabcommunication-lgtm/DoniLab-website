@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hubs · Donilab</title>
+  <meta name="description" content="Les hubs Donilab à Bamako, Ségou, Mopti, Sikasso, Cotonou et Paris : coworking, formation et accompagnement de proximité.">
+  <meta name="theme-color" content="#1f5ea8">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body data-page="hubs" class="on-dark">
+<!-- @include header -->
+<main id="contenu">
+
+  <section class="page-hero page-hero-dark">
+    <div class="page-hero-art" aria-hidden="true" data-parallax="18"><i data-icon="globe" data-tone="light"></i></div>
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Fil d’Ariane" data-load><a href="index.html">Accueil</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg><span>Hubs</span></nav>
+        <p class="eyebrow eyebrow-light" data-load><i data-icon="globe" data-tone="light"></i>Nos hubs</p>
+        <h1 class="split" data-split-load>Six hubs, de Bamako à Cotonou et Paris.</h1>
+      </div>
+      <p class="lead" data-load>Coworking, salles de formation, connexion haut débit et une équipe sur place. Faites tourner le globe ou choisissez un hub.</p>
+    </div>
+    <span class="hero-index" aria-hidden="true">05 / 07</span>
+  </section>
+
+  <section class="band band-navy hubs-section">
+    <div class="wrap hubs-layout">
+      <div class="globe globe-full" data-globe data-globe-mode="full" data-cursor="Glisser">
+        <canvas aria-label="Globe interactif des hubs Donilab" role="img"></canvas>
+        <p class="globe-hint">Glissez pour faire tourner, cliquez sur un hub</p>
+      </div>
+      <div>
+        <div class="hub-list" id="hub-list" role="list"></div>
+        <div class="hub-card" id="hub-card" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><i data-icon="cube"></i>Sur place</p>
+          <h2 class="split">Des lieux pour travailler, apprendre et se rencontrer.</h2>
+        </div>
+        <p class="lead" data-reveal>Chaque hub réunit un espace de coworking, des salles de formation et une équipe d’accompagnement. À Bamako, le DoniFab ouvre ses machines aux porteurs de projets.</p>
+      </div>
+      <div class="places">
+        <figure class="place" data-reveal="clip"><img src="img/office_bamako.jpg" alt="Espace de travail du hub de Bamako" data-parallax="-6"><figcaption><b>Bamako</b>Siège, coworking et DoniFab</figcaption></figure>
+        <figure class="place" data-reveal="clip"><img src="img/office_segou.jpg" alt="Le AgriHub de Ségou" data-parallax="-6"><figcaption><b>Ségou</b>AgriHub dédié à l’agrobusiness</figcaption></figure>
+      </div>
+      <ul class="hub-services" data-stagger>
+        <li class="card"><span class="icon-box"><i data-icon="tech"></i></span><h3>Connexion haut débit</h3><p>Des espaces climatisés et connectés pour travailler sereinement.</p></li>
+        <li class="card"><span class="icon-box"><i data-icon="form"></i></span><h3>Salles de formation</h3><p>Ateliers, sessions de coaching et réunions avec vos partenaires.</p></li>
+        <li class="card"><span class="icon-box"><i data-icon="fab"></i></span><h3>DoniFab</h3><p>Prototypage, fabrication numérique et laboratoire de robotique.</p></li>
+      </ul>
+    </div>
+  </section>
+
+<!-- @include footer -->
+</body>
+</html>
