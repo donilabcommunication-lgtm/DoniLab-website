@@ -1,13 +1,13 @@
-import { FIGURES, CHANGES, ENTREPRENEURS, STORY, REPORTS } from '../data.js';
-import { icon, esc, CHECK, figureItem, storyCard, storyCta } from '../render.js';
-import { magnetic } from '../ui.js';
+import { FIGURES, CHANGES, STORY, REPORTS } from '../data.js';
+import { icon, esc, CHECK, figureItem } from '../render.js';
+import { ventures, initVentures } from '../ventures.js';
 
 const $ = (s) => document.querySelector(s);
 
 export function render() {
   $('#impact-panel').innerHTML = FIGURES.map((f) => figureItem(f, null, false)).join('');
   $('#changes').innerHTML = CHANGES.map(([ic, t, p]) => `<div class="card"><span class="icon-box">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
-  $('#carousel').innerHTML = ENTREPRENEURS.map(storyCard).join('') + storyCta();
+  $('#carousel').innerHTML = ventures('Histoires d’entrepreneurs');
   $('#reports').innerHTML = REPORTS.map((r) => `
     <a class="report" href="#" data-cursor="PDF">
       <span class="report-cover"><img src="${r.cover}" alt="Couverture du rapport d’activité ${r.year}" loading="lazy" decoding="async"></span>
@@ -17,7 +17,7 @@ export function render() {
 }
 
 export function init({ gsap, reduced }) {
-  magnetic($('#carousel'));
+  initVentures(document, reduced ? null : gsap);
 
   // Avant / après : la pastille blanche glisse sous l'onglet choisi
   const toggle = document.querySelector('.toggle');
@@ -37,31 +37,4 @@ export function init({ gsap, reduced }) {
   tabs.forEach((t) => t.addEventListener('click', () => setStory(t.dataset.story)));
   setStory('before', false);
   window.addEventListener('resize', () => setStory(tabs.find((t) => t.getAttribute('aria-selected') === 'true').dataset.story, false));
-
-  // Carrousel : boutons, clavier, glisser à la souris et barre de progression
-  const car = $('#carousel');
-  const bar = $('#carousel-bar');
-  const step = (d) => { const c = car.querySelector('.story-card'); car.scrollBy({ left: d * (c.offsetWidth + 22), behavior: reduced ? 'auto' : 'smooth' }); };
-  $('#prev').addEventListener('click', () => step(-1));
-  $('#next').addEventListener('click', () => step(1));
-  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
-  const progress = () => {
-    const max = car.scrollWidth - car.clientWidth;
-    const visible = car.clientWidth / car.scrollWidth;
-    bar.style.width = `${visible * 100}%`;
-    bar.style.transform = `translateX(${max ? (car.scrollLeft / max) * ((1 - visible) / visible) * 100 : 0}%)`;
-  };
-  car.addEventListener('scroll', progress, { passive: true });
-  window.addEventListener('resize', progress);
-  progress();
-
-  let drag = null;
-  car.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, left: car.scrollLeft, moved: 0 }; car.classList.add('is-dragging'); });
-  window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.abs(dx); car.scrollLeft = drag.left - dx; });
-  window.addEventListener('pointerup', () => {
-    if (!drag) return;
-    car.classList.remove('is-dragging');
-    drag = null;
-  });
-  car.addEventListener('click', (e) => { if (drag?.moved > 5) e.preventDefault(); }, true);
 }

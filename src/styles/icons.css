@@ -1,58 +1,23 @@
 /* =========================================================
-   Icônes animées : elles restent immobiles et ne s'animent
-   qu'au survol de l'icône ou de son bloc (carte, lien, bouton...).
-   Le bloc survolé reçoit la classe .ai-host (voir js/icon-hover.js).
+   Icônes au trait : elles se dessinent à leur apparition
+   (défilement) puis se redessinent au survol de leur bloc.
+   .is-drawn et .ai-host sont posés par js/icon-hover.js.
    ========================================================= */
-.ai * { transform-box: fill-box; transform-origin: center; }
-.ai .bar, .ai .sway { transform-origin: bottom; }
-.ai .spin.slow { transform-origin: bottom center; }
-.ai .draw { stroke-dasharray: 80; }
-.ai .tick { stroke-dasharray: 40; }
+.ai { color: var(--blue); overflow: visible; transition: transform .5s var(--ease-out); }
+.ai > * { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
 
-.ai-host:hover .ai .bar { animation: ai-grow 1.4s var(--ease) infinite; }
-.ai-host:hover .ai .bar:nth-of-type(2) { animation-delay: .1s; }
-.ai-host:hover .ai .bar:nth-of-type(3) { animation-delay: .2s; }
-.ai-host:hover .ai .bar:nth-of-type(4) { animation-delay: .3s; }
-@keyframes ai-grow { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
+/* Apparition : chaque trait se dessine, l'un après l'autre */
+html.js .ai:not(.is-drawn) > * { stroke-dashoffset: 1; }
+.ai.is-drawn > * { transition: stroke-dashoffset 1.2s var(--ease-out); }
+.ai.is-drawn > :nth-child(2) { transition-delay: .1s; }
+.ai.is-drawn > :nth-child(3) { transition-delay: .2s; }
+.ai.is-drawn > :nth-child(4) { transition-delay: .3s; }
+.ai.is-drawn > :nth-child(n+5) { transition-delay: .4s; }
 
-.ai-host:hover .ai .draw { animation: ai-draw 1.4s var(--ease) infinite; }
-@keyframes ai-draw { 0% { stroke-dashoffset: 80; } 60%, 100% { stroke-dashoffset: 0; } }
-
-.ai-host:hover .ai .spin { animation: ai-spin 2.4s linear infinite; }
-.ai-host:hover .ai .spin.slow { animation-duration: 2s; }
-@keyframes ai-spin { to { transform: rotate(360deg); } }
-
-.ai-host:hover .ai .bobs { animation: ai-bob 1.2s ease-in-out infinite; }
-.ai-host:hover .ai .bobs2 { animation: ai-bob 1.2s ease-in-out infinite -.6s; }
-@keyframes ai-bob { 50% { transform: translateY(-3px); } }
-
-.ai-host:hover .ai .pulse { animation: ai-pulse 1.2s ease-out infinite; }
-@keyframes ai-pulse { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
-
-.ai-host:hover .ai .glow { animation: ai-glow 1.2s ease-in-out infinite; }
-.ai-host:hover .ai .glow.d2 { animation-delay: .2s; }
-.ai-host:hover .ai .glow.d3 { animation-delay: .4s; }
-@keyframes ai-glow { 50% { opacity: .35; } }
-
-.ai-host:hover .ai .play { animation: ai-play 1s ease-in-out infinite; }
-@keyframes ai-play { 50% { transform: scale(1.22); } }
-
-.ai-host:hover .ai .lift { animation: ai-lift 1.2s var(--ease) infinite; }
-@keyframes ai-lift { 50% { transform: translateY(-4px); } }
-
-.ai-host:hover .ai .sway { animation: ai-sway 1.4s ease-in-out infinite; }
-@keyframes ai-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
-
-.ai-host:hover .ai .mer { animation: ai-mer 2s ease-in-out infinite; }
-@keyframes ai-mer { 50% { transform: scaleX(.25); } }
-
-.ai-host:hover .ai .stack { animation: ai-stack 1.4s var(--ease) infinite; }
-.ai-host:hover .ai .stack:nth-of-type(2) { animation-delay: .1s; }
-.ai-host:hover .ai .stack:nth-of-type(3) { animation-delay: .2s; }
-@keyframes ai-stack { 0%, 15% { transform: translateY(-8px); opacity: .2; } 40%, 100% { transform: none; opacity: 1; } }
-
-.ai-host:hover .ai .zap { animation: ai-zap 1s steps(2) infinite; }
-@keyframes ai-zap { 50% { opacity: .35; } }
-
-.ai-host:hover .ai .tick { animation: ai-tick 1.4s var(--ease) infinite; }
-@keyframes ai-tick { 0%, 15% { stroke-dashoffset: 40; } 45%, 100% { stroke-dashoffset: 0; } }
+/* Survol : l'icône se soulève et se redessine */
+.ai-host:hover .ai { transform: translateY(-3px) scale(1.08); }
+.ai-host:hover .ai.is-drawn > * { animation: ai-redraw .9s var(--ease-out) both; }
+.ai-host:hover .ai.is-drawn > :nth-child(2) { animation-delay: .06s; }
+.ai-host:hover .ai.is-drawn > :nth-child(3) { animation-delay: .12s; }
+.ai-host:hover .ai.is-drawn > :nth-child(n+4) { animation-delay: .18s; }
+@keyframes ai-redraw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }

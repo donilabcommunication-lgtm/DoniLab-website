@@ -1,15 +1,15 @@
 // Globe 3D interactif des hubs Donilab (Three.js).
-// Terres en points (masque 2° issu de Natural Earth), pays des hubs en vert,
-// arcs animés depuis Bamako, marqueurs pulsants, rotation à la souris et au doigt.
+// Version épurée : terres en points, halo discret, et la molécule Donilab
+// comme seul repère sur chaque hub. Rotation à la souris et au doigt.
 import * as THREE from 'three';
 import MASK_RLE from './land-mask.txt?raw';
-import { HUBS, PRESENCE } from './data.js';
+import { HUBS } from './data.js';
 
 const DEG = Math.PI / 180;
 // Position des étiquettes : Bamako, Ségou, Mopti, Sikasso, Bénin, France
 const LABEL_SIDE = ['w', 'e', 'ne', 'sw', 'se', 'ne'];
 const R = 1;
-const C = { sea: 0x183f72, land: 0xc9daee, hub: 0x94b521, arc: 0xc9daee, arcOn: 0x94b521, white: 0xffffff };
+const C = { sea: 0x123663, land: 0x9fc0e6, glow: 0x5b8fd1 };
 
 function decodeMask() {
   let out = '';
@@ -34,6 +34,38 @@ function dotTexture() {
   return t;
 }
 
+// Repère : la molécule du logo Donilab sur une pastille blanche arrondie
+function moleculeTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff';
+  g.beginPath(); g.roundRect(8, 8, 112, 112, 26); g.fill();
+  const cx = 64, cy = 66;
+  const sat = [[-34, -30], [32, -32], [-34, 32]];
+  g.strokeStyle = '#94b521'; g.lineWidth = 7; g.lineCap = 'round';
+  sat.forEach(([x, y]) => { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + x, cy + y); g.stroke(); });
+  g.fillStyle = '#94b521';
+  g.beginPath(); g.arc(cx, cy, 21, 0, Math.PI * 2); g.fill();
+  sat.forEach(([x, y]) => { g.beginPath(); g.arc(cx + x, cy + y, 10, 0, Math.PI * 2); g.fill(); });
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+// Halo : lueur sur le bord intérieur du globe et léger rayonnement autour
+function haloMeshes() {
+  const vs = 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }';
+  const mk = (fs, side, r) => new THREE.Mesh(new THREE.SphereGeometry(R * r, 64, 64), new THREE.ShaderMaterial({
+    uniforms: { color: { value: new THREE.Color(C.glow) } }, vertexShader: vs, fragmentShader: fs,
+    transparent: true, side, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  const rim = mk('uniform vec3 color; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1. - abs(dot(vN, vV)), 3.); gl_FragColor = vec4(color, f * .6); }', THREE.FrontSide, 1.001);
+  const aura = mk('uniform vec3 color; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(abs(dot(vN, vV)), 5.); gl_FragColor = vec4(color, f * .45); }', THREE.BackSide, 1.09);
+  return [rim, aura];
+}
+
 export function createGlobe(container, { mode = 'full', onSelect, reduced = false } = {}) {
   const canvas = container.querySelector('canvas');
   let renderer;
@@ -55,11 +87,12 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
 
   // Océan : aplat bleu nuit
   globe.add(new THREE.Mesh(new THREE.SphereGeometry(R * .995, 64, 64), new THREE.MeshBasicMaterial({ color: C.sea })));
+  scene.add(...haloMeshes());
 
   // Terres en points
   const mask = decodeMask();
   const pos = [], col = [];
-  const land = new THREE.Color(C.land), hub = new THREE.Color(C.hub);
+  const land = new THREE.Color(C.land);
   for (let r = 0; r < 90; r++) {
     const lat = 89 - r * 2;
     const skip = Math.max(1, Math.round(1 / Math.max(.15, Math.cos(lat * DEG))));
@@ -68,54 +101,25 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
       if (v === '0' || c % skip) continue;
       const p = toVec(lat, -179 + c * 2, R * 1.002);
       pos.push(p.x, p.y, p.z);
-      const k = v === '2' ? hub : land;
-      col.push(k.r, k.g, k.b);
+      col.push(land.r, land.g, land.b);
     }
   }
   const dotsGeo = new THREE.BufferGeometry();
   dotsGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   dotsGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const dots = new THREE.Points(dotsGeo, new THREE.PointsMaterial({ size: .034, map: dotTexture(), vertexColors: true, transparent: true, alphaTest: .5, sizeAttenuation: true }));
+  const dots = new THREE.Points(dotsGeo, new THREE.PointsMaterial({ size: .03, map: dotTexture(), vertexColors: true, transparent: true, alphaTest: .5, sizeAttenuation: true }));
   globe.add(dots);
 
-  // Zones d'intervention secondaires
-  PRESENCE.forEach((p) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(.009, 12, 12), new THREE.MeshBasicMaterial({ color: C.white }));
-    m.position.copy(toVec(p.lat, p.lon, R * 1.006));
-    globe.add(m);
-  });
-
-  // Marqueurs des hubs
+  // Repères des hubs : la molécule Donilab, toujours face à l'écran
+  const tex = moleculeTexture();
   const markers = HUBS.map((h, i) => {
-    const g = new THREE.Group();
-    const n = toVec(h.lat, h.lon).normalize();
-    g.position.copy(n.clone().multiplyScalar(R * 1.004));
-    g.lookAt(n.clone().multiplyScalar(2));
-    const core = new THREE.Mesh(new THREE.CircleGeometry(.022, 32), new THREE.MeshBasicMaterial({ color: C.white }));
-    const center = new THREE.Mesh(new THREE.CircleGeometry(.009, 24), new THREE.MeshBasicMaterial({ color: 0x0e2c52 }));
-    center.position.z = .001;
-    const ring = new THREE.Mesh(new THREE.RingGeometry(.026, .033, 48), new THREE.MeshBasicMaterial({ color: C.hub, transparent: true }));
-    const hit = new THREE.Mesh(new THREE.CircleGeometry(.07, 16), new THREE.MeshBasicMaterial({ visible: false }));
-    hit.userData.index = i;
-    g.add(core, center, ring, hit);
-    globe.add(g);
-    return { group: g, core, ring, hit, phase: i * .37 };
-  });
-
-  // Arcs depuis Bamako
-  const origin = toVec(HUBS[0].lat, HUBS[0].lon);
-  const arcs = HUBS.slice(1).map((h, k) => {
-    const end = toVec(h.lat, h.lon);
-    const dist = origin.distanceTo(end);
-    const mid = origin.clone().add(end).multiplyScalar(.5).normalize().multiplyScalar(R + .06 + dist * .35);
-    const curve = new THREE.QuadraticBezierCurve3(origin.clone().multiplyScalar(1.004), mid, end.clone().multiplyScalar(1.004));
-    const pts = curve.getPoints(80);
-    const geo = new THREE.BufferGeometry().setFromPoints(pts);
-    geo.setDrawRange(0, 0);
-    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: C.arc, transparent: true, opacity: .7 }));
-    const comet = new THREE.Mesh(new THREE.SphereGeometry(.012, 12, 12), new THREE.MeshBasicMaterial({ color: C.white }));
-    globe.add(line, comet);
-    return { index: k + 1, curve, line, geo, comet, drawn: 0, delay: k * .18 };
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true }));
+    sp.position.copy(toVec(h.lat, h.lon, R * 1.03));
+    sp.scale.setScalar(.065);
+    sp.userData.index = i;
+    sp.renderOrder = 2;
+    globe.add(sp);
+    return { sprite: sp, size: .065, phase: i * .5 };
   });
 
   // Étiquettes HTML
@@ -149,7 +153,7 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     const b = canvas.getBoundingClientRect();
     ndc.set(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
-    const hits = ray.intersectObjects(markers.map((m) => m.hit));
+    const hits = ray.intersectObjects(markers.map((m) => m.sprite));
     for (const h of hits) {
       const wp = h.object.getWorldPosition(new THREE.Vector3());
       if (wp.z > 0) return h.object.userData.index;
@@ -222,26 +226,13 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     }
     globe.rotation.set(state.lat, state.lon, 0);
 
-    // Arcs qui se dessinent puis comètes qui voyagent
-    arcs.forEach((a) => {
-      const on = a.index === state.selected;
-      const p = reduced ? 1 : Math.min(1, Math.max(0, (t - .6 - a.delay) / 1.4));
-      a.geo.setDrawRange(0, Math.floor(p * 81));
-      a.line.material.color.setHex(on ? C.arcOn : C.arc);
-      a.line.material.opacity = on ? 1 : .55;
-      const k = reduced ? 1 : ((t * .32 + a.delay) % 1);
-      a.comet.visible = p >= 1 && !reduced;
-      a.comet.position.copy(a.curve.getPoint(k));
-    });
-
-    // Marqueurs pulsants
+    // Repères : apparition douce, le hub choisi ou survolé grossit
     markers.forEach((m, i) => {
       const on = i === state.selected || i === state.hover;
-      const pr = reduced ? 0 : ((t * .8 + m.phase) % 1);
-      m.ring.scale.setScalar(1 + pr * (on ? 2.6 : 1.6));
-      m.ring.material.opacity = 1 - pr;
-      m.core.material.color.setHex(on ? C.hub : C.white);
-      m.core.scale.setScalar(on ? 1.35 : 1);
+      const intro = reduced ? 1 : Math.min(1, Math.max(0, (t - .4 - i * .12) / .8));
+      const target = m.size * (on ? 1.35 : 1) * (1 - Math.pow(1 - intro, 3));
+      m.cur = m.cur == null ? target : m.cur + (target - m.cur) * .15;
+      m.sprite.scale.setScalar(Math.max(.0001, m.cur));
     });
 
     renderer.render(scene, camera);
@@ -249,17 +240,17 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     // Étiquettes : position projetée, masquées derrière le globe
     const w = container.clientWidth, h = container.clientHeight;
     labels.forEach((el, i) => {
-      markers[i].group.getWorldPosition(tmp);
+      markers[i].sprite.getWorldPosition(tmp);
       const front = tmp.z > .15;
       tmp.project(camera);
       const x = (tmp.x * .5 + .5) * w, y = (-tmp.y * .5 + .5) * h;
       // Côté de l'étiquette pour éviter les chevauchements entre hubs proches (Mali)
       const side = LABEL_SIDE[i] || 'ne';
-      const lx = side.includes('w') ? x - el.offsetWidth - 12 : x + 12;
+      const lx = side.includes('w') ? x - el.offsetWidth - 20 : x + 20;
       const ly = side.includes('s') ? y + 6 : side === 'e' || side === 'w' ? y - 12 : y - 32;
       el.style.transform = `translate(${lx}px, ${ly}px)`;
-      const keyLabel = mode !== 'teaser' || HUBS[i].isNew || i === 0 || HUBS[i].lat > 30;
-      const shown = front && (keyLabel || i === state.selected || i === state.hover);
+      // Étiquette seulement pour le hub choisi ou survolé (plus de texte partout)
+      const shown = front && (i === state.hover || (mode !== 'teaser' && i === state.selected));
       el.style.opacity = shown ? 1 : 0;
       el.style.pointerEvents = shown ? 'auto' : 'none';
       el.classList.toggle('is-on', i === state.selected || i === state.hover);

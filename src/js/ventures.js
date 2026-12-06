@@ -1,0 +1,80 @@
+// Entrepreneurs accompagnés : cartes « logo seul » dans un carrousel (accueil et rapport).
+// Les logos sont des logos provisoires générés ici : remplacez-les par les vrais logos
+// en ajoutant logo: 'img/entrepreneurs/nom.png' dans ENTREPRENEURS (data.js).
+import { ENTREPRENEURS } from './data.js';
+import { esc } from './render.js';
+import { REDUCED } from './motion.js';
+
+// Formes de logos provisoires (blanc sur fond de couleur)
+const MARKS = [
+  '<path d="M24 44C10 40 6 26 10 8c14 4 20 18 14 36z"/><path d="M26 44c2-14 10-22 18-24 0 12-6 22-18 24z" opacity=".65"/>',
+  '<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="24" cy="24" r="7"/>',
+  '<path d="M6 28 24 10l18 18-6 6-12-12-12 12z"/><path d="M6 42l18-18 18 18H30l-6-6-6 6z" opacity=".65"/>',
+  '<path d="M6 6h18A18 18 0 0 1 6 24z"/><path d="M42 42H24a18 18 0 0 1 18-18z"/><path d="M24 6a18 18 0 0 1 18 18H24z" opacity=".65"/>',
+  '<path d="M24 4c10 12 16 21 16 28a16 16 0 0 1-32 0c0-7 6-16 16-28z"/>',
+  '<circle cx="24" cy="30" r="11"/><path d="M4 44h40v-4H4z"/><path d="M24 4v8M9 11l5 5M39 11l-5 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  '<path d="M24 4 44 24 24 44 4 24z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><path d="M24 16l8 8-8 8-8-8z"/>',
+];
+const TONES = ['blue', 'lime', 'navy'];
+const mark = (i, cls) => `<svg class="${cls}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${MARKS[i % MARKS.length]}</svg>`;
+const GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+const CHEV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+
+const card = (e, i) => `
+  <article class="v-card" role="listitem" aria-label="${esc(e.company)}">
+    <div class="v-tile tone-${TONES[i % TONES.length]}">
+      <span class="v-logo">${e.logo ? `<img src="${e.logo}" alt="${esc(e.company)}">` : `${mark(i, 'v-logo-mark')}<b>${esc(e.company)}</b>`}</span>
+      <span class="v-go">${GO}</span>
+      ${e.logo ? '' : mark(i, 'v-mark')}
+    </div>
+    <p class="v-text"><b>${esc(e.company)}</b> · ${esc(e.sector)}, ${esc(e.place)}.</p>
+  </article>`;
+
+export function ventures(label = 'Entrepreneurs accompagnés') {
+  return `
+    <div class="ventures">
+      <button type="button" class="v-arrow is-prev" aria-label="Entrepreneur précédent" disabled>${CHEV('M15 18 9 12l6-6')}</button>
+      <div class="v-track" tabindex="0" role="list" aria-label="${esc(label)}" data-cursor="Glisser">
+        ${ENTREPRENEURS.map((e, i) => card(e, i)).join('')}
+      </div>
+      <button type="button" class="v-arrow is-next" aria-label="Entrepreneur suivant">${CHEV('m9 18 6-6-6-6')}</button>
+    </div>`;
+}
+
+export function initVentures(root, gsap) {
+  root.querySelectorAll('.ventures').forEach((box) => {
+    const track = box.querySelector('.v-track');
+    const prev = box.querySelector('.is-prev'), next = box.querySelector('.is-next');
+    const cards = [...track.children];
+    const step = (d) => track.scrollBy({ left: d * (cards[0].offsetWidth + 20), behavior: REDUCED ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+
+    // Glisser à la souris
+    let drag = null;
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, left: track.scrollLeft, moved: 0 }; track.classList.add('is-dragging'); });
+    window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.abs(dx); track.scrollLeft = drag.left - dx; });
+    window.addEventListener('pointerup', () => { if (!drag) return; track.classList.remove('is-dragging'); drag = null; });
+
+    // Apparition : les cartes montent l'une après l'autre, le logo central tourne en place
+    if (!REDUCED && gsap) {
+      cards.forEach((c) => { c.style.opacity = 0; });
+      const io = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        gsap.fromTo(cards, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .08, clearProps: 'transform' });
+        gsap.from(track.querySelectorAll('.v-mark'), { scale: .4, rotate: -40, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', stagger: .08, delay: .2, clearProps: 'transform,opacity' });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      io.observe(track);
+    }
+  });
+}
