@@ -55,7 +55,7 @@ body.on-dark .site-header:not(.is-scrolled) .menu a[aria-current] { color: #fff;
 .btn::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--navy); transform: translateY(101%); transition: transform .5s var(--ease-out); }
 .btn:hover::before { transform: none; }
 .btn:active { transform: translate(var(--mx), var(--my)) scale(.96); }
-.btn .ar { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.btn .ar { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, .16); overflow: hidden; }
 .btn .ar svg { width: 14px; height: 14px; }
 .btn:hover .ar svg { animation: arrow-loop .6s var(--ease-out); }
 @keyframes arrow-loop { 0% { transform: none; } 45% { transform: translateX(20px); } 46% { transform: translateX(-20px); } 100% { transform: none; } }
