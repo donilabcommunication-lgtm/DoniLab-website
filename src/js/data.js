@@ -220,13 +220,13 @@ export const CHANGES = [
 
 // photo : image d'illustration (Unsplash), à remplacer par une vraie photo de l'entrepreneur
 export const ENTREPRENEURS = [
-  { photo: 'https://images.unsplash.com/photo-1509100194014-d49809396daa?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Kone Agroécologique', name: 'Mariétou KONE', place: 'Zégoua, Sikasso', sector: 'Agriculture durable', wins: ['Formalisation de l’entreprise lancée', 'Ventes en hausse grâce à une production planifiée'], color: 'lime' },
-  { photo: 'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Fini Sô', name: 'Fatoumata Titai DIARRA', place: 'Korofina, Bamako', sector: 'Transformation du fonio', wins: ['Chiffre d’affaires en hausse, coûts maîtrisés', 'Plus de visibilité sur les réseaux sociaux'], color: 'blue' },
-  { photo: 'https://images.unsplash.com/photo-1607240204413-e51a4afa6f12?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Agri Sam', name: 'Aboubacar Sidiki DRAMÉ', place: 'Sébougou, Ségou', sector: 'Embouche bovine', wins: ['Plan d’affaires structuré', 'Réseau commercial élargi'], color: 'navy' },
-  { photo: 'https://images.unsplash.com/photo-1611432579402-7037e3e2c1e4?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Natu Agro', name: 'Kadidia BALLO dite Tindiè', place: 'Ségou', sector: 'Chips de pommes de terre', wins: ['Modèle d’affaires clarifié', 'Une page Facebook pro qui fait vendre'], color: 'lime' },
-  { photo: 'https://images.unsplash.com/photo-1573496799515-eebbb63814f2?w=640&h=520&fit=crop&crop=faces&q=75', company: 'An Ka', name: 'Rokia Siaka KANTÉ', place: 'Hamadaye, Sikasso', sector: 'Farine enrichie', wins: ['5 nouveaux points de vente', 'Lauréate « Her Progress Story » d’UBA'], color: 'blue' },
-  { photo: 'https://images.unsplash.com/photo-1563132337-f159f484226c?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Mira Délice', name: 'Mariam SANOGO', place: 'Macourani, Sikasso', sector: 'Agroalimentaire', wins: ['Entreprise formalisée', 'Présente dans 5 points de vente'], color: 'navy' },
-  { photo: 'https://images.unsplash.com/photo-1615884764168-3b5d41db1f9f?w=640&h=520&fit=crop&crop=faces&q=75', company: 'Ferme Agro Amala', name: 'Cheick Amad Amala DOUMBIA', place: 'Pelengana, Ségou', sector: 'Agriculture et élevage', wins: ['RCCM et compte bancaire obtenus', 'Gestion comptable tracée'], color: 'lime' },
+  { photo: 'https://images.unsplash.com/photo-1509100194014-d49809396daa?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-1.webp', company: 'Kone Agroécologique', name: 'Mariétou KONE', place: 'Zégoua, Sikasso', sector: 'Agriculture durable', wins: ['Formalisation de l’entreprise lancée', 'Ventes en hausse grâce à une production planifiée'], color: 'lime' },
+  { photo: 'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-2.webp', company: 'Fini Sô', name: 'Fatoumata Titai DIARRA', place: 'Korofina, Bamako', sector: 'Transformation du fonio', wins: ['Chiffre d’affaires en hausse, coûts maîtrisés', 'Plus de visibilité sur les réseaux sociaux'], color: 'blue' },
+  { photo: 'https://images.unsplash.com/photo-1607240204413-e51a4afa6f12?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-3.webp', company: 'Agri Sam', name: 'Aboubacar Sidiki DRAMÉ', place: 'Sébougou, Ségou', sector: 'Embouche bovine', wins: ['Plan d’affaires structuré', 'Réseau commercial élargi'], color: 'navy' },
+  { photo: 'https://images.unsplash.com/photo-1611432579402-7037e3e2c1e4?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-4.webp', company: 'Natu Agro', name: 'Kadidia BALLO dite Tindiè', place: 'Ségou', sector: 'Chips de pommes de terre', wins: ['Modèle d’affaires clarifié', 'Une page Facebook pro qui fait vendre'], color: 'lime' },
+  { photo: 'https://images.unsplash.com/photo-1573496799515-eebbb63814f2?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-5.webp', company: 'An Ka', name: 'Rokia Siaka KANTÉ', place: 'Hamadaye, Sikasso', sector: 'Farine enrichie', wins: ['5 nouveaux points de vente', 'Lauréate « Her Progress Story » d’UBA'], color: 'blue' },
+  { photo: 'https://images.unsplash.com/photo-1563132337-f159f484226c?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-6.webp', company: 'Mira Délice', name: 'Mariam SANOGO', place: 'Macourani, Sikasso', sector: 'Agroalimentaire', wins: ['Entreprise formalisée', 'Présente dans 5 points de vente'], color: 'navy' },
+  { photo: 'https://images.unsplash.com/photo-1615884764168-3b5d41db1f9f?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-7.webp', company: 'Ferme Agro Amala', name: 'Cheick Amad Amala DOUMBIA', place: 'Pelengana, Ségou', sector: 'Agriculture et élevage', wins: ['RCCM et compte bancaire obtenus', 'Gestion comptable tracée'], color: 'lime' },
 ];
 
 export const STORY = {
@@ -265,4 +265,12 @@ export const REPORTS = [
   { year: '2023', cover: DL + '1737731112002.jpg' },
   { year: '2022', cover: DL + '1737731206799.jpg' },
   { year: '2019', cover: DL + '1737559396271.png' },
+];
+
+// Témoignages (accueil, avant l'appel à candidater).
+// Textes provisoires rédigés à partir des résultats de chaque entrepreneur : à faire valider par eux.
+export const TESTIMONIALS = [
+  { quote: 'Avec Donilab, j’ai appris à planifier ma production. Aujourd’hui je vends plus, et mon entreprise est en route vers la formalisation.', name: 'Mariétou KONE', role: 'Fondatrice, Kone Agroécologique', photo: 'img/entrepreneurs/person-1.webp' },
+  { quote: 'Mon plan d’affaires est enfin structuré. L’accompagnement m’a ouvert un réseau de clients que je n’aurais jamais atteint seul.', name: 'Aboubacar Sidiki DRAMÉ', role: 'Fondateur, Agri Sam', photo: 'img/entrepreneurs/person-3.webp' },
+  { quote: 'RCCM, compte bancaire, comptabilité tenue au jour le jour : Donilab m’a aidé à faire de ma ferme une vraie entreprise.', name: 'Cheick Amad Amala DOUMBIA', role: 'Fondateur, Ferme Agro Amala', photo: 'img/entrepreneurs/person-7.webp' },
 ];

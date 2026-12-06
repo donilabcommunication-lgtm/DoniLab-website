@@ -342,3 +342,24 @@
   .v-card { flex-basis: 78%; min-width: 0; }
   .v-arrow { display: none; }
 }
+.v-person { position: absolute; left: 50%; bottom: 0; height: 80%; width: auto; max-width: 118%; object-fit: contain; object-position: bottom; translate: -50% 0; transform-origin: 50% 100%; transition: transform .8s var(--ease-out); pointer-events: none; user-select: none; }
+.v-card:hover .v-person { transform: scale(1.04); }
+
+/* Témoignages (accueil) */
+.testimonials { text-align: center; }
+.t-stage { display: grid; }
+.t-item { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transition: opacity .5s, visibility 0s .5s; }
+.t-item.is-on { visibility: visible; opacity: 1; transition: opacity .5s; }
+.t-item blockquote { max-width: 980px; margin: 0 auto; font: 500 clamp(22px, 2.6vw, 36px)/1.4 var(--font-body); letter-spacing: -.01em; color: var(--ink); }
+.t-item figcaption { display: inline-flex; align-items: center; gap: 22px; margin-top: clamp(32px, 4vw, 48px); text-align: left; }
+.t-item figcaption b { display: block; font: 700 clamp(18px, 1.6vw, 22px)/1.2 var(--font-title); color: var(--ink); }
+.t-item figcaption small { display: block; margin-top: 4px; font-size: 15px; color: var(--mute); }
+.t-avatar { position: relative; flex: none; width: 104px; height: 104px; }
+.t-avatar::before { content: ''; position: absolute; inset: 16% 0 0; border-radius: 24px; background: var(--lime); transform: rotate(-8deg); }
+.t-avatar img { position: absolute; left: 10%; bottom: 0; width: 80%; height: 120%; object-fit: cover; object-position: 50% 0; border-radius: 0 0 20px 20px; }
+.t-nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: clamp(32px, 4vw, 48px); }
+.t-btn { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .3s, color .3s, transform .4s var(--ease-out); }
+.t-btn.is-prev { background: var(--ink); color: #fff; }
+.t-btn:hover { background: var(--blue); border-color: var(--blue); color: #fff; transform: scale(1.06); }
+.t-btn svg { width: 22px; height: 22px; }
+@media (max-width: 600px) { .t-nav { justify-content: center; } .t-avatar { width: 84px; height: 84px; } }

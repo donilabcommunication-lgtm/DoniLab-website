@@ -1,4 +1,4 @@
-import { PARTNER_LOGOS, FIGURES, EXPERTISES, HUBS } from '../data.js';
+import { PARTNER_LOGOS, FIGURES, EXPERTISES, HUBS, TESTIMONIALS } from '../data.js';
 import { icon, esc, figureItem, arrow } from '../render.js';
 import { marquee } from '../ui.js';
 import { ventures, initVentures } from '../ventures.js';
@@ -17,12 +17,43 @@ export function render() {
       <span class="link-arrow">Découvrir ${arrow()}</span>
     </a>`).join('');
   $('#home-ventures').innerHTML = ventures();
+  $('#testimonials').innerHTML = TESTIMONIALS.map((t, i) => `
+    <figure class="t-item${i ? '' : ' is-on'}"${i ? ' aria-hidden="true"' : ''}>
+      <blockquote>« ${esc(t.quote)} »</blockquote>
+      <figcaption>
+        <span class="t-avatar"><img src="${t.photo}" alt="" loading="lazy" decoding="async"></span>
+        <span><b>${esc(t.name)}</b><small>${esc(t.role)}</small></span>
+      </figcaption>
+    </figure>`).join('');
   $('#home-hubs').innerHTML = HUBS.map((h) => `<li${h.isNew ? ' class="is-new"' : ''}>${esc(h.name.replace('Donilab ', ''))}${h.isNew ? ' · nouveau' : ''}</li>`).join('');
 }
 
 export function init({ gsap, ScrollTrigger, reduced }) {
   marquee($('#marquee'));
   initVentures(document, reduced ? null : gsap);
+
+  // Témoignages : un à la fois, flèches + défilement automatique (pause au survol)
+  const items = [...document.querySelectorAll('.t-item')];
+  let cur = 0, timer = null;
+  const show = (n) => {
+    const prev = items[cur];
+    cur = (n + items.length) % items.length;
+    const next = items[cur];
+    if (prev === next) return;
+    prev.classList.remove('is-on'); prev.setAttribute('aria-hidden', 'true');
+    next.classList.add('is-on'); next.removeAttribute('aria-hidden');
+    if (!reduced) {
+      gsap.fromTo(next.querySelector('blockquote'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .9, ease: 'expo.out' });
+      gsap.fromTo(next.querySelector('figcaption'), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: .9, delay: .12, ease: 'expo.out' });
+    }
+  };
+  const auto = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => show(cur + 1), 7000); };
+  document.querySelector('.t-btn.is-prev').addEventListener('click', () => { show(cur - 1); auto(); });
+  document.querySelector('.t-btn.is-next').addEventListener('click', () => { show(cur + 1); auto(); });
+  const sec = document.querySelector('.testimonials');
+  sec.addEventListener('pointerenter', () => clearInterval(timer));
+  sec.addEventListener('pointerleave', auto);
+  auto();
 
   // Héros : la photo suit légèrement le pointeur
   const media = $('.home-hero-media');

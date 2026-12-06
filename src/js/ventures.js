@@ -1,5 +1,5 @@
 // Entrepreneurs accompagnés : cartes « logo seul » dans un carrousel (accueil et rapport).
-// Les logos sont des logos provisoires générés ici : remplacez-les par les vrais logos
+// Photos détourées (provisoires) dans img/entrepreneurs, logos provisoires générés ici : remplacez-les par les vrais logos
 // en ajoutant logo: 'img/entrepreneurs/nom.png' dans ENTREPRENEURS (data.js).
 import { ENTREPRENEURS } from './data.js';
 import { esc } from './render.js';
@@ -25,7 +25,7 @@ const card = (e, i) => `
     <div class="v-tile tone-${TONES[i % TONES.length]}">
       <span class="v-logo">${e.logo ? `<img src="${e.logo}" alt="${esc(e.company)}">` : `${mark(i, 'v-logo-mark')}<b>${esc(e.company)}</b>`}</span>
       <span class="v-go">${GO}</span>
-      ${e.logo ? '' : mark(i, 'v-mark')}
+      ${e.cutout ? `<img class="v-person" src="${e.cutout}" alt="" loading="lazy" decoding="async">` : e.logo ? '' : mark(i, 'v-mark')}
     </div>
     <p class="v-text"><b>${esc(e.company)}</b> · ${esc(e.sector)}, ${esc(e.place)}.</p>
   </article>`;
@@ -72,6 +72,7 @@ export function initVentures(root, gsap) {
         if (!en.isIntersecting) return;
         io.disconnect();
         gsap.fromTo(cards, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .08, clearProps: 'transform' });
+        gsap.from(track.querySelectorAll('.v-person'), { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, delay: .15, clearProps: 'transform,opacity' });
         gsap.from(track.querySelectorAll('.v-mark'), { scale: .4, rotate: -40, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', stagger: .08, delay: .2, clearProps: 'transform,opacity' });
       }, { rootMargin: '0px 0px -10% 0px' });
       io.observe(track);
