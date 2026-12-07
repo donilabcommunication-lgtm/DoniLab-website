@@ -1,15 +1,17 @@
 // Globe 3D interactif des hubs Donilab (Three.js).
-// Terres en points (masque 2° issu de Natural Earth), pays des hubs en vert,
+// Terres en points (masque 2° issu de Natural Earth), pays des hubs en points verts plus fins
+// (le pays du hub choisi ressort en vert clair),
 // arcs animés depuis Bamako, marqueurs pulsants, rotation à la souris et au doigt.
 import * as THREE from 'three';
 import MASK_RLE from './land-mask.txt?raw';
 import { HUBS, PRESENCE } from './data.js';
+import { HUB_COUNTRIES, DROP } from './hub-countries.js';
 
 const DEG = Math.PI / 180;
 // Position des étiquettes : Bamako, Ségou, Mopti, Sikasso, Bénin, France
 const LABEL_SIDE = ['w', 'e', 'ne', 'sw', 'se', 'ne'];
 const R = 1;
-const C = { sea: 0x183f72, land: 0xc9daee, hub: 0x94b521, arc: 0xc9daee, arcOn: 0x94b521, white: 0xffffff };
+const C = { sea: 0x183f72, land: 0xc9daee, hub: 0x94b521, hubOn: 0xc6e85a, arc: 0xc9daee, arcOn: 0x94b521, white: 0xffffff };
 
 function decodeMask() {
   let out = '';
@@ -65,11 +67,10 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     const skip = Math.max(1, Math.round(1 / Math.max(.15, Math.cos(lat * DEG))));
     for (let c = 0; c < 180; c++) {
       const v = mask[r * 180 + c];
-      if (v === '0' || c % skip) continue;
+      if (v === '0' || c % skip || DROP.has(r * 180 + c)) continue;
       const p = toVec(lat, -179 + c * 2, R * 1.002);
       pos.push(p.x, p.y, p.z);
-      const k = v === '2' ? hub : land;
-      col.push(k.r, k.g, k.b);
+      col.push(land.r, land.g, land.b);
     }
   }
   const dotsGeo = new THREE.BufferGeometry();
@@ -77,6 +78,19 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
   dotsGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   const dots = new THREE.Points(dotsGeo, new THREE.PointsMaterial({ size: .034, map: dotTexture(), vertexColors: true, transparent: true, alphaTest: .5, sizeAttenuation: true }));
   globe.add(dots);
+
+  // Pays des hubs : grille plus fine de points verts, un calque par pays
+  const tex = dots.material.map;
+  const countries = {};
+  Object.entries(HUB_COUNTRIES).forEach(([code, pts]) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flatMap(([la, lo]) => toVec(la, lo, R * 1.003).toArray()), 3));
+    const mat = new THREE.PointsMaterial({ size: .028, map: tex, color: C.hub, transparent: true, alphaTest: .5, sizeAttenuation: true });
+    globe.add(new THREE.Points(g, mat));
+    countries[code] = mat;
+  });
+  const countryOf = (i) => (i < 4 ? 'MLI' : i === 4 ? 'BEN' : 'FRA');
+  const hubCol = new THREE.Color(C.hub), hubOnCol = new THREE.Color(C.hubOn);
 
   // Zones d'intervention secondaires
   PRESENCE.forEach((p) => {
@@ -232,6 +246,14 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
       const k = reduced ? 1 : ((t * .32 + a.delay) % 1);
       a.comet.visible = p >= 1 && !reduced;
       a.comet.position.copy(a.curve.getPoint(k));
+    });
+
+    // Pays du hub choisi (ou survolé) : points plus clairs et plus gros
+    const active = countryOf(state.hover >= 0 ? state.hover : state.selected);
+    Object.entries(countries).forEach(([code, mat]) => {
+      const on = code === active;
+      mat.color.lerp(on ? hubOnCol : hubCol, .12);
+      mat.size += ((on ? .036 : .028) - mat.size) * .12;
     });
 
     // Marqueurs pulsants
