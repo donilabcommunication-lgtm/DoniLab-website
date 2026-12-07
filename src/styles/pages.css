@@ -39,12 +39,13 @@
 .exp-card .link-arrow { margin-top: 24px; }
 
 /* ---------- Accueil : histoires (défilement horizontal) ---------- */
-.stories { background: var(--navy); color: #fff; overflow: hidden; }
+.stories { background: var(--mist); color: var(--ink); overflow: hidden; }
+.stories-head h2 { color: var(--blue); }
 .stories-pin { display: flex; flex-direction: column; gap: clamp(36px, 4vw, 56px); padding: clamp(88px, 10vw, 140px) 0; }
 .stories-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 48px; align-items: end; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
 .stories-head .eyebrow { grid-column: 1 / -1; }
 .stories-head h2 { grid-row: 2 / 4; }
-.stories-head .lead { color: var(--sky); margin-bottom: 18px; }
+.stories-head .lead { color: var(--slate); margin-bottom: 18px; }
 .stories-head .link-arrow { justify-self: start; }
 .link-light { color: #fff; }
 .link-light .ar { background: rgba(255, 255, 255, .1); }
@@ -325,8 +326,8 @@
 .v-card:hover .v-go { transform: translate(4px, -4px); }
 .v-text { margin-top: 16px; font-size: 14.5px; line-height: 1.5; color: var(--mute); }
 .v-text b { color: var(--ink); font-weight: 700; }
-.stories .v-text { color: var(--sky); }
-.stories .v-text b { color: #fff; }
+.stories .v-text { color: var(--slate); }
+.stories .v-text b { color: var(--ink); }
 .v-arrow { position: absolute; top: calc((100% - 60px) / 2); z-index: 2; width: 52px; height: 52px; border: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--ink); box-shadow: 0 10px 30px rgba(15, 30, 51, .18); cursor: pointer; transition: opacity .3s, transform .4s var(--ease-out); translate: 0 -50%; }
 .v-arrow svg { width: 20px; height: 20px; }
 .v-arrow:hover { transform: scale(1.08); }
@@ -407,9 +408,9 @@
 .v-photo.tone-navy .v-badge { color: var(--navy); }
 .v-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
 .v-head h3 { font: 700 clamp(24px, 2.2vw, 32px)/1.1 var(--font-title); letter-spacing: -.01em; margin: 0; color: var(--ink); }
-.stories .v-head h3 { color: #fff; }
+.stories .v-head h3 { color: var(--ink); }
 .v-head .v-go { position: static; flex: none; width: 24px; height: 24px; color: inherit; }
-.stories .v-head .v-go { color: #fff; }
+.stories .v-head .v-go { color: var(--blue); }
 .v-card .v-text { margin-top: 10px; font-size: 16px; padding-right: 8%; }
 .ent-tile.v-photo { aspect-ratio: 4 / 4.6; border-radius: 10px; }
 @media (max-width: 600px) { .v-card { flex-basis: 86%; } .v-badge { padding: 10px 14px; } .v-badge b { font-size: 14px; } }
