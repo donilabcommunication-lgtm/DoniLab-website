@@ -13,7 +13,7 @@
 .hero-stats small { display: block; max-width: 150px; margin-top: 8px; font-size: 14px; line-height: 1.4; color: var(--slate); }
 .home-hero-media { position: relative; }
 .home-hero-photo { position: absolute; inset: var(--header-h) 0 0 0; overflow: hidden; border-top-left-radius: clamp(80px, 13vw, 200px); }
-.home-hero-photo img { width: 100%; height: 118%; object-fit: cover; }
+.home-hero-photo img { width: 100%; height: 118%; object-fit: cover; object-position: 58% 20%; }
 .chip-a { left: -36px; bottom: 64px; }
 .chip-b { right: 28px; top: calc(var(--header-h) + 32px); }
 .scroll-cue { position: absolute; left: var(--gutter); bottom: 24px; width: 26px; height: 42px; border-radius: 14px; background: #fff; display: grid; justify-items: center; padding-top: 8px; }
