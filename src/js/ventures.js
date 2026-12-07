@@ -25,7 +25,7 @@ export const entSlug = (e) => e.company.toLowerCase().normalize('NFD').replace(/
 export const storyUrl = (e) => `histoire.html?e=${entSlug(e)}`;
 
 export const card = (e, i) => `
-  <a class="v-card" role="listitem" href="${storyUrl(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire">
+  <a class="v-card" role="listitem" href="${storyUrl(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire" draggable="false">
     <div class="v-photo tone-${TONES[i % TONES.length]}">
       <img class="v-img" src="${e.photo}" alt="${esc(e.name)}, ${esc(e.company)}" loading="lazy" decoding="async" draggable="false">
       <span class="v-badge">${e.logo ? `<img src="${e.logo}" alt="">` : `${mark(i, 'v-badge-mark')}<b>${esc(e.company)}</b>`}</span>
@@ -59,14 +59,16 @@ export function initVentures(root, gsap) {
       prev.disabled = track.scrollLeft <= 2;
       next.disabled = track.scrollLeft >= max;
     };
+    track.addEventListener('dragstart', (e) => e.preventDefault());
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
 
     // Glisser à la souris
     let drag = null;
-    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, left: track.scrollLeft, moved: 0 }; track.classList.add('is-dragging'); });
-    window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.abs(dx); track.scrollLeft = drag.left - dx; });
+    // La classe is-dragging (qui coupe les clics sur les cartes) n'est posée qu'après un vrai glissé : un simple clic ouvre l'histoire.
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, left: track.scrollLeft, moved: 0 }; });
+    window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx)); if (drag.moved > 6) { track.classList.add('is-dragging'); track.scrollLeft = drag.left - dx; } });
     window.addEventListener('pointerup', () => { if (!drag) return; track.classList.remove('is-dragging'); const moved = drag.moved; drag = null; if (moved > 6) track.addEventListener('click', (ev) => ev.preventDefault(), { capture: true, once: true }); });
 
     // Apparition : les cartes montent l'une après l'autre, le logo central tourne en place
