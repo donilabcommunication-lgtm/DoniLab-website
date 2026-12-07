@@ -22,8 +22,10 @@ const CHEV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 
 export const entSlug = (e) => e.company.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-const card = (e, i) => `
-  <a class="v-card" role="listitem" href="pour-les-entrepreneurs.html#${entSlug(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire">
+export const storyUrl = (e) => `histoire.html?e=${entSlug(e)}`;
+
+export const card = (e, i) => `
+  <a class="v-card" role="listitem" href="${storyUrl(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire">
     <div class="v-photo tone-${TONES[i % TONES.length]}">
       <img class="v-img" src="${e.photo}" alt="${esc(e.name)}, ${esc(e.company)}" loading="lazy" decoding="async" draggable="false">
       <span class="v-badge">${e.logo ? `<img src="${e.logo}" alt="">` : `${mark(i, 'v-badge-mark')}<b>${esc(e.company)}</b>`}</span>
@@ -32,12 +34,12 @@ const card = (e, i) => `
     <p class="v-text">${esc(e.sector)}, ${esc(e.place)}. ${esc(e.wins[0])}.</p>
   </a>`;
 
-export function ventures(label = 'Entrepreneurs accompagnés') {
+export function ventures(label = 'Entrepreneurs accompagnés', list = ENTREPRENEURS) {
   return `
     <div class="ventures">
       <button type="button" class="v-arrow is-prev" aria-label="Entrepreneur précédent" disabled>${CHEV('M15 18 9 12l6-6')}</button>
       <div class="v-track" tabindex="0" role="list" aria-label="${esc(label)}" data-cursor="Glisser">
-        ${ENTREPRENEURS.map((e, i) => card(e, i)).join('')}
+        ${list.map((e) => card(e, ENTREPRENEURS.indexOf(e))).join('')}
       </div>
       <button type="button" class="v-arrow is-next" aria-label="Entrepreneur suivant">${CHEV('m9 18 6-6-6-6')}</button>
     </div>`;

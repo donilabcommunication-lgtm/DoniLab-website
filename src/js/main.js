@@ -20,6 +20,7 @@ const PAGES = {
   expertise: () => import('./pages/expertise.js'),
   programmes: () => import('./pages/programmes.js'),
   entrepreneurs: () => import('./pages/entrepreneurs.js'),
+  histoire: () => import('./pages/histoire.js'),
   hubs: () => import('./pages/hubs.js'),
   rapport: () => import('./pages/rapport.js'),
   contact: () => import('./pages/contact.js'),
