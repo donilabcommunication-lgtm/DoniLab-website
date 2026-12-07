@@ -1,13 +1,14 @@
-import { PARTNER_LOGOS, FIGURES, EXPERTISES, HUBS, TESTIMONIALS } from '../data.js';
+import { PARTNER_LOGOS, FIGURES, EXPERTISES, HUBS, TESTIMONIALS, ENTREPRENEURS } from '../data.js';
+const storyOf = (t) => { const e = ENTREPRENEURS.find((x) => x.name === t.name); return e && storyUrl(e); };
 import { icon, esc, figureItem, arrow } from '../render.js';
 import { marquee } from '../ui.js';
-import { ventures, initVentures } from '../ventures.js';
+import { ventures, initVentures, storyUrl } from '../ventures.js';
 import { createGlobe } from '../globe.js';
 
 const $ = (s) => document.querySelector(s);
 
 export function render() {
-  $('#marquee').innerHTML = PARTNER_LOGOS.map((l) => `<span class="marquee-item"><img src="img/${l}.jpg" alt="" loading="lazy"></span>`).join('');
+  $('#marquee').innerHTML = PARTNER_LOGOS.map(([l, href, name]) => `<a class="marquee-item" href="${href}"><img src="img/${l}.jpg" alt="${esc(name)}" loading="lazy"></a>`).join('');
   $('#home-figures').innerHTML = FIGURES.map((f) => figureItem(f)).join('');
   $('#home-expertises').innerHTML = EXPERTISES.map((x, i) => `
     <a class="card exp-card" href="expertise.html#${x.id}" data-tilt>
@@ -22,7 +23,7 @@ export function render() {
       <blockquote>« ${esc(t.quote)} »</blockquote>
       <figcaption>
         <span class="t-avatar"><img src="${t.photo}" alt="" loading="lazy" decoding="async"></span>
-        <span><b>${esc(t.name)}</b><small>${esc(t.role)}</small></span>
+        <span><b>${esc(t.name)}</b><small>${esc(t.role)}</small>${storyOf(t) ? `<a class="t-link" href="${storyOf(t)}">Lire son histoire</a>` : ''}</span>
       </figcaption>
     </figure>`).join('');
   $('#home-hubs').innerHTML = HUBS.map((h) => `<li${h.isNew ? ' class="is-new"' : ''}>${esc(h.name.replace('Donilab ', ''))}${h.isNew ? ' · nouveau' : ''}</li>`).join('');

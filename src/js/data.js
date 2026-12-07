@@ -1,7 +1,14 @@
 // Contenus du site Donilab (source : donilab.ml, tableur du site et présentation institutionnelle).
 // Modifier ici pour mettre à jour les listes affichées sur les pages.
 
-export const PARTNER_LOGOS = ['logo_12', 'logo_08', 'logo_09', 'logo_10', 'logo_11', 'logo_13', 'logo_14', 'logo_15', 'africinnov'];
+// Bandeau partenaires : [logo, lien, nom]
+export const PARTNER_LOGOS = [
+  ['logo_12', 'programmes.html#orange-corners', 'Orange Corners Mali'], ['logo_08', 'programmes.html#sembe-rewbe', 'Sembe Rewbe'],
+  ['logo_09', 'programmes.html#facej', 'FACEJ'], ['logo_10', 'programmes.html#wefi-karite', 'WeFi'],
+  ['logo_11', 'programmes.html#go-green', 'Go Green'], ['logo_13', 'programmes.html#tisal', 'TISAL'],
+  ['logo_14', 'programmes.html#skill-up', 'Skill Up'], ['logo_15', 'programmes.html#construire-le-mali', 'Construire le Mali'],
+  ['africinnov', 'a-propos.html', 'Label Afric’innov'],
+];
 
 export const FIGURES = [
   { icon: 'people', value: 1872, dec: 0, suffix: '', label: 'entrepreneurs accompagnés depuis 2015' },
@@ -262,12 +269,15 @@ export const FAQ = [
   ['Le DoniFab est-il ouvert à tous ?', 'Le fablab accueille les porteurs de projets, seuls ou en équipe, pour prototyper, tester et fabriquer avec l’appui de notre équipe.'],
 ];
 
-// Couvertures des rapports publiés sur donilab.ml (la fiche 2018 du site reprend la couverture 2019)
+// Rapports publiés sur donilab.ml (liens PDF de www.donilab.ml/api/sites/dml).
+// 2023 et 2022 : pas encore de PDF en ligne, la carte mène au formulaire de contact.
 export const REPORTS = [
-  { year: '2024', cover: DL + '1744127503119.jpg' },
+  { year: '2024', cover: DL + '1744127503119.jpg', url: 'https://drive.google.com/file/d/1DU0pSq_PmR5xYIZPgaT191DqLx4Sn_VD/view?usp=sharing' },
   { year: '2023', cover: DL + '1737731112002.jpg' },
   { year: '2022', cover: DL + '1737731206799.jpg' },
-  { year: '2019', cover: DL + '1737559396271.png' },
+  { year: '2021', url: 'https://www.donilab.ml/Rapport_Donilab_2021.pdf' },
+  { year: '2020', url: 'https://www.donilab.ml/Rapport_Donilab_2020.pdf' },
+  { year: '2019', cover: DL + '1737559396271.png', url: 'https://www.donilab.ml/Rapport_Donilab_2019.pdf' },
 ];
 
 // Témoignages (accueil, avant l'appel à candidater).

@@ -9,10 +9,10 @@ export function render() {
   $('#changes').innerHTML = CHANGES.map(([ic, t, p]) => `<div class="card"><span class="icon-box">${icon(ic)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
   $('#carousel').innerHTML = ventures('Histoires d’entrepreneurs');
   $('#reports').innerHTML = REPORTS.map((r) => `
-    <a class="report" href="#" data-cursor="PDF">
-      <span class="report-cover"><img src="${r.cover}" alt="Couverture du rapport d’activité ${r.year}" loading="lazy" decoding="async"></span>
+    <a class="report" href="${r.url || 'contact.html#formulaire'}"${r.url ? ' target="_blank" rel="noopener" data-cursor="PDF"' : ' data-cursor="Demander"'}>
+      <span class="report-cover">${r.cover ? `<img src="${r.cover}" alt="Couverture du rapport d’activité ${r.year}" loading="lazy" decoding="async">` : `<span class="report-plain"><img src="img/donilab-logo-dark.png" alt=""><b>Rapport ${r.year}</b></span>`}</span>
       <h3>Rapport d’activité ${r.year}</h3>
-      <span class="dl">Télécharger le PDF <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2v9M3 7l4 4 4-4"/></svg></span>
+      <span class="dl">${r.url ? 'Télécharger le PDF' : 'Demander le rapport'} <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 2v9M3 7l4 4 4-4"/></svg></span>
     </a>`).join('');
 }
 
