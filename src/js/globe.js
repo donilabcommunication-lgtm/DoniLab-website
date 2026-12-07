@@ -8,6 +8,7 @@ import { HUBS, PRESENCE } from './data.js';
 import { HUB_COUNTRIES, DROP } from './hub-countries.js';
 
 const DEG = Math.PI / 180;
+// Vitesses volontairement lentes (rotation, comètes, pulsations, centrage sur un hub) : demande d’Idi, 7 déc.
 // Position des étiquettes : Bamako, Ségou, Mopti, Sikasso, Bénin, Côte d’Ivoire, France
 const LABEL_SIDE = ['w', 'e', 'ne', 'sw', 'se', 'w', 'ne'];
 const R = 1;
@@ -226,24 +227,24 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     const t = (now - t0) / 1000;
 
     if (state.target) {
-      state.lon += (state.target.lon - state.lon) * .07;
-      state.lat += (state.target.lat - state.lat) * .07;
+      state.lon += (state.target.lon - state.lon) * .035;
+      state.lat += (state.target.lat - state.lat) * .035;
       if (Math.abs(state.target.lon - state.lon) < .0005 && Math.abs(state.target.lat - state.lat) < .0005) state.target = null;
     } else if (!state.dragging) {
       state.lon += state.vel;
-      state.vel *= .94;
-      if (!reduced && Math.abs(state.vel) < .0005) state.lon += mode === 'teaser' ? .0016 : .0007;
+      state.vel *= .96;
+      if (!reduced && Math.abs(state.vel) < .0005) state.lon += mode === 'teaser' ? .0006 : .0003;
     }
     globe.rotation.set(state.lat, state.lon, 0);
 
     // Arcs qui se dessinent puis comètes qui voyagent
     arcs.forEach((a) => {
       const on = a.index === state.selected;
-      const p = reduced ? 1 : Math.min(1, Math.max(0, (t - .6 - a.delay) / 1.4));
+      const p = reduced ? 1 : Math.min(1, Math.max(0, (t - .8 - a.delay) / 2.8));
       a.geo.setDrawRange(0, Math.floor(p * 81));
       a.line.material.color.setHex(on ? C.arcOn : C.arc);
       a.line.material.opacity = on ? 1 : .55;
-      const k = reduced ? 1 : ((t * .32 + a.delay) % 1);
+      const k = reduced ? 1 : ((t * .12 + a.delay) % 1);
       a.comet.visible = p >= 1 && !reduced;
       a.comet.position.copy(a.curve.getPoint(k));
     });
@@ -259,7 +260,7 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     // Marqueurs pulsants
     markers.forEach((m, i) => {
       const on = i === state.selected || i === state.hover;
-      const pr = reduced ? 0 : ((t * .8 + m.phase) % 1);
+      const pr = reduced ? 0 : ((t * .35 + m.phase) % 1);
       m.ring.scale.setScalar(1 + pr * (on ? 2.6 : 1.6));
       m.ring.material.opacity = 1 - pr;
       m.core.material.color.setHex(on ? C.hub : C.white);
