@@ -8,8 +8,8 @@ import { HUBS, PRESENCE } from './data.js';
 import { HUB_COUNTRIES, DROP } from './hub-countries.js';
 
 const DEG = Math.PI / 180;
-// Position des étiquettes : Bamako, Ségou, Mopti, Sikasso, Bénin, France
-const LABEL_SIDE = ['w', 'e', 'ne', 'sw', 'se', 'ne'];
+// Position des étiquettes : Bamako, Ségou, Mopti, Sikasso, Bénin, Côte d’Ivoire, France
+const LABEL_SIDE = ['w', 'e', 'ne', 'sw', 'se', 'w', 'ne'];
 const R = 1;
 const C = { sea: 0x183f72, land: 0xc9daee, hub: 0x94b521, hubOn: 0xc6e85a, arc: 0xc9daee, arcOn: 0x94b521, white: 0xffffff };
 
@@ -89,7 +89,7 @@ export function createGlobe(container, { mode = 'full', onSelect, reduced = fals
     globe.add(new THREE.Points(g, mat));
     countries[code] = mat;
   });
-  const countryOf = (i) => (i < 4 ? 'MLI' : i === 4 ? 'BEN' : 'FRA');
+  const countryOf = (i) => HUBS[i]?.country;
   const hubCol = new THREE.Color(C.hub), hubOnCol = new THREE.Color(C.hubOn);
 
   // Zones d'intervention secondaires
