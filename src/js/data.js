@@ -18,32 +18,32 @@ export const FIGURES = [
 ];
 
 // Photos hébergées sur le site actuel de Donilab (donilab.ml)
-export const DL = 'https://api.donilab.ml/uploads/';
+export const DL = 'img/dl/'; // photos de donilab.ml converties en WebP (légères)
 export const PHOTOS = {
-  hero: DL + '1736996016966.jpg',      // espace de coworking Donilab
-  group: DL + '1737047477466.jpg',     // jeunes entrepreneurs
-  handshake: DL + '1738062937762.jpg', // partenariat
+  hero: DL + '1736996016966.webp',      // espace de coworking Donilab
+  group: DL + '1737047477466.webp',     // jeunes entrepreneurs
+  handshake: DL + '1738062937762.webp', // partenariat
 };
 
 // [nom, poste, photo]
 export const TEAM = [
-  ['Tidiane Ball', 'Directeur', DL + '1737457699937.jpg'],
-  ['Adama Aliou Maiga', 'Informaticien', DL + '1742201409671.jpg'],
-  ['Zancho Madeleine Dembélé', 'Chargée des ressources humaines', DL + '1737458082016.jpg'],
-  ['Issa Koné', 'Responsable administratif et financier', DL + '1742201558120.jpg'],
-  ['Dienebou Keita', 'Responsable communication', DL + '1737460393308.jpg'],
-  ['Hawa Traoré', 'Chargée des programmes', DL + '1737460669011.jpg'],
-  ['Wé Diarra', 'Responsable suivi-évaluation', DL + '1737460761727.jpg'],
-  ['Djrilla Maiga', 'Photographe et réalisateur', DL + '1742201442764.jpg'],
-  ['Idrissa Sylla', 'Graphiste', DL + '1742201476685.jpg'],
-  ['Kadidiatou Sissoko', 'Assistante comptable', DL + '1742201633669.jpg'],
-  ['Ousmane Serry', 'Chargé d’accompagnement', DL + '1742201673937.jpg'],
-  ['Djenebou Diabaté', 'Assistante de projet', DL + '1737548505573.jpg'],
-  ['Esaïe Diallo', 'Assistant chargé d’accompagnement', DL + '1737548792960.jpg'],
-  ['N’Daga Jean Luc Koné', 'Chargé d’accompagnement', DL + '1737548869887.jpg'],
-  ['Sidiki Diarra', 'Chargé d’accompagnement', DL + '1737548949114.jpg'],
-  ['Amara Koné', 'Comptable', DL + '1742201973441.jpg'],
-  ['Kadiatou Diarra', 'Chargée d’accompagnement', DL + '1742202773010.jpg'],
+  ['Tidiane Ball', 'Directeur', DL + '1737457699937.webp'],
+  ['Adama Aliou Maiga', 'Informaticien', DL + '1742201409671.webp'],
+  ['Zancho Madeleine Dembélé', 'Chargée des ressources humaines', DL + '1737458082016.webp'],
+  ['Issa Koné', 'Responsable administratif et financier', DL + '1742201558120.webp'],
+  ['Dienebou Keita', 'Responsable communication', DL + '1737460393308.webp'],
+  ['Hawa Traoré', 'Chargée des programmes', DL + '1737460669011.webp'],
+  ['Wé Diarra', 'Responsable suivi-évaluation', DL + '1737460761727.webp'],
+  ['Djrilla Maiga', 'Photographe et réalisateur', DL + '1742201442764.webp'],
+  ['Idrissa Sylla', 'Graphiste', DL + '1742201476685.webp'],
+  ['Kadidiatou Sissoko', 'Assistante comptable', DL + '1742201633669.webp'],
+  ['Ousmane Serry', 'Chargé d’accompagnement', DL + '1742201673937.webp'],
+  ['Djenebou Diabaté', 'Assistante de projet', DL + '1737548505573.webp'],
+  ['Esaïe Diallo', 'Assistant chargé d’accompagnement', DL + '1737548792960.webp'],
+  ['N’Daga Jean Luc Koné', 'Chargé d’accompagnement', DL + '1737548869887.webp'],
+  ['Sidiki Diarra', 'Chargé d’accompagnement', DL + '1737548949114.webp'],
+  ['Amara Koné', 'Comptable', DL + '1742201973441.webp'],
+  ['Kadiatou Diarra', 'Chargée d’accompagnement', DL + '1742202773010.webp'],
 ];
 
 export const EXPERTISES = [
@@ -272,12 +272,12 @@ export const FAQ = [
 // Rapports publiés sur donilab.ml (liens PDF de www.donilab.ml/api/sites/dml).
 // 2023 et 2022 : pas encore de PDF en ligne, la carte mène au formulaire de contact.
 export const REPORTS = [
-  { year: '2024', cover: DL + '1744127503119.jpg', url: 'https://drive.google.com/file/d/1DU0pSq_PmR5xYIZPgaT191DqLx4Sn_VD/view?usp=sharing' },
-  { year: '2023', cover: DL + '1737731112002.jpg' },
-  { year: '2022', cover: DL + '1737731206799.jpg' },
+  { year: '2024', cover: DL + '1744127503119.webp', url: 'https://drive.google.com/file/d/1DU0pSq_PmR5xYIZPgaT191DqLx4Sn_VD/view?usp=sharing' },
+  { year: '2023', cover: DL + '1737731112002.webp' },
+  { year: '2022', cover: DL + '1737731206799.webp' },
   { year: '2021', url: 'https://www.donilab.ml/Rapport_Donilab_2021.pdf' },
   { year: '2020', url: 'https://www.donilab.ml/Rapport_Donilab_2020.pdf' },
-  { year: '2019', cover: DL + '1737559396271.png', url: 'https://www.donilab.ml/Rapport_Donilab_2019.pdf' },
+  { year: '2019', cover: DL + '1737559396271.webp', url: 'https://www.donilab.ml/Rapport_Donilab_2019.pdf' },
 ];
 
 // Témoignages (accueil, avant l'appel à candidater).
