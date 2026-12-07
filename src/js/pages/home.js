@@ -1,4 +1,4 @@
-import { PARTNER_LOGOS, FIGURES, EXPERTISES, HUBS, TESTIMONIALS, ENTREPRENEURS } from '../data.js';
+import { TRUST_LOGOS, PARTNER_LOGOS, FIGURES, EXPERTISES, HUBS, TESTIMONIALS, ENTREPRENEURS } from '../data.js';
 const storyOf = (t) => { const e = ENTREPRENEURS.find((x) => x.name === t.name); return e && storyUrl(e); };
 import { icon, esc, figureItem, arrow } from '../render.js';
 import { marquee } from '../ui.js';
@@ -8,6 +8,7 @@ import { createGlobe } from '../globe.js';
 const $ = (s) => document.querySelector(s);
 
 export function render() {
+  $('#marquee-trust').innerHTML = TRUST_LOGOS.map(([f, name]) => `<span class="marquee-item"><img src="img/confiance/${f}.webp" alt="${esc(name)}" loading="lazy"></span>`).join('');
   $('#marquee').innerHTML = PARTNER_LOGOS.map(([l, href, name]) => `<a class="marquee-item" href="${href}"><img src="img/${l}.jpg" alt="${esc(name)}" loading="lazy"></a>`).join('');
   $('#home-figures').innerHTML = FIGURES.map((f) => figureItem(f)).join('');
   $('#home-expertises').innerHTML = EXPERTISES.map((x, i) => `
@@ -31,6 +32,7 @@ export function render() {
 
 export function init({ gsap, ScrollTrigger, reduced }) {
   marquee($('#marquee'));
+  marquee($('#marquee-trust'));
   initVentures(document, reduced ? null : gsap);
 
   // Témoignages : un à la fois, flèches + défilement automatique (pause au survol)

@@ -466,3 +466,5 @@
 .t-link { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--blue); }
 .t-link::after { content: " →"; }
 .t-link:hover { color: var(--navy); }
+.marquee-trust { padding: clamp(56px, 7vw, 96px) 0 clamp(40px, 5vw, 64px); }
+.marquee-trust .marquee-item img { max-width: 100%; height: auto; object-fit: contain; }
