@@ -1,5 +1,5 @@
-// Entrepreneurs accompagnés : cartes « logo seul » dans un carrousel (accueil et rapport).
-// Photos détourées (provisoires) dans img/entrepreneurs, logos provisoires générés ici : remplacez-les par les vrais logos
+// Entrepreneurs accompagnés : cartes photo + badge logo dans un carrousel (accueil et rapport).
+// Photos provisoires (photo dans data.js), logos provisoires générés ici : remplacez-les par les vrais logos
 // en ajoutant logo: 'img/entrepreneurs/nom.png' dans ENTREPRENEURS (data.js).
 import { ENTREPRENEURS } from './data.js';
 import { esc } from './render.js';
@@ -24,12 +24,12 @@ export const entSlug = (e) => e.company.toLowerCase().normalize('NFD').replace(/
 
 const card = (e, i) => `
   <a class="v-card" role="listitem" href="pour-les-entrepreneurs.html#${entSlug(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire">
-    <div class="v-tile tone-${TONES[i % TONES.length]}">
-      <span class="v-logo">${e.logo ? `<img src="${e.logo}" alt="${esc(e.company)}">` : `${mark(i, 'v-logo-mark')}<b>${esc(e.company)}</b>`}</span>
-      <span class="v-go">${GO}</span>
-      ${e.cutout ? `<img class="v-person" src="${e.cutout}" alt="" loading="lazy" decoding="async">` : e.logo ? '' : mark(i, 'v-mark')}
+    <div class="v-photo tone-${TONES[i % TONES.length]}">
+      <img class="v-img" src="${e.photo}" alt="${esc(e.name)}, ${esc(e.company)}" loading="lazy" decoding="async" draggable="false">
+      <span class="v-badge">${e.logo ? `<img src="${e.logo}" alt="">` : `${mark(i, 'v-badge-mark')}<b>${esc(e.company)}</b>`}</span>
     </div>
-    <p class="v-text"><b>${esc(e.company)}</b> · ${esc(e.sector)}, ${esc(e.place)}.</p>
+    <div class="v-head"><h3>${esc(e.company)}</h3><span class="v-go">${GO}</span></div>
+    <p class="v-text">${esc(e.sector)}, ${esc(e.place)}. ${esc(e.wins[0])}.</p>
   </a>`;
 
 export function ventures(label = 'Entrepreneurs accompagnés') {
@@ -74,8 +74,8 @@ export function initVentures(root, gsap) {
         if (!en.isIntersecting) return;
         io.disconnect();
         gsap.fromTo(cards, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'expo.out', stagger: .08, clearProps: 'transform' });
-        gsap.from(track.querySelectorAll('.v-person'), { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, delay: .15, clearProps: 'transform,opacity' });
-        gsap.from(track.querySelectorAll('.v-mark'), { scale: .4, rotate: -40, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', stagger: .08, delay: .2, clearProps: 'transform,opacity' });
+        gsap.from(track.querySelectorAll('.v-img'), { scale: 1.18, duration: 1.6, ease: 'expo.out', stagger: .08, clearProps: 'transform' });
+        gsap.from(track.querySelectorAll('.v-badge'), { y: 24, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, delay: .35, clearProps: 'transform,opacity' });
       }, { rootMargin: '0px 0px -10% 0px' });
       io.observe(track);
     }

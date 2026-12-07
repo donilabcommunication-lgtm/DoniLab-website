@@ -10,8 +10,8 @@ const TONES = ['blue', 'lime', 'navy'];
 export function render() {
   document.querySelector('#ent-list').innerHTML = ENTREPRENEURS.map((e, i) => `
     <article class="ent" id="${entSlug(e)}">
-      <div class="ent-tile v-tile tone-${TONES[i % TONES.length]}" data-reveal="clip">
-        ${e.cutout ? `<img class="v-person" src="${e.cutout}" alt="" loading="lazy" decoding="async">` : ''}
+      <div class="ent-tile v-photo tone-${TONES[i % TONES.length]}" data-reveal="clip">
+        <img class="v-img" src="${e.photo}" alt="${esc(e.name)}, ${esc(e.company)}" loading="lazy" decoding="async">
       </div>
       <div class="ent-body">
         <p class="eyebrow" data-reveal>${esc(e.sector)} · ${esc(e.place)}</p>
