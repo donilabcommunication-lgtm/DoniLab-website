@@ -12,7 +12,7 @@ export const PARTNER_LOGOS = [
 
 // Bandeau « Ils nous font confiance » (accueil, avant l'appel à candidater) : [fichier dans img/confiance, nom]
 export const TRUST_LOGOS = [
-  ['banque-mondiale', 'Banque mondiale'], ['whh', 'Welthungerhilfe'], ['snv', 'SNV'],
+  ['banque-mondiale', 'Banque mondiale'], ['pnud', 'PNUD'], ['whh', 'Welthungerhilfe'], ['snv', 'SNV'],
   ['oif', 'Organisation internationale de la Francophonie'], ['hcr', 'HCR'], ['oim', 'OIM'],
   ['union-europeenne', 'Union européenne'], ['luxdev', 'LuxDev'], ['giz', 'GIZ'],
   ['pays-bas', 'Pays-Bas (RVO)'], ['afd', 'Agence française de développement'],

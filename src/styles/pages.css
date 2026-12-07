@@ -468,3 +468,5 @@
 .t-link:hover { color: var(--navy); }
 .marquee-trust { padding: clamp(56px, 7vw, 96px) 0 clamp(40px, 5vw, 64px); }
 .marquee-trust .marquee-item img { max-width: 100%; height: auto; object-fit: contain; }
+.marquee-trust .marquee-item img { filter: none; opacity: 1; mix-blend-mode: normal; }
+.marquee-trust .marquee-item { background: #fff; }
