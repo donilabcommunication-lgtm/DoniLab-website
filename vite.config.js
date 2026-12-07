@@ -3,8 +3,8 @@ import { resolve, basename } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { icon, ARROW } from './src/js/icons.js';
 
-// Les 7 pages du site, dans l'ordre du menu
-const PAGES = ['index', 'a-propos', 'expertise', 'programmes', 'hubs', 'rapport', 'contact'];
+// Les 8 pages du site, dans l'ordre du menu
+const PAGES = ['index', 'a-propos', 'expertise', 'programmes', 'pour-les-entrepreneurs', 'hubs', 'rapport', 'contact'];
 
 // Insère les partials (header, footer...) : <!-- @include header -->
 // et marque le lien du menu de la page courante.

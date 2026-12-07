@@ -1,7 +1,7 @@
 // Contenus du site Donilab (source : donilab.ml, tableur du site et présentation institutionnelle).
 // Modifier ici pour mettre à jour les listes affichées sur les pages.
 
-export const PARTNER_LOGOS = ['logo_12', 'logo_08', 'logo_09', 'logo_10', 'logo_11', 'logo_13', 'logo_14', 'logo_15', 'logo_16', 'africinnov'];
+export const PARTNER_LOGOS = ['logo_12', 'logo_08', 'logo_09', 'logo_10', 'logo_11', 'logo_13', 'logo_14', 'logo_15', 'africinnov'];
 
 export const FIGURES = [
   { icon: 'people', value: 1872, dec: 0, suffix: '', label: 'entrepreneurs accompagnés depuis 2015' },

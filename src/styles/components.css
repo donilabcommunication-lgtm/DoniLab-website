@@ -169,9 +169,14 @@ html:not(.js) .curtain { display: none; }
 .faq-body { height: 0; overflow: hidden; }
 .faq-body p { padding: 0 24px 24px; color: var(--sky); }
 
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
   .menu a { padding: 10px 9px; font-size: 14px; }
   .nav { gap: 16px; }
+}
+/* Huit entrées de menu : le burger prend le relais plus tôt */
+@media (max-width: 1120px) {
+  .menu, .nav-cta { display: none; }
+  .burger { display: block; }
 }
 @media (max-width: 1000px) {
   .menu, .nav-cta { display: none; }

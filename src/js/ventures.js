@@ -20,15 +20,17 @@ const mark = (i, cls) => `<svg class="${cls}" viewBox="0 0 48 48" fill="currentC
 const GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 const CHEV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
+export const entSlug = (e) => e.company.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 const card = (e, i) => `
-  <article class="v-card" role="listitem" aria-label="${esc(e.company)}">
+  <a class="v-card" role="listitem" href="pour-les-entrepreneurs.html#${entSlug(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire">
     <div class="v-tile tone-${TONES[i % TONES.length]}">
       <span class="v-logo">${e.logo ? `<img src="${e.logo}" alt="${esc(e.company)}">` : `${mark(i, 'v-logo-mark')}<b>${esc(e.company)}</b>`}</span>
       <span class="v-go">${GO}</span>
       ${e.cutout ? `<img class="v-person" src="${e.cutout}" alt="" loading="lazy" decoding="async">` : e.logo ? '' : mark(i, 'v-mark')}
     </div>
     <p class="v-text"><b>${esc(e.company)}</b> · ${esc(e.sector)}, ${esc(e.place)}.</p>
-  </article>`;
+  </a>`;
 
 export function ventures(label = 'Entrepreneurs accompagnés') {
   return `
@@ -63,7 +65,7 @@ export function initVentures(root, gsap) {
     let drag = null;
     track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, left: track.scrollLeft, moved: 0 }; track.classList.add('is-dragging'); });
     window.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.abs(dx); track.scrollLeft = drag.left - dx; });
-    window.addEventListener('pointerup', () => { if (!drag) return; track.classList.remove('is-dragging'); drag = null; });
+    window.addEventListener('pointerup', () => { if (!drag) return; track.classList.remove('is-dragging'); const moved = drag.moved; drag = null; if (moved > 6) track.addEventListener('click', (ev) => ev.preventDefault(), { capture: true, once: true }); });
 
     // Apparition : les cartes montent l'une après l'autre, le logo central tourne en place
     if (!REDUCED && gsap) {
