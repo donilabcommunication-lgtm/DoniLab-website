@@ -470,3 +470,29 @@
 .marquee-trust .marquee-item img { max-width: 100%; height: auto; object-fit: contain; }
 .marquee-trust .marquee-item img { filter: none; opacity: 1; mix-blend-mode: normal; }
 .marquee-trust .marquee-item { background: #fff; }
+
+/* Petits écrans (≤ 380px) : textes longs et boutons pleine largeur */
+.member small, .member b { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 600px) {
+  .story-facts { padding: 22px 20px; }
+  .story-facts dl { gap: 14px 28px; }
+  .story-facts .btn { width: 100%; justify-content: center; white-space: normal; height: auto; min-height: 54px; padding: 12px 20px; text-align: center; }
+  .story-title { font-size: clamp(30px, 8.6vw, 40px); }
+  .story-more-head .btn { width: 100%; justify-content: center; }
+  .story-pitch { padding: 28px 20px; }
+  .story-pitch .btn { width: 100%; max-width: 100%; justify-content: center; white-space: normal; height: auto; min-height: 54px; padding: 12px 20px; }
+  .marquee-trust .marquee-item { width: 150px; height: 80px; }
+}
+@media (max-width: 380px) {
+  .team { gap: 10px; }
+  .member small { font-size: 11.5px; }
+}
+@media (max-width: 600px) {
+  .reports { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .report { padding: 14px 14px 18px; border-radius: 20px; }
+  .report-cover { margin: 0 0 14px; border-radius: 12px; }
+  .report h3 { font-size: 17px; margin-bottom: 10px; }
+  .report .dl { font-size: 12.5px; }
+  .report-plain { padding: 14px; }
+  .report-plain b { font-size: 20px; }
+}
