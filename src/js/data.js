@@ -638,6 +638,30 @@ export const STUDIES = [
     cover: 'img/etudes/financements-innovants.jpg',
     url: 'https://hal.science/hal-05844760v1',
   },
+  {
+    year: '2025',
+    title: 'Étude d’impact DoniLab 2015–2024',
+    sub: 'Dix ans d’accompagnement : 95 % des entreprises accompagnées existent encore, +1,7 million FCFA de ventes par an en moyenne',
+    authors: 'DoniLab · plus de 800 porteurs de projet interrogés',
+    cover: 'img/etudes/impact-2015-2024.jpg',
+    url: 'https://drive.google.com/file/d/1oyH2KODAeQUVK2tI1CABdoEF0xbp22_r/view?usp=sharing',
+  },
+  {
+    year: '2024',
+    title: 'L’impact du mentorat dans l’accompagnement des entrepreneurs',
+    sub: 'Évaluation du dispositif de mentorat de DoniLab auprès des entreprises des cercles de Yanfolila et Kita',
+    authors: 'DoniLab',
+    cover: 'img/etudes/mentorat.jpg',
+    url: 'https://drive.google.com/drive/folders/14JBnWiAIfY4TG_1qAC2b_rjujgCCk4YO?usp=drive_link',
+  },
+  {
+    year: '2023',
+    title: 'Quelle stratégie pour dynamiser l’économie verte au Mali ?',
+    sub: 'Les avantages d’une démarche verte, vus par les entrepreneurs de l’économie verte',
+    authors: 'DoniLab',
+    cover: 'img/etudes/economie-verte.jpg',
+    url: 'https://bit.ly/44ViwyQ',
+  },
 ];
 
 // Témoignages (accueil, avant l'appel à candidater).
