@@ -618,6 +618,18 @@ export const REPORTS = [
   { year: '2019', cover: DL + '1737559396271.webp', url: 'https://www.donilab.ml/Rapport_Donilab_2019.pdf' },
 ];
 
+// Études publiées par Donilab (annoncées sur la page Facebook). Ajouter les nouvelles en haut.
+export const STUDIES = [
+  {
+    year: '2026',
+    title: 'Financements innovants et accompagnement entrepreneurial',
+    sub: 'Un levier pour l’inclusion économique des jeunes au Mali',
+    authors: 'Dr Tidiane Ball, Dr Lassana Touré, Pr Abdoul Karim Diamouténé, M. Soumahila Koné',
+    cover: 'img/etudes/financements-innovants.jpg',
+    url: 'https://hal.science/hal-05844760v1',
+  },
+];
+
 // Témoignages (accueil, avant l'appel à candidater).
 // Textes provisoires rédigés à partir des résultats de chaque entrepreneur : à faire valider par eux.
 export const TESTIMONIALS = [
