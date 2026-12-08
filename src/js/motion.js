@@ -19,8 +19,11 @@ export const formatNumber = (n, dec = 0) =>
 export function splitWords(el, inner = 'wi', outer = 'w') {
   if (el.dataset.splitDone) return $$(`.${inner}`, el);
   const text = el.textContent.trim();
-  el.setAttribute('aria-label', text);
-  el.innerHTML = text.split(/\s+/).map((w) => `<span class="${outer}" aria-hidden="true"><span class="${inner}">${w}</span></span>`).join(' ');
+  const safe = text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+  // Titres : aria-label autorisé. Autres éléments (p…) : texte caché pour les lecteurs d’écran.
+  const heading = /^H[1-6]$/.test(el.tagName);
+  if (heading) el.setAttribute('aria-label', text);
+  el.innerHTML = (heading ? '' : `<span class="visually-hidden">${safe}</span>`) + safe.split(/\s+/).map((w) => `<span class="${outer}" aria-hidden="true"><span class="${inner}">${w}</span></span>`).join(' ');
   el.dataset.splitDone = '1';
   return $$(`.${inner}`, el);
 }

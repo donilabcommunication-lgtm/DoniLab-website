@@ -3,7 +3,6 @@ const storyOf = (t) => { const e = ENTREPRENEURS.find((x) => x.name === t.name);
 import { icon, esc, figureItem, arrow } from '../render.js';
 import { marquee, accordion } from '../ui.js';
 import { ventures, initVentures, storyUrl } from '../ventures.js';
-import { createGlobe } from '../globe.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -28,7 +27,7 @@ export function render() {
     <figure class="t-item${i ? '' : ' is-on'}"${i ? ' aria-hidden="true"' : ''}>
       <blockquote>« ${esc(t.quote)} »</blockquote>
       <figcaption>
-        <span class="t-avatar"><img src="${t.photo}" alt="" loading="lazy" decoding="async"></span>
+        <span class="t-avatar"><img src="${t.photo}" alt="Portrait de ${esc(t.name)}" loading="lazy" decoding="async"></span>
         <span><b>${esc(t.name)}</b><small>${esc(t.role)}</small>${storyOf(t) ? `<a class="t-link" href="${storyOf(t)}">Lire son histoire</a>` : ''}</span>
       </figcaption>
     </figure>`).join('');
@@ -77,6 +76,15 @@ export function init({ gsap, ScrollTrigger, reduced }) {
   }
 
   const g = document.querySelector('[data-globe]');
-  if (g) createGlobe(g, { mode: 'teaser', reduced });
+  // Le globe (three.js) ne se charge qu’à l’approche de la section : accueil plus rapide
+  if (g) {
+    const io = new IntersectionObserver(async ([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const { createGlobe } = await import('../globe.js');
+      createGlobe(g, { mode: 'teaser', reduced });
+    }, { rootMargin: '600px 0px' });
+    io.observe(g);
+  }
   ScrollTrigger.refresh();
 }

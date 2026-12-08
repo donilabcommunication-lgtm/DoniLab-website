@@ -1,10 +1,10 @@
 import { defineConfig } from 'vite';
 import { resolve, basename } from 'node:path';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { icon, ARROW } from './src/js/icons.js';
 
 // Les 8 pages du site, dans l'ordre du menu
-const PAGES = ['index', 'a-propos', 'programmes', 'pour-les-entrepreneurs', 'histoire', 'hubs', 'rapport', 'evenements', 'contact'];
+const PAGES = ['index', 'a-propos', 'programmes', 'pour-les-entrepreneurs', 'histoire', 'hubs', 'rapport', 'evenements', 'contact', 'confidentialite', 'conditions', '404'];
 
 // Insère les partials (header, footer...) : <!-- @include header -->
 // et marque le lien du menu de la page courante.
@@ -26,9 +26,26 @@ function partials() {
   };
 }
 
+// La page 404 peut s’afficher à n’importe quelle profondeur (/a/b/c) :
+// ses liens et fichiers doivent partir de la racine du site.
+function absolute404() {
+  return {
+    name: 'donilab-404',
+    apply: 'build',
+    closeBundle() {
+      const file = resolve(import.meta.dirname, 'dist/404.html');
+      if (!existsSync(file)) return;
+      const html = readFileSync(file, 'utf8')
+        .replace(/(src|href)="\.\//g, '$1="/')
+        .replace(/(src|href)="(?!https?:|\/|#|mailto:|tel:)([^"]+)"/g, '$1="/$2"');
+      writeFileSync(file, html);
+    },
+  };
+}
+
 export default defineConfig({
   base: './', // chemins relatifs : le site marche à la racine comme dans un sous-dossier (GitHub Pages)
-  plugins: [partials()],
+  plugins: [partials(), absolute404()],
   build: {
     rollupOptions: {
       input: Object.fromEntries(PAGES.map((p) => [p, resolve(import.meta.dirname, `${p}.html`)])),

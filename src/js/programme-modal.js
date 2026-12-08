@@ -28,7 +28,7 @@ function gallery(p) {
       <section class="pm-gallery" aria-label="Galerie photos">
         <p class="eyebrow">${icon('star')}Galerie</p>
         <div class="pm-gal-grid" data-count="${Math.min(list.length, 5)}">
-          ${list.map((ph, k) => `<button type="button" class="pm-gal-item" data-pm-photo="${k}" aria-label="Agrandir la photo ${k + 1} sur ${list.length}"><img src="${ph.thumb}" alt="" loading="lazy" decoding="async"></button>`).join('')}
+          ${list.map((ph, k) => `<button type="button" class="pm-gal-item" data-pm-photo="${k}" aria-label="Agrandir la photo ${k + 1} sur ${list.length}"><img src="${ph.thumb}" alt="Photo ${k + 1} du programme ${esc(p.name)}" loading="lazy" decoding="async"></button>`).join('')}
         </div>
       </section>`;
 }
@@ -53,7 +53,7 @@ function template(p, i) {
   const facts = FACTS.filter(([k]) => p.facts?.[k]);
   return `
     <div class="pm-hero${p.photo ? '' : ' is-plain'}">
-      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="">` : ''}
+      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="Programme ${esc(p.name)}">` : ''}
       <div class="pm-hero-top">
         <span class="pm-tag">${esc(p.cat)}</span>
       </div>
@@ -169,7 +169,7 @@ function lbShow(k, opening) {
   lbIndex = (k + list.length) % list.length;
   const box = dlg.querySelector('.pm-lightbox'), img = box.querySelector('.pm-lb-img');
   box.querySelector('.pm-lb-count').textContent = PROGRAMMES[current].name;
-  const set = () => { img.src = list[lbIndex].full; };
+  const set = () => { img.src = list[lbIndex].full; img.alt = `Photo ${lbIndex + 1} sur ${list.length}`; };
   if (opening) {
     set(); box.hidden = false;
     if (!REDUCED) {

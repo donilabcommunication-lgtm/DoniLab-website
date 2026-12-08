@@ -9,7 +9,7 @@ export function render() {
   const past = EVENTS.filter((e) => !e.upcoming);
   $('#events-next').innerHTML = next.length ? next.map((e) => `
     <article class="event-next">
-      <div class="event-next-img"><img src="${e.cover}" alt="" loading="lazy" decoding="async"><span class="prog-status is-live">À venir</span></div>
+      <div class="event-next-img"><img src="${e.cover}" alt="${esc(e.title)}" loading="lazy" decoding="async"><span class="prog-status is-live">À venir</span></div>
       <div class="event-next-body">
         <p class="report-tag">Événement à venir</p>
         <h3>${esc(e.title)}</h3>

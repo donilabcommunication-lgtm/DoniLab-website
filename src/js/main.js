@@ -1,3 +1,10 @@
+import '@fontsource/montserrat/latin-300.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-600.css';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/fira-sans-condensed/latin-600.css';
+import '@fontsource/fira-sans-condensed/latin-700.css';
 import '../styles/base.css';
 import '../styles/components.css';
 import '../styles/icons.css';
@@ -9,6 +16,7 @@ import { initMotion, REDUCED } from './motion.js';
 import { initUi } from './ui.js';
 import { initProgrammeModal } from './programme-modal.js';
 import { initIconHover } from './icon-hover.js';
+import { initConsent } from './consent.js';
 
 gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('js');
@@ -36,6 +44,7 @@ async function boot() {
   mod.init?.({ gsap, ScrollTrigger, reduced: REDUCED, motion }); // 4. interactions propres à la page
 
   initIconHover();           // 5. icônes animées au survol seulement
+  initConsent();             // 6. bandeau de confidentialité + mesure d’audience
   initProgrammeModal();      // 6. fiches programmes en pop-up (#slug)
 
   ScrollTrigger.refresh();
