@@ -1,8 +1,7 @@
 import { EVENTS } from '../data.js';
-import { esc, arrow } from '../render.js';
+import { esc, icon } from '../render.js';
 
 const $ = (s) => document.querySelector(s);
-const ext = (url) => /^https?:/.test(url);
 const OUT = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg>';
 
 export function render() {
@@ -12,10 +11,14 @@ export function render() {
     <article class="event-next">
       <div class="event-next-img"><img src="${e.cover}" alt="" loading="lazy" decoding="async"><span class="prog-status is-live">À venir</span></div>
       <div class="event-next-body">
-        <p class="report-tag">${esc(e.date)} · ${esc(e.place)}</p>
+        <p class="report-tag">Événement à venir</p>
         <h3>${esc(e.title)}</h3>
         <p>${esc(e.text)}</p>
-        <a class="btn magnetic" href="${e.url}"${ext(e.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(e.cta || 'En savoir plus')} ${arrow()}</a>
+        <dl class="event-facts">
+          <div><dt>${icon('calendar')}Date</dt><dd>${esc(e.date)}</dd></div>
+          <div><dt>${icon('clock')}Heure</dt><dd>${esc(e.time || 'À confirmer')}</dd></div>
+          <div><dt>${icon('pin')}Lieu</dt><dd>${esc(e.place)}</dd></div>
+        </dl>
       </div>
     </article>`).join('') : '<p class="lead">Aucun événement programmé pour le moment. Suivez-nous sur Facebook pour ne rien manquer.</p>';
   $('#events').innerHTML = past.map((e) => `

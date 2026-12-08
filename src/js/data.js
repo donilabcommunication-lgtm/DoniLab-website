@@ -678,11 +678,10 @@ const FB = (id) => `https://www.facebook.com/photo/?fbid=${id}`;
 export const EVENTS = [
   {
     upcoming: true,
-    date: 'Date à confirmer', place: 'DoniLab Bamako',
+    date: 'À confirmer', time: 'À confirmer', place: 'À confirmer',
     title: 'Économie verte : les enjeux de la COP 26 pour les entrepreneurs',
     text: 'Une rencontre autour de l’économie verte et des engagements climat : ce que la COP 26 change pour les entrepreneurs maliens, les financements verts accessibles et les opportunités à saisir.',
     cover: 'img/programmes/hackathon-economie-verte-cover.jpg',
-    url: 'contact.html#formulaire', cta: 'Je souhaite participer',
   },
   { date: 'Octobre 2026', place: 'Sévaré, Mopti', title: 'Bootcamp TISAL Mopti', text: 'Les coopératives et associations de la région de Mopti bénéficiaires du projet TISAL en bootcamp de renforcement des capacités, avec 100 % de présence.', cover: 'img/evenements/1092143420198469.jpg', url: FB('1092143420198469') },
   { date: '22–25 juillet 2026', place: 'Bandiagara', title: 'Bootcamp TISAL Bandiagara', text: '14 coopératives et associations formées pendant 4 jours à la gestion de la production, des stocks et des ventes, et à la vie coopérative.', cover: 'img/evenements/1072722328807245.jpg', url: FB('1072722328807245') },
