@@ -520,3 +520,6 @@
 .report.is-study h3 { margin-bottom: 8px; }
 .report-sub { font-size: 15px; margin: 0 0 14px; }
 .report-authors { font-size: 13px; opacity: .75; margin: 0 0 22px; }
+
+/* FAQ accueil */
+#faq-accueil .lead { margin: 22px 0 18px; }

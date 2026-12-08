@@ -607,6 +607,16 @@ export const FAQ = [
   ['Le DoniFab est-il ouvert à tous ?', 'Le fablab accueille les porteurs de projets, seuls ou en équipe, pour prototyper, tester et fabriquer avec l’appui de notre équipe.'],
 ];
 
+// FAQ de la page d'accueil (questions générales). La FAQ de la page Contact est FAQ ci-dessus.
+export const HOME_FAQ = [
+  ['Qu’est-ce que Donilab ?', 'Donilab est la première structure d’accompagnement à l’entrepreneuriat innovant du Mali. Nous aidons les porteurs de projets et les jeunes entreprises à se lancer, se structurer et grandir, à travers des programmes d’incubation, d’accélération, de formation et un réseau de hubs.'],
+  ['Qui peut être accompagné par Donilab ?', 'Les jeunes, les femmes, les porteurs de projets et les entrepreneurs déjà en activité, quel que soit leur secteur : agriculture, économie verte, numérique, transformation, services… Chaque programme a ses propres critères, précisés dans son appel à candidatures.'],
+  ['Comment candidater à un programme ?', 'Nos appels à candidatures sont publiés sur la page Programmes et sur nos réseaux sociaux. Vous pouvez aussi nous laisser vos coordonnées via le bouton « Candidater » pour être prévenu(e) dès leur ouverture.'],
+  ['L’accompagnement est-il payant ?', 'Cela dépend du programme. Les conditions de participation sont indiquées dans chaque appel à candidatures ; en cas de doute, écrivez-nous via la page Contact.'],
+  ['Où se trouvent vos hubs ?', 'Notre siège est à Bamako (Sotuba ACI), avec des hubs à Ségou, Mopti et Sikasso, ainsi qu’à Cotonou, Abidjan et Paris. Vous pouvez y travailler, rencontrer d’autres entrepreneurs et participer à nos événements.'],
+  ['Comment devenir partenaire de Donilab ?', 'Bailleurs, fondations, entreprises et institutions : contactez-nous en choisissant « Proposer un partenariat » dans le formulaire de contact, notre équipe programmes vous répondra.'],
+];
+
 // Rapports publiés sur donilab.ml (liens PDF de www.donilab.ml/api/sites/dml).
 // 2023 et 2022 : pas encore de PDF en ligne, la carte mène au formulaire de contact.
 export const REPORTS = [
