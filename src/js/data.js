@@ -194,7 +194,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Département d’État des États-Unis', zones: 'Bamako, Ségou', duration: '2024' },
   },
   {
-    slug: 'jeunes-kayes-segou', cat: 'Jeunes', name: 'Autonomisation économique des jeunes, Kayes et Ségou',
+    slug: 'jeunes-kayes-segou', gallery: ['img/programmes/jeunes-kayes-segou-1.webp', 'img/programmes/jeunes-kayes-segou-2.webp', 'img/programmes/jeunes-kayes-segou-3.webp'], photo: 'programmes/jeunes-kayes-segou-cover', cat: 'Jeunes', name: 'Autonomisation économique des jeunes, Kayes et Ségou',
     meta: 'OIM Mali · AICS · 2024',
     text: 'Des bootcamps pour donner aux jeunes des zones à fort départ une perspective économique sur place.',
     fig: '200', figLabel: 'jeunes en bootcamps',
@@ -232,7 +232,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Banque mondiale (We-Fi)', zones: 'Sikasso, Koulikoro, Bamako', duration: '2023 à 2024' },
   },
   {
-    slug: 'nexus-mopti', cat: 'Agriculture', name: 'Nexus Résilience Mopti',
+    slug: 'nexus-mopti', gallery: ['img/programmes/nexus-mopti-1.webp'], photo: 'programmes/nexus-mopti-cover', cat: 'Agriculture', name: 'Nexus Résilience Mopti',
     meta: 'Welthungerhilfe · AMASSA · 2023–2024',
     text: 'Former des micro-entreprises qui transforment et vendent des produits agricoles, d’élevage et de pêche.',
     fig: '2', figLabel: 'régions : Mopti et Bandiagara',
@@ -351,7 +351,7 @@ export const PROGRAMMES = [
     facts: { partners: 'IPA · USAID', zones: 'Bamako, Bougouni, Sikasso, Koulikoro', duration: '2022' },
   },
   {
-    slug: 'a-hub', cat: 'Accélération', name: 'A-hub Acceleration',
+    slug: 'a-hub', gallery: ['img/programmes/a-hub-1.webp', 'img/programmes/a-hub-2.webp'], photo: 'programmes/a-hub-cover', cat: 'Accélération', name: 'A-hub Acceleration',
     meta: 'ICESCO · Newspace Innovation · 2022',
     text: 'Six semaines pour accélérer des startups innovantes et les présenter à des investisseurs.',
     fig: '10', figLabel: 'startups accélérées',
@@ -428,7 +428,7 @@ export const PROGRAMMES = [
     facts: { partners: 'PNUD Mali', zones: 'Mali', duration: '2021' },
   },
   {
-    slug: 'beyond-covid', cat: 'Accélération', name: 'Beyond COVID',
+    slug: 'beyond-covid', gallery: ['img/programmes/beyond-covid-1.webp', 'img/programmes/beyond-covid-2.webp'], photo: 'programmes/beyond-covid-cover', cat: 'Accélération', name: 'Beyond COVID',
     meta: 'Banque mondiale · 2021',
     text: 'Aider des entreprises locales à innover face à la Covid-19.',
     fig: '10', figLabel: 'entreprises accompagnées',
