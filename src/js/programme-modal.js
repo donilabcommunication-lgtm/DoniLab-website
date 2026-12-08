@@ -14,7 +14,6 @@ const FACTS = [
   ['partners', 'Partenaires', 'handshake'],
   ['zones', 'Zones d’intervention', 'pin'],
   ['duration', 'Durée', 'clock'],
-  ['budget', 'Budget', 'coins'],
 ];
 
 // Galerie : la photo du programme, puis les photos de p.gallery
@@ -34,13 +33,27 @@ function gallery(p) {
       </section>`;
 }
 
+// Chiffres clés de la fiche (infographie en tête) : p.figs, sinon le chiffre principal
+const figsOf = (p) => (p.figs?.length ? p.figs : [[p.fig, p.figLabel]]).slice(0, 3);
+
+// Compteur : « 10 257 », « +54 % », « 6 mois »… le nombre monte, le reste du texte reste en place
+function countUp(el) {
+  const raw = el.dataset.pmCount, m = raw.match(/^(\D*)(\d[\d\s\u202f]*(?:[.,]\d+)?)(.*)$/);
+  if (!m || REDUCED) return;
+  const n = parseFloat(m[2].replace(/[\s\u202f]/g, '').replace(',', '.'));
+  if (!(n > 1) || (/^\d{4}$/.test(raw) && n > 1900)) return; // pas d'animation sur une année
+  const fmt = (v) => m[1] + Math.round(v).toLocaleString('fr-FR').replace(/\u202f/g, ' ') + m[3];
+  const o = { v: 0 };
+  gsap.to(o, { v: n, duration: 1.6, ease: 'power3.out', delay: .25, onUpdate: () => { el.textContent = fmt(o.v); }, onComplete: () => { el.textContent = raw; } });
+}
+
 function template(p, i) {
   const prev = PROGRAMMES[(i - 1 + PROGRAMMES.length) % PROGRAMMES.length];
   const next = PROGRAMMES[(i + 1) % PROGRAMMES.length];
   const facts = FACTS.filter(([k]) => p.facts?.[k]);
   return `
-    <div class="pm-hero">
-      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="">` : `<span class="pm-hero-icon">${icon('pin')}</span>`}
+    <div class="pm-hero${p.photo ? '' : ' is-plain'}">
+      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="">` : ''}
       <div class="pm-hero-top">
         <span class="pm-tag">${esc(p.cat)}</span>
       </div>
@@ -48,16 +61,15 @@ function template(p, i) {
     </div>
 
     <div class="pm-body">
+      <section class="pm-info" data-n="${figsOf(p).length}" aria-label="Chiffres clés">
+        ${figsOf(p).map(([v, l], k) => `<div class="pm-stat tone-${k}"><b data-pm-count="${esc(v)}">${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}
+      </section>
+
       <header class="pm-head">
         <h2 id="pm-title" class="pm-title">${esc(p.name)}</h2>
         <p class="pm-meta">${esc(p.meta)}</p>
       </header>
 
-      <div class="pm-figs">
-        <div class="pm-fig is-lime"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></div>
-        ${p.facts?.duration && p.facts.duration !== p.fig ? `<div class="pm-fig"><small>Durée</small><b class="sm">${esc(p.facts.duration)}</b></div>` : ''}
-        ${p.facts?.budget ? `<div class="pm-fig"><small>Budget</small><b class="sm">${esc(p.facts.budget)}</b></div>` : ''}
-      </div>
 
       <div class="pm-grid">
         <div class="pm-main">
@@ -188,10 +200,13 @@ function animateIn(dir = 0) {
   if (REDUCED) return;
   const c = dlg.querySelector('.pm-content');
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  if (!dir) tl.fromTo(dlg.querySelector('.pm-hero-img, .pm-hero-icon'), { scale: 1.25 }, { scale: 1, duration: 1.6 }, 0);
+  const hi = dlg.querySelector('.pm-hero-img');
+  if (!dir && hi) tl.fromTo(hi, { scale: 1.25 }, { scale: 1, duration: 1.6 }, 0);
   tl.fromTo(c.querySelector('.pm-title'), { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1 }, .1)
-    .fromTo(c.querySelectorAll('.pm-meta, .pm-fig, .pm-sec, .pm-side > *, .pm-gal-item, .pm-step'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .05 }, .18)
+    .fromTo(c.querySelectorAll('.pm-stat'), { y: 50, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: 1, stagger: .08 }, .05)
+    .fromTo(c.querySelectorAll('.pm-meta, .pm-sec, .pm-side > *, .pm-gal-item, .pm-step'), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .05 }, .18)
     .fromTo(c.querySelectorAll('.pm-tag, .pm-logo'), { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .06 }, .2);
+  c.querySelectorAll('[data-pm-count]').forEach(countUp);
   return tl;
 }
 

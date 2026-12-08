@@ -11,10 +11,10 @@ export function render() {
   const cats = ['Tous', ...new Set(PROGRAMMES.map((p) => p.cat))];
   const count = (c) => (c === 'Tous' ? PROGRAMMES.length : PROGRAMMES.filter((p) => p.cat === c).length);
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" class="filter${i ? '' : ' is-on'}" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}<sup>${count(c)}</sup></button>`).join('');
-  $('#programmes').innerHTML = PROGRAMMES.map((p) => `
+  $('#programmes').innerHTML = PROGRAMMES.map((p, i) => `
     <article class="prog" data-cat="${esc(p.cat)}" data-tilt data-cursor="Voir la fiche">
-      <div class="prog-photo">
-        ${p.photo ? `<img src="img/${p.photo}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="prog-icon">${icon('pin')}</span>`}
+      <div class="prog-photo${p.photo ? '' : ` is-fig tone-${i % 3}`}">
+        ${p.photo ? `<img src="img/${p.photo}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="prog-bigfig"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></span>`}
         <span class="prog-tag">${esc(p.cat)}</span>
         ${p.logo ? `<span class="prog-logo"><img src="img/${p.logo}.jpg" alt=""></span>` : ''}
       </div>
@@ -22,7 +22,7 @@ export function render() {
         <h3><button type="button" class="prog-open" data-programme="${esc(p.slug)}">${esc(p.name)}</button></h3>
         <p class="prog-meta">${esc(p.meta)}</p>
         <p>${esc(p.text)}</p>
-        <div class="prog-impact"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></div>
+        ${p.photo ? `<div class="prog-impact"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></div>` : ''}
         <span class="prog-more" aria-hidden="true">Voir la fiche <span class="ar">${ARROW}</span></span>
       </div>
     </article>`).join('');

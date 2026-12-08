@@ -496,3 +496,12 @@
   .report-plain { padding: 14px; }
   .report-plain b { font-size: 20px; }
 }
+
+/* Cartes programme sans photo : le chiffre clé fait office de visuel */
+.prog-photo.is-fig { display: flex; align-items: flex-end; padding: 26px; box-sizing: border-box; background: var(--blue); }
+.prog-photo.is-fig.tone-1 { background: var(--lime); }
+.prog-photo.is-fig.tone-2 { background: var(--navy); }
+.prog-bigfig { display: flex; flex-direction: column; gap: 8px; color: #fff; }
+.prog-bigfig b { font: 700 clamp(56px, 6vw, 84px)/.9 var(--font-title); letter-spacing: -.01em; }
+.prog-bigfig small { font-size: 14.5px; line-height: 1.35; color: rgba(255, 255, 255, .9); max-width: 24ch; }
+.prog-photo.is-fig .prog-tag { background: rgba(255, 255, 255, .18); color: #fff; }
