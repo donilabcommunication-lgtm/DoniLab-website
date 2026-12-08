@@ -18,7 +18,8 @@ const isDone = (p) => {
 export function render() {
   const cats = ['Tous', ...new Set(PROGRAMMES.map((p) => p.cat))];
   const count = (c) => (c === 'Tous' ? PROGRAMMES.length : PROGRAMMES.filter((p) => p.cat === c).length);
-  $('#filters').innerHTML = cats.map((c, i) => `<button type="button" class="filter${i ? '' : ' is-on'}" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}<sup>${count(c)}</sup></button>`).join('');
+  const CAT_ICON = { Tous: 'layers', 'Réfugiés et déplacés': 'handshake', Innovation: 'bulb', Femmes: 'sante', Territoires: 'pin', Agriculture: 'sprout', Jeunes: 'rocket', 'Économie verte': 'leaf', Accélération: 'accel', Diaspora: 'globe' };
+  $('#filters').innerHTML = cats.map((c, i) => `<button type="button" class="filter${i ? '' : ' is-on'}" data-cat="${esc(c)}" aria-pressed="${!i}">${icon(CAT_ICON[c] || 'star')}<span>${esc(c)}</span><sup>${count(c)}</sup></button>`).join('');
   $('#programmes').innerHTML = PROGRAMMES.map((p, i) => `
     <article class="prog${p.photo ? ' has-photo' : ` is-fig tone-${i % 3}`}${p.photo && i % 7 === 0 ? ' is-wide' : ''}" data-cat="${esc(p.cat)}" data-cursor="Voir la fiche">
       ${p.photo ? `<img class="prog-img" src="img/${p.photo}.jpg" alt="" loading="lazy">` : `<span class="prog-bigfig"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></span>`}

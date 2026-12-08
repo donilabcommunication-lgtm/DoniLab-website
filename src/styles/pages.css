@@ -153,7 +153,11 @@
 .filter { position: relative; height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: var(--mist); color: var(--blue); font: 600 14px var(--font-body); cursor: pointer; transition: background .3s, color .3s, transform .4s var(--ease-out); }
 .filter:hover { transform: translateY(-3px); }
 .filter.is-on { background: var(--blue); color: #fff; }
-.filter sup { margin-left: 6px; font-size: 11px; opacity: .7; }
+.filter { display: inline-flex; align-items: center; gap: 8px; }
+.filter .ai { width: 18px; height: 18px; flex: none; color: currentColor; }
+.filter.is-on .ai { color: var(--lime); }
+.filter sup { margin-left: -2px; font-size: 11px; opacity: .7; }
+.prog[hidden] { display: none; }
 .programmes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 28px 20px; }
 .prog { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; border-radius: 6px; overflow: hidden; background: var(--navy); isolation: isolate; }
 .prog.is-wide { grid-column: span 2; }
