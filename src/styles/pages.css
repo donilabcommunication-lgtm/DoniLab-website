@@ -167,6 +167,9 @@
 .prog-bigfig small { font-size: 14px; line-height: 1.4; max-width: 22ch; color: rgba(255, 255, 255, .85); }
 .prog-card { width: calc(100% - 28px); max-width: 420px; padding: 20px 22px 18px; background: #fff; border-radius: 0 6px 0 0; transition: background .4s, color .4s; }
 .prog.is-wide .prog-card { max-width: 460px; }
+.prog-status { position: absolute; top: 16px; right: 16px; z-index: 2; padding: 7px 12px 6px; border-radius: 4px; background: var(--ink); color: #fff; font: 700 11px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; }
+.prog-status.is-live { background: var(--lime); color: var(--navy); }
+.prog.tone-1 .prog-status.is-live { background: #fff; }
 .prog-kicker { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; font: 600 11.5px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
 .prog-num { font: 700 15px/1 var(--font-title); letter-spacing: 0; color: var(--lime); }
 .prog h3 { font-size: 24px; line-height: 1.08; margin-bottom: 8px; color: var(--ink); transition: color .4s; }

@@ -511,7 +511,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Ambassade du Danemark · Swisscontact', duration: '2019 à 2021' },
   },
   {
-    slug: 'procej', cat: 'Jeunes', name: 'PROCEJ',
+    slug: 'procej', gallery: ['img/programmes/procej-1.webp', 'img/programmes/procej-2.webp'], photo: 'programmes/procej-cover', cat: 'Jeunes', name: 'PROCEJ',
     meta: 'Banque mondiale · PROCEJ · 2019–2020',
     text: 'Accompagner de jeunes porteurs de projets dans leurs plans d’affaires.',
     fig: '17', figLabel: 'jeunes porteurs de projets accompagnés',

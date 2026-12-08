@@ -6,6 +6,15 @@ import { ARROW } from '../icons.js';
 
 const $ = (s) => document.querySelector(s);
 
+// Statut : un programme dont la dernière année est passée (ou sans « Depuis ») est terminé
+const THIS_YEAR = new Date().getFullYear();
+const isDone = (p) => {
+  const d = p.facts?.duration || p.meta || '';
+  if (/depuis/i.test(d)) return false;
+  const years = (d.match(/\b(19|20)\d{2}\b/g) || []).map(Number);
+  return years.length ? Math.max(...years) < THIS_YEAR : false;
+};
+
 export function render() {
   const cats = ['Tous', ...new Set(PROGRAMMES.map((p) => p.cat))];
   const count = (c) => (c === 'Tous' ? PROGRAMMES.length : PROGRAMMES.filter((p) => p.cat === c).length);
@@ -14,6 +23,7 @@ export function render() {
     <article class="prog${p.photo ? ' has-photo' : ` is-fig tone-${i % 3}`}${p.photo && i % 7 === 0 ? ' is-wide' : ''}" data-cat="${esc(p.cat)}" data-cursor="Voir la fiche">
       ${p.photo ? `<img class="prog-img" src="img/${p.photo}.jpg" alt="" loading="lazy">` : `<span class="prog-bigfig"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></span>`}
       <div class="prog-card">
+        ${isDone(p) ? '<span class="prog-status">Terminé</span>' : '<span class="prog-status is-live">En cours</span>'}
         <p class="prog-kicker"><span class="prog-num">${String(i + 1).padStart(2, '0')}</span>${esc(p.cat)}</p>
         <h3><button type="button" class="prog-open" data-programme="${esc(p.slug)}">${esc(p.name)}</button></h3>
         <p class="prog-meta">${esc(p.meta)}</p>
