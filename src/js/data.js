@@ -652,14 +652,14 @@ export const STUDIES = [
     sub: 'Évaluation du dispositif de mentorat de DoniLab auprès des entreprises des cercles de Yanfolila et Kita',
     authors: 'DoniLab',
     cover: 'img/etudes/mentorat.jpg',
-    url: 'https://drive.google.com/drive/folders/14JBnWiAIfY4TG_1qAC2b_rjujgCCk4YO?usp=drive_link',
+    url: 'https://drive.google.com/file/d/1bar5cL16kzqMkm3rTX8vXEU6dDbBbe1r/view',
   },
   {
     year: '2023',
     title: 'Quelle stratégie pour dynamiser l’économie verte au Mali ?',
     sub: 'Les avantages d’une démarche verte, vus par les entrepreneurs de l’économie verte',
     authors: 'DoniLab',
-    cover: 'img/etudes/economie-verte.jpg',
+    cover: 'img/etudes/economie-verte.jpg', square: true, // pas de PDF trouvé : visuel Facebook
     url: 'https://bit.ly/44ViwyQ',
   },
 ];

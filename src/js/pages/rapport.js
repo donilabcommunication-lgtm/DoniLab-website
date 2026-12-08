@@ -16,7 +16,7 @@ export function render() {
     </a>`).join('');
   $('#studies').innerHTML = STUDIES.map((s) => `
     <a class="report is-study" href="${s.url}" target="_blank" rel="noopener" data-cursor="Lire">
-      <span class="report-cover"><img src="${s.cover}" alt="Couverture de l’étude ${esc(s.title)}" loading="lazy" decoding="async"></span>
+      <span class="report-cover${s.square ? ' is-square' : ''}"><img src="${s.cover}" alt="Couverture de l’étude ${esc(s.title)}" loading="lazy" decoding="async"></span>
       <span class="report-tag">Étude · ${esc(s.year)}</span>
       <h3>${esc(s.title)}</h3>
       <p class="report-sub">${esc(s.sub)}</p>
