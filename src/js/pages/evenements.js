@@ -26,7 +26,9 @@ export function render() {
       <span class="report-cover"><img src="${e.cover}" alt="${esc(e.title)}" loading="lazy" decoding="async"></span>
       <span class="report-tag">${esc(e.date)} · ${esc(e.place)}</span>
       <h3>${esc(e.title)}</h3>
-      <p class="report-sub">${esc(e.text)}</p>
+      <span class="xmore">
+        <span class="report-sub">${esc(e.text)}</span>
+      </span>
       <span class="dl">Voir les photos ${OUT}</span>
     </a>`).join('');
 }

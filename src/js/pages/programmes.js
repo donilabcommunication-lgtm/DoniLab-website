@@ -28,6 +28,10 @@ export function render() {
         <p class="prog-kicker"><span class="prog-num">${String(i + 1).padStart(2, '0')}</span>${esc(p.cat)}</p>
         <h3><button type="button" class="prog-open" data-programme="${esc(p.slug)}">${esc(p.name)}</button></h3>
         <p class="prog-meta">${esc(p.meta)}</p>
+        <div class="prog-x"><div>
+          <p class="prog-x-text">${esc(p.text || '')}</p>
+          ${p.figs ? `<ul class="prog-x-figs">${p.figs.slice(0, 2).map(([n, l]) => `<li><b>${esc(n)}</b><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
+        </div></div>
         <span class="prog-more" aria-hidden="true">Lire la fiche <span class="ar">${ARROW}</span></span>
       </div>
     </article>`).join('');
