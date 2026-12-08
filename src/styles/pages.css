@@ -229,7 +229,7 @@
 .story-say .gains { margin: 0; }
 .reports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .report { position: relative; display: flex; flex-direction: column; padding: 30px; border-radius: 30px; background: #fff; transition: transform .5s var(--ease-out), background .35s, color .35s; }
-.report:hover { transform: translateY(-8px); background: var(--sky-2); color: var(--ink); }
+.report:hover { transform: translateY(-8px); background: var(--blue); color: #fff; }
 .report .ai { width: 60px; height: 60px; margin-bottom: 28px; }
 .report h3 { font-size: 27px; margin-bottom: 18px; }
 .report .dl { margin-top: auto; display: inline-flex; gap: 10px; align-items: center; font-weight: 600; font-size: 14.5px; }
@@ -513,11 +513,11 @@
 
 /* Publications : études (même grille que les rapports) */
 #studies .report { background: var(--mist); }
-#studies .report:hover { background: var(--sky-2); }
+#studies .report:hover { background: var(--blue); }
 .report.is-study .report-cover.is-square { background: var(--navy); }
 .report.is-study .report-cover.is-square img { object-fit: contain; }
 .report-tag { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
-.report:hover .report-tag { color: var(--blue); }
+.report:hover .report-tag { color: #fff; }
 .report.is-study h3 { margin-bottom: 8px; }
 .report-sub { font-size: 15px; margin: 0 0 14px; }
 .report-authors { font-size: 13px; opacity: .75; margin: 0 0 22px; }
@@ -561,12 +561,12 @@
   .reports { position: relative; }
   .report { transition: transform .45s var(--ease-out), background .35s, color .35s, box-shadow .45s, border-radius .3s; }
   .report:hover { z-index: 20; transform: scale(1.05); box-shadow: 0 30px 70px -20px rgba(14, 44, 82, .45); border-radius: 30px 30px 0 0; transition-delay: .12s; }
-  .report .xmore { position: absolute; left: 0; right: 0; top: calc(100% - 1px); padding: 4px 30px 26px; border-radius: 0 0 30px 30px; background: var(--sky-2); color: var(--ink); box-shadow: 0 30px 50px -24px rgba(14, 44, 82, .5); opacity: 0; visibility: hidden; transform: translateY(-14px); transition: opacity .3s, transform .45s var(--ease-out), visibility 0s .3s; pointer-events: none; }
+  .report .xmore { position: absolute; left: 0; right: 0; top: calc(100% - 1px); padding: 4px 30px 26px; border-radius: 0 0 30px 30px; background: var(--blue); color: #fff; box-shadow: 0 30px 50px -24px rgba(14, 44, 82, .5); opacity: 0; visibility: hidden; transform: translateY(-14px); transition: opacity .3s, transform .45s var(--ease-out), visibility 0s .3s; pointer-events: none; }
   .report:hover .xmore { opacity: 1; visibility: visible; transform: none; transition: opacity .3s .15s, transform .45s .12s var(--ease-out), visibility 0s .12s; }
   .report .xmore .report-sub { margin: 0; font-size: 14.5px; line-height: 1.5; }
-  .report .xmore .report-authors { margin: 4px 0 0; font-size: 12.5px; opacity: .75; }
-  .report .xmore .xmore-title, .report .xmore .xmore-foot { color: var(--blue); }
-  .report .xmore .xmore-list span::before { color: var(--lime); }
+  .report .xmore .report-authors { margin: 4px 0 0; font-size: 12.5px; color: #fff; }
+  .report .xmore .report-sub { color: #fff; }
+  .report:hover .report-tag { color: #fff; }
   /* Programmes : la carte grandit, le panneau blanc s’allonge vers le haut */
   .programmes-grid { position: relative; }
   .prog { transition: transform .45s var(--ease-out), box-shadow .45s; }
