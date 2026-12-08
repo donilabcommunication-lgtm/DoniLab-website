@@ -40,6 +40,15 @@ export function render() {
   const e = ENTREPRENEURS[i];
   const s = storyOf(e);
   document.title = `${e.company} · Histoires d’entrepreneurs · Donilab`;
+  // Référencement : chaque histoire a sa propre adresse, description et aperçu
+  const url = `https://donilab.vercel.app/histoire.html?e=${entSlug(e)}`;
+  const desc = `${e.company}${e.sector ? ` (${e.sector})` : ''} : l’histoire d’une entreprise accompagnée par Donilab au Mali. ${s.headline || ''}`.replace(/^(.{0,155})\s.*$/s, '$1…');
+  const meta = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
+  meta('link[rel="canonical"]', 'href', url);
+  meta('meta[property="og:url"]', 'content', url);
+  meta('meta[name="description"]', 'content', desc);
+  meta('meta[property="og:description"]', 'content', desc);
+  meta('meta[property="og:title"]', 'content', document.title);
 
   document.querySelector('#story-hero').innerHTML = `
     <div class="wrap story-hero-grid">
