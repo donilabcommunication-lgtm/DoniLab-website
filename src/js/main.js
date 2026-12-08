@@ -22,6 +22,7 @@ const PAGES = {
   histoire: () => import('./pages/histoire.js'),
   hubs: () => import('./pages/hubs.js'),
   rapport: () => import('./pages/rapport.js'),
+  evenements: () => import('./pages/evenements.js'),
   contact: () => import('./pages/contact.js'),
 };
 

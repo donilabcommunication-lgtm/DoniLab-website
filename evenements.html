@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Événements · Donilab</title>
+  <meta name="description" content="Les événements de Donilab : bootcamps, after works, forums et formations partout au Mali, et nos prochains rendez-vous.">
+  <meta name="theme-color" content="#1f5ea8">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <!-- Aperçu du lien (WhatsApp, Facebook, LinkedIn, X...) : image de la page d’accueil -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Donilab">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Événements · Donilab">
+  <meta property="og:description" content="Les événements de Donilab : bootcamps, after works, forums et formations partout au Mali, et nos prochains rendez-vous.">
+  <meta property="og:url" content="https://donilab.vercel.app/evenements.html">
+  <meta property="og:image" content="https://donilab.vercel.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Page d’accueil du site Donilab">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://donilab.vercel.app/og-image.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body data-page="evenements">
+<!-- @include header -->
+<main id="contenu">
+
+  <section class="page-hero">
+    <div class="page-hero-art" aria-hidden="true" data-parallax="18"><i data-icon="megaphone"></i></div>
+    <div class="wrap">
+      <div>
+        <nav class="crumbs" aria-label="Fil d’Ariane" data-load><a href="index.html">Accueil</a><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4 2 4 4-4 4"/></svg><span>Événements</span></nav>
+        <p class="eyebrow" data-load><i data-icon="megaphone"></i>Événements</p>
+        <h1 class="split" data-split-load>Là où l’écosystème se rencontre.</h1>
+      </div>
+      <p class="lead" data-load>Bootcamps, after works, forums, formations : retrouvez nos prochains rendez-vous et les derniers événements organisés par Donilab au Mali.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><i data-icon="clock"></i>À venir</p>
+          <h2 class="split">Nos prochains rendez-vous</h2>
+        </div>
+      </div>
+      <div class="events-next" id="events-next" data-stagger></div>
+    </div>
+  </section>
+
+  <section class="band band-mist">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><i data-icon="star"></i>Retour en images</p>
+          <h2 class="split">Nos derniers événements</h2>
+        </div>
+        <p class="lead" data-reveal>Chaque événement est raconté en photos sur notre page Facebook.</p>
+      </div>
+      <div class="reports" id="events" data-stagger></div>
+    </div>
+  </section>
+
+<!-- @include footer -->
+</body>
+</html>

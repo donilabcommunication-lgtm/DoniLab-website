@@ -526,3 +526,16 @@
 #faq-accueil .lead { margin: 22px 0 18px; }
 @media (max-width: 680px) { #studies { grid-template-columns: minmax(0, 1fr); } #studies .report-cover { margin: 0 0 16px; } }
 @media (max-width: 600px) { .figures, .impact-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } .impact-panel { gap: 8px; } .figure .ai { width: 44px; height: 44px; } .figure b { font-size: clamp(34px, 10vw, 44px); } .figure small { font-size: 13px; } }
+
+/* Événements */
+.report.is-event .report-cover { aspect-ratio: 3 / 2; }
+.events-next { display: grid; gap: 18px; }
+.event-next { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; padding: 14px; border-radius: 30px; background: var(--mist); }
+.event-next-img { position: relative; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; }
+.event-next-img img { width: 100%; height: 100%; object-fit: cover; }
+.event-next-img .prog-status { position: absolute; top: 16px; left: 16px; }
+.event-next-body { padding: 10px clamp(6px, 2vw, 24px) 10px 0; }
+.event-next-body h3 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 14px; }
+.event-next-body p:not(.report-tag) { margin: 0 0 24px; }
+@media (max-width: 860px) { .event-next { grid-template-columns: minmax(0, 1fr); } .event-next-body { padding: 4px 8px 12px; } }
+@media (max-width: 680px) { #events { grid-template-columns: minmax(0, 1fr); } #events .report-cover { margin: 0 0 16px; } }

@@ -671,3 +671,29 @@ export const TESTIMONIALS = [
   { quote: 'Mon plan d’affaires est enfin structuré. L’accompagnement m’a ouvert un réseau de clients que je n’aurais jamais atteint seul.', name: 'Aboubacar Sidiki DRAMÉ', role: 'Fondateur, Agri Sam', photo: 'img/entrepreneurs/person-3.webp' },
   { quote: 'RCCM, compte bancaire, comptabilité tenue au jour le jour : Donilab m’a aidé à faire de ma ferme une vraie entreprise.', name: 'Cheick Amad Amala DOUMBIA', role: 'Fondateur, Ferme Agro Amala', photo: 'img/entrepreneurs/person-7.webp' },
 ];
+
+// Événements (page evenements.html). Les plus récents en haut.
+// upcoming: true = « À venir ». Les photos viennent de la page Facebook DoniLab.
+const FB = (id) => `https://www.facebook.com/photo/?fbid=${id}`;
+export const EVENTS = [
+  {
+    upcoming: true,
+    date: 'Date à confirmer', place: 'DoniLab Bamako',
+    title: 'Économie verte : les enjeux de la COP 26 pour les entrepreneurs',
+    text: 'Une rencontre autour de l’économie verte et des engagements climat : ce que la COP 26 change pour les entrepreneurs maliens, les financements verts accessibles et les opportunités à saisir.',
+    cover: 'img/programmes/hackathon-economie-verte-cover.jpg',
+    url: 'contact.html#formulaire', cta: 'Je souhaite participer',
+  },
+  { date: 'Octobre 2026', place: 'Sévaré, Mopti', title: 'Bootcamp TISAL Mopti', text: 'Les coopératives et associations de la région de Mopti bénéficiaires du projet TISAL en bootcamp de renforcement des capacités, avec 100 % de présence.', cover: 'img/evenements/1092143420198469.jpg', url: FB('1092143420198469') },
+  { date: '22–25 juillet 2026', place: 'Bandiagara', title: 'Bootcamp TISAL Bandiagara', text: '14 coopératives et associations formées pendant 4 jours à la gestion de la production, des stocks et des ventes, et à la vie coopérative.', cover: 'img/evenements/1072722328807245.jpg', url: FB('1072722328807245') },
+  { date: '21–24 juillet 2026', place: 'Ségou', title: 'Bootcamp TISAL Ségou', text: 'Gouvernance coopérative, gestion administrative et financière, recherche de financement : une cohorte engagée, suivie par un pré-test et un post-test.', cover: 'img/evenements/1085600917519386.jpg', url: FB('1085600917519386') },
+  { date: '20 juin 2026', place: 'Kayes', title: 'Forum des jeunes sur l’emploi et l’entrepreneuriat', text: 'Avec la JCI Kayes : une journée de panels et d’échanges sur l’accès à l’information, à la formation et au financement des jeunes.', cover: 'img/evenements/990162770396535.jpg', url: FB('990162770396535') },
+  { date: '23 avril 2026', place: 'DoniLab', title: 'After Work : jeunes entrepreneurs et développement local', text: '29 participants, dont une forte représentation féminine, pour débattre du rôle des jeunes entrepreneurs et du « Consommer local ».', cover: 'img/evenements/965374282875384.jpg', url: FB('965374282875384') },
+  { date: '9–11 avril 2026', place: 'Agri-Hub Sikasso', title: 'Formation : transformation des jus d’anacarde et de rônier', text: 'Techniques de transformation et de conservation, hygiène et qualité, calcul des coûts : 7 participants dont 6 femmes entrepreneures.', cover: 'img/evenements/942687568477389.jpg', url: FB('942687568477389') },
+  { date: '7–9 avril 2026', place: 'Ségou, Mopti, Bandiagara', title: 'Atelier vente et marketing digital TISAL', text: '36 coopératives et associations formées aux techniques de vente et au e-commerce, avec 80 % de pratique. Avec l’appui de WHH Mali.', cover: 'img/evenements/953971344015678.jpg', url: FB('953971344015678') },
+  { date: '12–13 mars 2026', place: 'Ségou', title: 'Atelier de co-développement et de réseautage', text: 'MPME, jeunes diplômés et acteurs locaux réunis autour du financement, de l’accès aux marchés et des défis de production.', cover: 'img/evenements/948163221263157.jpg', url: FB('948163221263157') },
+  { date: '10–12 mars 2026', place: 'DoniLab Bamako', title: 'Orange Corners : formation en stratégie de communication', text: 'Les lauréats de la cohorte 4 travaillent leur identité de marque, leur communication digitale et un plan de communication budgétisé.', cover: 'img/evenements/122263590530170903.jpg', url: FB('122263590530170903') },
+  { date: '13 février 2026', place: 'Hub de Sikasso', title: 'Meet Up Kénédougou : économie numérique', text: '20 entrepreneurs et acteurs de l’écosystème ont échangé sur l’intégration du digital dans l’entreprise.', cover: 'img/evenements/903949595684520.jpg', url: FB('903949595684520') },
+  { date: '2 février 2026', place: 'Ségou', title: 'After Work : l’entrepreneuriat féminin', text: '41 participantes et participants autour de la place de la femme dans l’écosystème entrepreneurial.', cover: 'img/evenements/909494395130040.jpg', url: FB('909494395130040') },
+  { date: '28–30 janvier 2026', place: 'Ségou', title: 'Immersion terrain des coopératives TISAL', text: 'Visites de l’Union Faso Djigui et du Réseau Tièsiri pour les 36 coopératives de Ségou, Mopti et Bandiagara.', cover: 'img/evenements/898135009599312.jpg', url: FB('898135009599312') },
+];

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { icon, ARROW } from './src/js/icons.js';
 
 // Les 8 pages du site, dans l'ordre du menu
-const PAGES = ['index', 'a-propos', 'programmes', 'pour-les-entrepreneurs', 'histoire', 'hubs', 'rapport', 'contact'];
+const PAGES = ['index', 'a-propos', 'programmes', 'pour-les-entrepreneurs', 'histoire', 'hubs', 'rapport', 'evenements', 'contact'];
 
 // Insère les partials (header, footer...) : <!-- @include header -->
 // et marque le lien du menu de la page courante.
