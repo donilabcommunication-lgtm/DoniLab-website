@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/expertise.html", "destination": "/a-propos.html#expertise", "permanent": true },
+    { "source": "/expertise", "destination": "/a-propos.html#expertise", "permanent": true }
+  ]
+}

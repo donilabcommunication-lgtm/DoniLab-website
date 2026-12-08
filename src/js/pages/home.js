@@ -17,7 +17,7 @@ export function render() {
   $('#marquee').innerHTML = PARTNER_LOGOS.map(([l, href, name]) => `<a class="marquee-item" href="${href}"><img src="img/${l}.jpg" alt="${esc(name)}" loading="lazy"></a>`).join('');
   $('#home-figures').innerHTML = FIGURES.map((f) => figureItem(f)).join('');
   $('#home-expertises').innerHTML = EXPERTISES.map((x, i) => `
-    <a class="card exp-card" href="expertise.html#${x.id}" data-tilt>
+    <a class="card exp-card" href="a-propos.html#${x.id}" data-tilt>
       <div class="top"><span class="icon-box">${icon(x.icon)}</span></div>
       <h3>${esc(x.title)}</h3>
       <p>${esc(x.text.split('.')[0])}.</p>

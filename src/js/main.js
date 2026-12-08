@@ -17,7 +17,6 @@ document.documentElement.classList.add('js');
 const PAGES = {
   home: () => import('./pages/home.js'),
   apropos: () => import('./pages/apropos.js'),
-  expertise: () => import('./pages/expertise.js'),
   programmes: () => import('./pages/programmes.js'),
   entrepreneurs: () => import('./pages/entrepreneurs.js'),
   histoire: () => import('./pages/histoire.js'),
