@@ -3,7 +3,6 @@ import { PROGRAMMES as ALL } from '../data.js';
 const PROGRAMMES = ALL.filter((p) => !p.featured);
 import { icon, esc } from '../render.js';
 import { ARROW } from '../icons.js';
-import { tilt } from '../ui.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -12,30 +11,24 @@ export function render() {
   const count = (c) => (c === 'Tous' ? PROGRAMMES.length : PROGRAMMES.filter((p) => p.cat === c).length);
   $('#filters').innerHTML = cats.map((c, i) => `<button type="button" class="filter${i ? '' : ' is-on'}" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}<sup>${count(c)}</sup></button>`).join('');
   $('#programmes').innerHTML = PROGRAMMES.map((p, i) => `
-    <article class="prog" data-cat="${esc(p.cat)}" data-tilt data-cursor="Voir la fiche">
-      <div class="prog-photo${p.photo ? '' : ` is-fig tone-${i % 3}`}">
-        ${p.photo ? `<img src="img/${p.photo}.jpg" alt="${esc(p.name)}" loading="lazy">` : `<span class="prog-bigfig"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></span>`}
-        <span class="prog-tag">${esc(p.cat)}</span>
-        ${p.logo ? `<span class="prog-logo"><img src="img/${p.logo}.jpg" alt=""></span>` : ''}
-      </div>
-      <div class="prog-body">
+    <article class="prog${p.photo ? ' has-photo' : ` is-fig tone-${i % 3}`}${p.photo && i % 7 === 0 ? ' is-wide' : ''}" data-cat="${esc(p.cat)}" data-cursor="Voir la fiche">
+      ${p.photo ? `<img class="prog-img" src="img/${p.photo}.jpg" alt="" loading="lazy">` : `<span class="prog-bigfig"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></span>`}
+      <div class="prog-card">
+        <p class="prog-kicker"><span class="prog-num">${String(i + 1).padStart(2, '0')}</span>${esc(p.cat)}</p>
         <h3><button type="button" class="prog-open" data-programme="${esc(p.slug)}">${esc(p.name)}</button></h3>
         <p class="prog-meta">${esc(p.meta)}</p>
-        <p>${esc(p.text)}</p>
-        ${p.photo ? `<div class="prog-impact"><b>${esc(p.fig)}</b><small>${esc(p.figLabel)}</small></div>` : ''}
-        <span class="prog-more" aria-hidden="true">Voir la fiche <span class="ar">${ARROW}</span></span>
+        <span class="prog-more" aria-hidden="true">Lire la fiche <span class="ar">${ARROW}</span></span>
       </div>
     </article>`).join('');
 }
 
 export function init({ gsap, ScrollTrigger, reduced }) {
   const cards = [...document.querySelectorAll('.prog')];
-  tilt($('#programmes'));
 
   if (!reduced) {
     ScrollTrigger.batch(cards, {
       start: 'top 90%',
-      onEnter: (batch) => gsap.from(batch, { y: 80, opacity: 0, rotate: 2, duration: 1, ease: 'expo.out', stagger: .1 }),
+      onEnter: (batch) => gsap.from(batch, { y: 40, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08 }),
       once: true,
     });
   }

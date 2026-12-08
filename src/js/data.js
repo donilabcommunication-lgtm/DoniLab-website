@@ -97,7 +97,7 @@ export const galleryUrl = (g, w) => (/^\d{10,}-/.test(g) ? unsplash(g, w) : g);
 // Programmes : liste des références Donilab (du plus récent au plus ancien). Pas de montants ni de budgets affichés.
 export const PROGRAMMES = [
   {
-    slug: 'orange-corners', gallery: ['img/programmes/orange-corners-1.webp', 'img/programmes/orange-corners-2.webp', 'img/programmes/orange-corners-3.webp'], featured: true, photo: 'prog_12', logo: 'logo_12', cat: 'Jeunes', name: 'Orange Corners Mali',
+    slug: 'orange-corners', gallery: ['img/programmes/orange-corners-1.webp', 'img/programmes/orange-corners-2.webp', 'img/programmes/orange-corners-3.webp', 'img/programmes/orange-corners-4.webp'], featured: true, photo: 'programmes/orange-corners-cover', logo: 'logo_12', cat: 'Jeunes', name: 'Orange Corners Mali',
     meta: 'Ministère des Affaires étrangères des Pays-Bas (RVO) · 2024–2028',
     text: 'Formation, mentorat, réseau, financement et espaces de travail pour les jeunes entrepreneurs.',
     fig: '189', figLabel: 'jeunes entrepreneurs accompagnés',
@@ -122,7 +122,7 @@ export const PROGRAMMES = [
     facts: { partners: 'HCR (UNHCR) Mali', zones: 'Bamako', duration: '2026' },
   },
   {
-    slug: 'chifinw-ka-baarasira', gallery: ['img/programmes/chifinw-ka-baarasira-1.webp', 'img/programmes/chifinw-ka-baarasira-2.webp', 'img/programmes/chifinw-ka-baarasira-3.webp'], cat: 'Innovation', name: 'Chifinw ka Baarasira',
+    slug: 'chifinw-ka-baarasira', gallery: ['img/programmes/chifinw-ka-baarasira-1.webp', 'img/programmes/chifinw-ka-baarasira-2.webp'], photo: 'programmes/chifinw-ka-baarasira-cover', cat: 'Innovation', name: 'Chifinw ka Baarasira',
     meta: 'Union européenne · LuxDev · 2026–2027',
     text: 'Aider des MPME de Sikasso à adopter des technologies et des pratiques innovantes.',
     fig: '10', figLabel: 'MPME accompagnées à Sikasso',
@@ -133,7 +133,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Union européenne · LuxDev', zones: 'Région de Sikasso', duration: '2026 à 2027' },
   },
   {
-    slug: 'reseco', gallery: ['img/programmes/reseco-1.webp', 'img/programmes/reseco-2.webp', 'img/programmes/reseco-3.webp'], cat: 'Femmes', name: 'RESECO, autonomisation des femmes',
+    slug: 'reseco', gallery: ['img/programmes/reseco-1.webp', 'img/programmes/reseco-2.webp'], photo: 'programmes/reseco-cover', cat: 'Femmes', name: 'RESECO, autonomisation des femmes',
     meta: 'SNV · Union européenne · 2026–2027',
     text: 'Renforcer les groupements, associations et coopératives de femmes et leurs initiatives innovantes.',
     fig: '5', figLabel: 'régions d’intervention',
@@ -144,7 +144,7 @@ export const PROGRAMMES = [
     facts: { partners: 'SNV · Union européenne', zones: 'Kayes, Sikasso, Koulikoro, Ségou, Bamako', duration: '2026 à 2027' },
   },
   {
-    slug: 'pistes-paix', gallery: ['img/programmes/pistes-paix-1.webp', 'img/programmes/pistes-paix-2.webp'], photo: '', logo: '', cat: 'Territoires', name: 'Pistes et Infrastructures pour la Paix',
+    slug: 'pistes-paix', gallery: ['img/programmes/pistes-paix-1.webp'], photo: 'programmes/pistes-paix-cover', logo: '', cat: 'Territoires', name: 'Pistes et Infrastructures pour la Paix',
     meta: 'Welthungerhilfe · KfW · depuis 2025 · Kayes et Kita',
     text: 'Renforcer l’impact économique des pistes rurales grâce à des activités génératrices de revenus pour les communautés.',
     fig: '150', figLabel: 'coopératives et associations accompagnées',
@@ -158,7 +158,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Welthungerhilfe · KfW', zones: 'Kayes, Kita', duration: 'Depuis mars 2025' },
   },
   {
-    slug: 'tisal', gallery: ['img/programmes/tisal-1.webp', 'img/programmes/tisal-2.webp', 'img/programmes/tisal-3.webp'], photo: 'prog_13', logo: 'logo_13', cat: 'Agriculture', name: 'Tisal',
+    slug: 'tisal', gallery: ['img/programmes/tisal-1.webp', 'img/programmes/tisal-2.webp', 'img/programmes/tisal-3.webp'], photo: 'programmes/tisal-cover', logo: 'logo_13', cat: 'Agriculture', name: 'Tisal',
     meta: 'Welthungerhilfe · BMZ · depuis 2024',
     text: 'Rendre les systèmes alimentaires de Ségou, Mopti et Bandiagara plus inclusifs et plus résilients.',
     fig: '150', figLabel: 'coopératives et associations accompagnées',
@@ -183,7 +183,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Welthungerhilfe · NORAD', zones: 'Mopti, Bandiagara', duration: '2024' },
   },
   {
-    slug: 'awe-mali', gallery: ['img/programmes/awe-mali-1.webp', 'img/programmes/awe-mali-2.webp', 'img/programmes/awe-mali-3.webp'], cat: 'Femmes', name: 'AWE Mali, Academy for Women Entrepreneurs',
+    slug: 'awe-mali', gallery: ['img/programmes/awe-mali-1.webp', 'img/programmes/awe-mali-2.webp'], photo: 'programmes/awe-mali-cover', cat: 'Femmes', name: 'AWE Mali, Academy for Women Entrepreneurs',
     meta: 'Département d’État des États-Unis · 2024',
     text: 'Former et accompagner des femmes entrepreneures qui se lancent.',
     fig: '40', figLabel: 'femmes entrepreneures formées',
@@ -205,7 +205,7 @@ export const PROGRAMMES = [
     facts: { partners: 'OIM Mali · AICS', zones: 'Kayes, Ségou', duration: '2024' },
   },
   {
-    slug: 'boot-camps', gallery: ['img/programmes/boot-camps-1.webp', 'img/programmes/boot-camps-2.webp', 'img/programmes/boot-camps-3.webp'], photo: 'prog_16', logo: 'logo_16', cat: 'Jeunes', name: 'PEJ, Programme Entrepreneuriat Jeunes',
+    slug: 'boot-camps', gallery: ['img/programmes/boot-camps-1.webp', 'img/programmes/boot-camps-2.webp', 'img/programmes/boot-camps-3.webp', 'img/programmes/boot-camps-4.webp'], photo: 'programmes/boot-camps-cover', logo: 'logo_16', cat: 'Jeunes', name: 'PEJ, Programme Entrepreneuriat Jeunes',
     meta: 'Avec le PNUD · 2023 · Koulikoro, Mopti, Gao',
     text: 'Trois bootcamps et du coaching individuel pour 120 entrepreneurs, dont la moitié de femmes.',
     fig: '120', figLabel: 'entrepreneurs, dont 50 % de femmes',
@@ -218,7 +218,7 @@ export const PROGRAMMES = [
     facts: { partners: 'PNUD Mali', zones: 'Koulikoro, Mopti, Gao', duration: 'Novembre à décembre 2023' },
   },
   {
-    slug: 'wefi-karite', gallery: ['img/programmes/wefi-karite-1.webp', 'img/programmes/wefi-karite-2.webp', 'img/programmes/wefi-karite-3.webp'], photo: 'prog_10', logo: 'logo_10', cat: 'Femmes', name: 'WeFi · filière karité',
+    slug: 'wefi-karite', gallery: ['img/programmes/wefi-karite-1.webp', 'img/programmes/wefi-karite-2.webp', 'img/programmes/wefi-karite-3.webp', 'img/programmes/wefi-karite-4.webp', 'img/programmes/wefi-karite-5.webp', 'img/programmes/wefi-karite-6.webp'], photo: 'programmes/wefi-karite-cover', logo: 'logo_10', cat: 'Femmes', name: 'WeFi · filière karité',
     meta: 'Banque mondiale (We-Fi) · 2023–2024',
     text: 'Renforcer la compétitivité des femmes de la filière karité pour accéder aux marchés internationaux et au financement.',
     fig: '10 257', figLabel: 'personnes formées, 50 coopératives',
@@ -243,7 +243,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Welthungerhilfe · AMASSA', zones: 'Mopti, Bandiagara', duration: '2023 à 2024' },
   },
   {
-    slug: 'go-green', gallery: ['img/programmes/go-green-1.webp', 'img/programmes/go-green-2.webp', 'img/programmes/go-green-3.webp'], photo: 'prog_11', logo: 'logo_11', cat: 'Économie verte', name: 'Go Green',
+    slug: 'go-green', gallery: ['img/programmes/go-green-1.webp', 'img/programmes/go-green-2.webp', 'img/programmes/go-green-3.webp', 'img/programmes/go-green-4.webp'], photo: 'programmes/go-green-cover', logo: 'logo_11', cat: 'Économie verte', name: 'Go Green',
     meta: 'SNV · Ambassade des Pays-Bas · 2023–2024',
     text: 'Favoriser l’emploi et l’entrepreneuriat vert des jeunes : agriculture durable, énergie, eau, élevage.',
     fig: '120', figLabel: 'MPME vertes accompagnées',
@@ -279,7 +279,7 @@ export const PROGRAMMES = [
     facts: { partners: 'AfriLabs · AFD', zones: 'Ségou', duration: '2023' },
   },
   {
-    slug: 'shepitch', gallery: ['img/programmes/shepitch-1.webp', 'img/programmes/shepitch-2.webp', 'img/programmes/shepitch-3.webp'], cat: 'Femmes', name: 'ShePitch Bamako',
+    slug: 'shepitch', gallery: ['img/programmes/shepitch-1.webp', 'img/programmes/shepitch-2.webp'], photo: 'programmes/shepitch-cover', cat: 'Femmes', name: 'ShePitch Bamako',
     meta: 'REAO · Banque mondiale (We-Fi) · 2023',
     text: 'Une compétition pour mettre en lumière les entrepreneures de Bamako.',
     fig: '1', figLabel: 'compétition d’entrepreneures',
@@ -312,7 +312,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Union européenne · AFD (Expertise France)', zones: 'France, Mali', duration: '2022 à 2023' },
   },
   {
-    slug: 'skill-up', gallery: ['img/programmes/skill-up-1.webp', 'img/programmes/skill-up-2.webp', 'img/programmes/skill-up-3.webp'], photo: 'prog_14', logo: 'logo_14', cat: 'Économie verte', name: 'Skill Up!',
+    slug: 'skill-up', gallery: ['img/programmes/skill-up-1.webp', 'img/programmes/skill-up-2.webp', 'img/programmes/skill-up-3.webp', 'img/programmes/skill-up-4.webp', 'img/programmes/skill-up-5.webp'], photo: 'programmes/skill-up-cover', logo: 'logo_14', cat: 'Économie verte', name: 'Skill Up!',
     meta: 'Welthungerhilfe · Fondation Bauer · 2022–2023',
     text: 'Promouvoir les emplois verts des jeunes dans la région de Ségou, avec les écoles de formation technique.',
     fig: '48', figLabel: 'MPME et startups formées',
