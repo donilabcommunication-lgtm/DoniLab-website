@@ -524,3 +524,4 @@
 
 /* FAQ accueil */
 #faq-accueil .lead { margin: 22px 0 18px; }
+@media (max-width: 680px) { #studies { grid-template-columns: minmax(0, 1fr); } #studies .report-cover { margin: 0 0 16px; } }

@@ -42,9 +42,10 @@ body.on-dark .site-header:not(.is-scrolled) .menu a[aria-current] { color: #fff;
 .menu-open .site-header .logo-light { display: none; }
 .menu-open .site-header .logo-dark { display: block; }
 .mobile-menu li { overflow: hidden; }
-.mobile-menu a { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; font: 700 clamp(36px, 9vw, 56px)/1.1 var(--font-title); transform: translateY(110%); transition: transform .7s var(--ease-out), color .25s; }
-.mobile-menu a[aria-current] { color: var(--lime); }
-.menu-open .mobile-menu a { transform: none; }
+.mobile-menu ul a { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; font: 700 clamp(36px, 9vw, 56px)/1.1 var(--font-title); transform: translateY(110%); transition: transform .7s var(--ease-out), color .25s; }
+.mobile-menu ul a[aria-current] { color: var(--lime); }
+.menu-open .mobile-menu ul a { transform: none; }
+.mobile-menu li:nth-child(8) a { transition-delay: .28s; }
 .mobile-menu li:nth-child(2) a { transition-delay: .04s; } .mobile-menu li:nth-child(3) a { transition-delay: .08s; }
 .mobile-menu li:nth-child(4) a { transition-delay: .12s; } .mobile-menu li:nth-child(5) a { transition-delay: .16s; }
 .mobile-menu li:nth-child(6) a { transition-delay: .2s; } .mobile-menu li:nth-child(7) a { transition-delay: .24s; }
@@ -63,7 +64,7 @@ body.on-dark .site-header:not(.is-scrolled) .menu a[aria-current] { color: #fff;
 .btn-lime { background: var(--lime); color: #fff; }
 .btn-lime::before { background: var(--navy); }
 .btn-lime .ar { background: rgba(255, 255, 255, .22); }
-.btn-ghost { background: var(--mist); color: var(--blue); }
+.btn-ghost { background: var(--mist); color: var(--blue); box-shadow: inset 0 0 0 1.5px rgba(31, 94, 168, .28); }
 .btn-ghost::before { background: var(--sky-2); }
 .btn-glass { background: rgba(255, 255, 255, .12); color: #fff; }
 .btn-glass::before { background: rgba(255, 255, 255, .22); }
