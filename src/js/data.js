@@ -678,7 +678,8 @@ const FB = (id) => `https://www.facebook.com/photo/?fbid=${id}`;
 export const EVENTS = [
   {
     upcoming: true,
-    date: 'À confirmer', time: 'À confirmer', place: 'À confirmer',
+    // Date, heure et lieu provisoires (exemple) : à remplacer par les vraies infos
+    date: 'Jeudi 22 janvier 2027', time: '09h00 – 13h00', place: 'DoniLab Bamako, Sotuba ACI',
     title: 'Économie verte : les enjeux de la COP 26 pour les entrepreneurs',
     text: 'Une rencontre autour de l’économie verte et des engagements climat : ce que la COP 26 change pour les entrepreneurs maliens, les financements verts accessibles et les opportunités à saisir.',
     cover: 'img/programmes/hackathon-economie-verte-cover.jpg',
