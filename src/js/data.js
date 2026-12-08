@@ -268,7 +268,7 @@ export const PROGRAMMES = [
     facts: { partners: 'OIM · FAO · UNESCO · Gouvernement du Mali (PBF)', zones: 'Kita, Yanfolila', duration: '2023' },
   },
   {
-    slug: 'wfr', cat: 'Femmes', name: 'WFR, Women Funding Readiness',
+    slug: 'wfr', gallery: ['img/programmes/wfr-1.webp', 'img/programmes/wfr-2.webp'], photo: 'programmes/wfr-cover', cat: 'Femmes', name: 'WFR, Women Funding Readiness',
     meta: 'AfriLabs · AFD · 2023',
     text: 'Préparer des femmes entrepreneures à lever des fonds.',
     fig: '15', figLabel: 'femmes préparées au financement',
@@ -301,7 +301,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Banque mondiale', zones: 'Bamako', duration: '2022 à 2023' },
   },
   {
-    slug: 'meet-africa-2', cat: 'Diaspora', name: 'Meet Africa 2',
+    slug: 'meet-africa-2', gallery: ['img/programmes/meet-africa-2-1.webp'], photo: 'programmes/meet-africa-2-cover', cat: 'Diaspora', name: 'Meet Africa 2',
     meta: 'Union européenne · AFD (Expertise France) · 2022–2023',
     text: 'Accompagner les entrepreneurs de la diaspora, en France et à Bamako.',
     fig: '2', figLabel: 'pays : France et Mali',
@@ -340,7 +340,7 @@ export const PROGRAMMES = [
     facts: { partners: 'GIZ · projet PAPSE', zones: 'Site de Sénou, Bamako', duration: '2022', slogan: 'La Force des Femmes' },
   },
   {
-    slug: 'hackathon-ipa', cat: 'Innovation', name: 'Hackathon IPA',
+    slug: 'hackathon-ipa', gallery: ['img/programmes/hackathon-ipa-1.webp', 'img/programmes/hackathon-ipa-2.webp'], photo: 'programmes/hackathon-ipa-cover', cat: 'Innovation', name: 'Hackathon IPA',
     meta: 'IPA · USAID · 2022',
     text: 'Un concours de plans d’affaires pour pérenniser l’accès aux intrants agricoles.',
     fig: '4', figLabel: 'groupes de porteurs de projets accompagnés',
@@ -384,7 +384,7 @@ export const PROGRAMMES = [
     facts: { partners: 'IITA', zones: 'Sikasso, Ségou, Kayes', duration: '2022' },
   },
   {
-    slug: 'youth-connekt', cat: 'Jeunes', name: 'Youth Connekt Bootcamp Mali',
+    slug: 'youth-connekt', gallery: ['img/programmes/youth-connekt-1.webp', 'img/programmes/youth-connekt-2.webp', 'img/programmes/youth-connekt-3.webp'], photo: 'programmes/youth-connekt-cover', cat: 'Jeunes', name: 'Youth Connekt Bootcamp Mali',
     meta: 'PNUD · 2022',
     text: 'Former de jeunes entrepreneurs à l’inclusion financière et à la gestion.',
     fig: '19', figLabel: 'jeunes formés',
@@ -406,7 +406,7 @@ export const PROGRAMMES = [
     facts: { partners: 'ADA · Donilab', zones: 'Mali', duration: '2021 à 2023' },
   },
   {
-    slug: 'hackathon-economie-verte', cat: 'Économie verte', name: 'Hackathon régional économie verte',
+    slug: 'hackathon-economie-verte', gallery: ['img/programmes/hackathon-economie-verte-1.webp', 'img/programmes/hackathon-economie-verte-2.webp'], photo: 'programmes/hackathon-economie-verte-cover', cat: 'Économie verte', name: 'Hackathon régional économie verte',
     meta: 'PNUD Mali (Accelerator Lab) · 2021',
     text: 'Un hackathon en région pour faire émerger des solutions vertes.',
     fig: '3', figLabel: 'équipes gagnantes accompagnées',
@@ -450,7 +450,7 @@ export const PROGRAMMES = [
     facts: { partners: 'Organisation internationale de la Francophonie', zones: 'Sikasso', duration: '2021' },
   },
   {
-    slug: 'anwkathon', cat: 'Économie verte', name: 'Anwkathon économie verte',
+    slug: 'anwkathon', gallery: ['img/programmes/anwkathon-1.webp', 'img/programmes/anwkathon-2.webp'], photo: 'programmes/anwkathon-cover', cat: 'Économie verte', name: 'Anwkathon économie verte',
     meta: 'PNUD Mali (Accelerator Lab) · 2020–2021',
     text: 'Trois jours de hackathon, puis six mois d’accompagnement pour les meilleures solutions.',
     fig: '12', figLabel: 'entreprises formées',
