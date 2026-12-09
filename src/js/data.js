@@ -154,3 +154,14 @@ const TODAY = new Date().toISOString().slice(0, 10);
 export const EVENTS = fromFolder(import.meta.glob('../content/evenements/*.json', { eager: true }))
   .sort((a, b) => String(b.start).localeCompare(String(a.start)))
   .map((e) => ({ ...e, upcoming: String(e.start) >= TODAY }));
+
+// Appels à candidatures (page Contact, sujet « Candidater à un programme »). Modifiables dans le CMS.
+// Les heures sont celles de Bamako (UTC+0). Un appel est « ouvert » tant que sa date limite n'est pas passée.
+export const callTime = (s) => {
+  const v = String(s || '').trim();
+  if (!v) return NaN;
+  return Date.parse(/T\d/.test(v) ? v.slice(0, 16) + ':00Z' : v + 'T23:59:00Z');
+};
+export const CALLS = fromFolder(import.meta.glob('../content/appels/*.json', { eager: true }))
+  .map((c) => ({ ...c, opensAt: Date.parse(String(c.opens || '').slice(0, 10) + 'T00:00:00Z'), endsAt: callTime(c.deadline) }))
+  .sort((a, b) => b.endsAt - a.endsAt);

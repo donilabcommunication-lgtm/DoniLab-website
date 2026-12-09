@@ -133,6 +133,32 @@ collections:
       - { name: square, label: Couverture carrée (visuel Facebook), widget: boolean, default: false }
       - { name: url, label: 'Lien vers l’étude (PDF, Drive…)', widget: string }
 
+  - name: appels
+    label: Appels à candidatures
+    label_singular: Appel à candidatures
+    description: 'Page Contact, sujet « Candidater à un programme ». Un appel dont la date limite n’est pas passée s’affiche « ouvert » avec un compte à rebours ; ensuite il passe tout seul dans « Terminé ». Heures de Bamako.'
+    folder: src/content/appels
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{slug}}'
+    summary: '{{deadline}} · {{title}}'
+    sortable_fields: { fields: [deadline, title], default: { field: deadline, direction: descending } }
+    fields:
+      - { name: title, label: Titre de l’appel, widget: string, hint: 'Ex. Orange Corners Mali, cohorte 5' }
+      - { name: programme, label: Programme, widget: relation, collection: programmes, search_fields: [name], value_field: slug, display_fields: [name], required: false, hint: 'Ajoute le logo et le lien « Voir le programme ».' }
+      - { name: opens, label: Date d’ouverture, widget: datetime, time_format: false, format: YYYY-MM-DD }
+      - { name: deadline, label: Date et heure limites, widget: datetime, format: 'YYYY-MM-DDTHH:mm', picker_utc: true, hint: 'Heure de Bamako. Le compte à rebours s’arrête à cette heure.' }
+      - { name: url, label: Lien du formulaire Google, widget: string, required: false, hint: 'Lien du bouton « Candidater ». Vide = « Formulaire bientôt en ligne ».' }
+      - { name: summary, label: Résumé (une ou deux phrases), widget: text, required: false }
+      - { name: audience, label: Pour qui, widget: string, required: false }
+      - { name: zones, label: Zones, widget: string, required: false }
+      - { name: duration, label: Durée, widget: string, required: false }
+      - { name: perks, label: Ce que le programme apporte, widget: list, required: false, field: { name: perk, label: Avantage, widget: string } }
+      - { name: source, label: Source (publication Facebook…), widget: string, required: false, hint: 'Pour mémoire, non affiché.' }
+
   - name: listes
     label: Autres contenus
     description: Rapports, chiffres clés, témoignages, FAQ et équipe.
