@@ -54,6 +54,7 @@ collections:
       - { name: text, label: Résumé (une phrase), widget: text, required: false }
       - { name: photo, label: Photo principale, widget: image, required: false, hint: 'Choisir une photo avec beaucoup de participants.' }
       - { name: logo, label: Logo du programme, widget: image, required: false, media_folder: /public/img, public_folder: img }
+      - { name: inStrip, label: Afficher dans le bandeau d’accueil, widget: boolean, default: true, required: false, hint: 'Logo affiché dans « Programmes menés avec nos partenaires » (accueil). Décocher si le logo est celui d’un bailleur.' }
       - { name: fig, label: Chiffre clé, widget: string, required: false, hint: 'Affiché si le programme n’a pas de photo.' }
       - { name: figLabel, label: Légende du chiffre clé, widget: string, required: false }
       - name: figs

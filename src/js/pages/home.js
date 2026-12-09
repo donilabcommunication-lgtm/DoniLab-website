@@ -13,7 +13,7 @@ export function render() {
       <div class="faq-body" id="faq-${i}"><p>${esc(a)}</p></div>
     </div>`).join('');
   $('#marquee-trust').innerHTML = TRUST_LOGOS.map(([f, name]) => `<span class="marquee-item"><img src="img/confiance/${f}.webp" alt="${esc(name)}" loading="lazy"></span>`).join('');
-  $('#marquee').innerHTML = PARTNER_LOGOS.map(([l, href, name]) => `<a class="marquee-item" href="${href}"><img src="img/${l}.jpg" alt="${esc(name)}" loading="lazy"></a>`).join('');
+  $('#marquee').innerHTML = PARTNER_LOGOS.map(([l, href, name]) => `<a class="marquee-item" href="${href}"><img src="${l}" alt="${esc(name)}" loading="lazy"></a>`).join('');
   $('#home-figures').innerHTML = FIGURES.map((f) => figureItem(f)).join('');
   $('#home-expertises').innerHTML = EXPERTISES.map((x, i) => `
     <a class="card exp-card" href="a-propos.html#${x.id}" data-tilt>

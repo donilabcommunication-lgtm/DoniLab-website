@@ -8,14 +8,6 @@ import testimonialsData from '../content/temoignages.json';
 
 const fromFolder = (mods) => Object.values(mods).map((m) => m.default ?? m);
 
-// Bandeau partenaires : [logo, lien, nom]
-export const PARTNER_LOGOS = [
-  ['logo_12', 'programmes.html#orange-corners', 'Orange Corners Mali'], ['logo_08', 'programmes.html#sembe-rewbe', 'Sembe Rewbe'],
-  ['logo_09', 'programmes.html#facej', 'FACEJ'], ['logo_10', 'programmes.html#wefi-karite', 'WeFi'],
-  ['logo_11', 'programmes.html#go-green', 'Go Green'], ['logo_13', 'programmes.html#tisal', 'TISAL'],
-  ['logo_14', 'programmes.html#skill-up', 'Skill Up'], ['logo_15', 'programmes.html#construire-le-mali', 'Construire le Mali'],
-  ['africinnov', 'a-propos.html', 'Label Afric’innov'],
-];
 
 // Bandeau « Ils nous font confiance » (accueil, avant l'appel à candidater) : [fichier dans img/confiance, nom]
 export const TRUST_LOGOS = [
@@ -85,6 +77,12 @@ export const galleryUrl = (g, w) => (/^\d{10,}-/.test(g) ? unsplash(g, w) : /ima
 export const PROGRAMMES = fromFolder(import.meta.glob('../content/programmes/*.json', { eager: true }))
   .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
   .map((p) => ({ ...p, figs: (p.figs || []).map((f) => [f.value, f.label]), intro: p.intro || [], gallery: p.gallery || [] }));
+
+// Bandeau « Programmes menés avec nos partenaires » (accueil) : tous les programmes qui ont un logo,
+// dans l'ordre des programmes, sauf ceux décochés dans le CMS (« Afficher dans le bandeau d'accueil »).
+export const PARTNER_LOGOS = PROGRAMMES
+  .filter((p) => p.logo && p.inStrip !== false)
+  .map((p) => [p.logo, `programmes.html#${p.slug}`, p.name]);
 
 export const CHANGES = [
   ['accel', 'Des ventes en hausse', 'Meilleure planification et nouveaux clients : la plupart des entreprises suivies augmentent leur chiffre d’affaires pendant le programme.'],

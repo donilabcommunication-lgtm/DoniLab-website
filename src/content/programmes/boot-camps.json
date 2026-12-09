@@ -8,6 +8,7 @@
   "text": "Trois bootcamps et du coaching individuel pour 120 entrepreneurs, dont la moitié de femmes.",
   "photo": "img/programmes/boot-camps-cover.jpg",
   "logo": "img/logo_16.jpg",
+  "inStrip": false,
   "fig": "120",
   "figLabel": "entrepreneurs, dont 50 % de femmes",
   "figs": [
