@@ -245,51 +245,25 @@
 .contact-list .icon-box .ai { width: 40px; height: 40px; }
 .contact-list small { display: block; font-size: 13px; color: var(--mute); }
 .contact-list b { font: 700 21px var(--font-title); }
-.contact-form { padding: clamp(24px, 3.5vw, 48px); border-radius: 36px; background: var(--mist); }
-.form-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-.field { position: relative; margin-bottom: 14px; }
-.field input, .field select, .field textarea { width: 100%; height: 62px; padding: 26px 18px 8px; border: 0; border-radius: 18px; background: #fff; color: var(--ink); font: 500 16px var(--font-body); outline: none; appearance: none; transition: box-shadow .3s; }
-.field textarea { height: 150px; resize: vertical; padding-top: 30px; }
-.field label { position: absolute; left: 18px; top: 20px; font-size: 15px; color: var(--mute); pointer-events: none; transition: top .3s var(--ease-out), font-size .3s var(--ease-out), color .3s; }
-.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 3px rgba(31, 94, 168, .3); }
-.field input:focus + label, .field input:not(:placeholder-shown) + label,
-.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label,
-.field select + label { top: 9px; font-size: 12px; font-weight: 600; color: var(--blue); }
-.field.has-error input, .field.has-error textarea { box-shadow: 0 0 0 3px rgba(214, 69, 69, .35); animation: shake .4s; }
-.field .error { display: block; margin-top: 6px; font-size: 12.5px; color: #c23b3b; }
-@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
-.topics { border: 0; padding: 0; margin: 6px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.topics legend { font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 10px; }
-.topics label { cursor: pointer; }
-.topics input { position: absolute; opacity: 0; pointer-events: none; }
-.topics span { display: inline-block; padding: 10px 16px; border-radius: 20px; background: #fff; font-size: 14px; font-weight: 500; color: var(--slate); transition: background .3s, color .3s, transform .4s var(--ease-out); }
-.topics label:hover span { transform: translateY(-2px); }
-.topics input:checked + span { background: var(--blue); color: #fff; }
-.topics input:focus-visible + span { outline: 3px solid var(--lime); outline-offset: 2px; }
-.consent { display: flex; gap: 12px; align-items: center; margin: 6px 0 24px; font-size: 13.5px; color: var(--slate); cursor: pointer; }
-.consent input { width: 20px; height: 20px; accent-color: var(--blue); }
-.form-done { display: none; text-align: center; padding: 48px 10px; }
-.form-done .ai { width: 100px; height: 100px; margin: 0 auto 18px; }
-.form-done h3 { font-size: 32px; margin-bottom: 10px; }
-.form-done p { color: var(--slate); margin-bottom: 22px; }
-.contact-form.is-sent .form-fields { display: none; }
-.contact-form.is-sent .form-done { display: block; }
+.calls-panel { padding: clamp(24px, 3.5vw, 44px); border-radius: 36px; background: var(--mist); }
+.calls-panel h2 { font-size: clamp(30px, 3vw, 42px); margin-bottom: 8px; }
+.calls-lead { font-size: 14.5px; color: var(--slate); margin-bottom: 22px; }
 .faq-layout { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 48px; }
 
 
 /* Appels à candidatures : lignes compactes, fiche complète au survol (au toucher sur mobile) */
-.calls { display: grid; gap: 8px; margin: 4px 0 22px; }
+.calls { display: grid; gap: 8px; }
 .calls-title, .calls-sub { font-size: 13px; font-weight: 600; color: var(--slate); margin: 0 0 2px; }
 .calls-sub { margin-top: 10px; }
 .calls-none { padding: 16px 18px; border-radius: 18px; background: #fff; color: var(--slate); font-size: 14px; }
-.call { position: relative; padding: 12px 16px; border-radius: 18px; background: #fff; color: var(--ink); cursor: pointer; outline: none; }
+.call { padding: 14px 16px; border-radius: 18px; background: #fff; color: var(--ink); }
 .call.is-closed { padding-block: 10px; }
 .call-row { display: flex; align-items: center; gap: 14px; }
 .call-logo { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--mist); overflow: hidden; }
 .call-logo i { font: 700 11px var(--font-title); font-style: normal; letter-spacing: .02em; color: var(--blue); }
 .call-logo img { max-width: 38px; max-height: 32px; object-fit: contain; }
 .call-name { flex: 1; min-width: 0; }
-.call-name b { display: block; font: 700 17px/1.15 var(--font-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.call-name b { display: block; font: 700 17px/1.2 var(--font-title); }
 .call-name small { font-size: 12.5px; color: var(--mute); }
 .call-count { flex: none; display: flex; gap: 4px; font-size: 11px; font-weight: 600; color: var(--mute); }
 .call-count span { display: flex; align-items: baseline; gap: 1px; padding: 6px 7px; border-radius: 9px; background: var(--mist); }
@@ -304,20 +278,7 @@
 .call-partner img { height: 22px; width: auto; max-width: 60px; object-fit: contain; border-radius: 3px; }
 .call.is-closed .call-name b { color: var(--slate); }
 
-.call-pop { position: absolute; z-index: 30; top: -8px; left: -10px; right: -10px; padding: 20px 26px 22px; border-radius: 22px; background: #fff; box-shadow: 0 24px 60px rgba(15, 30, 51, .18), 0 0 0 1px rgba(15, 30, 51, .04);
-  opacity: 0; visibility: hidden; transform: translateY(6px) scale(.98); transform-origin: top center; transition: opacity .25s, transform .35s var(--ease-out), visibility 0s .35s; cursor: default; }
-.call-pop .call-row { margin-bottom: 0; }
-.call-pop .call-name b { white-space: normal; }
-@media (hover: hover) { .call:hover .call-pop { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; } }
-.call:focus-visible .call-pop, .call.is-open .call-pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.call-sum { margin: 14px 0 12px; font-size: 14px; line-height: 1.55; color: var(--slate); }
-.call-facts { display: grid; gap: 6px; margin: 0 0 14px; }
-.call-facts div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; font-size: 13.5px; line-height: 1.45; }
-.call-facts dt { font-weight: 700; color: var(--blue); }
-.call-facts dd { margin: 0; color: var(--ink); }
-.call-perks { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 16px; }
-.call-perks li { padding: 5px 10px; border-radius: 12px; background: var(--mist); font-size: 12.5px; font-weight: 500; color: var(--slate); }
-.call-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.call-actions { margin: 14px 0 0 58px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .call-btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 30px; background: var(--blue); color: #fff; font-weight: 700; font-size: 14.5px; transition: background .3s, transform .4s var(--ease-out); }
 .call-btn .ar { width: 14px; height: 14px; transition: transform .4s var(--ease-out); }
 .call-btn:hover { background: var(--blue-deep); transform: translateY(-2px); }
@@ -332,9 +293,7 @@
   .call-name b { white-space: normal; font-size: 16px; }
   .call-tag { margin-left: 52px; }
   .call-count { margin-left: 52px; }
-  .call-track, .call-partners { margin-left: 0; }
-  .call-facts div { grid-template-columns: 1fr; gap: 0; }
-  .call-pop { left: -6px; right: -6px; padding: 16px 18px 18px; }
+  .call-track, .call-partners, .call-actions { margin-left: 0; }
 }
 
 /* ---------- Adaptatif ---------- */
@@ -673,13 +632,7 @@
 @media (max-width: 600px) { .consent-bar { left: 12px; right: 12px; bottom: 12px; width: auto; } }
 
 /* Formulaire : champ piège anti-spam, invisible pour les humains */
-.hp-field { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
-.form-status { margin: 4px 0 0; font-size: 14px; color: #b3261e; }
 .footer-legal { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .footer-legal a, .footer-legal button { color: inherit; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .footer-legal a:hover, .footer-legal button:hover { color: #fff; text-decoration: underline; }
-.consent-wrap { margin: 6px 0 24px; }
-.consent-wrap .consent { margin: 0; }
-.consent-wrap .error { display: block; margin-top: 6px; font-size: 13px; color: #b3261e; }
-.consent a { color: var(--blue); text-decoration: underline; }
 .legal ul { list-style: disc; }

@@ -13,14 +13,6 @@ const fmtDate = (t, withTime) => new Intl.DateTimeFormat('fr-FR', {
 const pad = (n) => String(n).padStart(2, '0');
 
 const DONE = (c) => !(c.endsAt > Date.now());
-const facts = (c) => `
-  <dl class="call-facts">
-    ${c.audience ? `<div><dt>Pour qui</dt><dd>${esc(c.audience)}</dd></div>` : ''}
-    ${c.zones ? `<div><dt>Zones</dt><dd>${esc(c.zones)}</dd></div>` : ''}
-    ${c.duration ? `<div><dt>Durée</dt><dd>${esc(c.duration)}</dd></div>` : ''}
-    <div><dt>Période</dt><dd>${fmtDate(c.opensAt)} au ${fmtDate(c.endsAt, true)}</dd></div>
-  </dl>`;
-
 // Ligne compacte : logo, nom, date limite, compte à rebours (ou « Terminé »)
 function row(c) {
   const p = PROG.get(c.programme), done = DONE(c);
@@ -38,22 +30,15 @@ function row(c) {
 
 function callCard(c) {
   const p = PROG.get(c.programme), done = DONE(c);
-  const perks = (c.perks || []).map((x) => `<li>${esc(x)}</li>`).join('');
   return `
-    <article class="call ${done ? 'is-closed' : 'is-live'}" tabindex="0" data-start="${c.opensAt}" data-end="${c.endsAt}" aria-label="${esc(c.title)}">
+    <article class="call ${done ? 'is-closed' : 'is-live'}" data-start="${c.opensAt}" data-end="${c.endsAt}">
       ${row(c)}
-      <div class="call-pop">
-        ${row(c)}
-        ${c.summary ? `<p class="call-sum">${esc(c.summary)}</p>` : ''}
-        ${facts(c)}
-        ${perks ? `<ul class="call-perks">${perks}</ul>` : ''}
-        <div class="call-actions">
-          ${done ? '' : c.url
-            ? `<a class="call-btn" href="${esc(c.url)}" target="_blank" rel="noopener">Candidater <span class="ar">${ARROW}</span></a>`
-            : '<span class="call-btn is-off" aria-disabled="true">Formulaire bientôt en ligne</span>'}
-          ${p ? `<button class="call-more" type="button" data-programme="${esc(p.slug)}">Voir le programme</button>` : ''}
-        </div>
-      </div>
+      ${done ? '' : `<div class="call-actions">
+        ${c.url
+          ? `<a class="call-btn" href="${esc(c.url)}" target="_blank" rel="noopener">Candidater <span class="ar">${ARROW}</span></a>`
+          : '<span class="call-btn is-off" aria-disabled="true">Formulaire bientôt en ligne</span>'}
+        ${p ? `<button class="call-more" type="button" data-programme="${esc(p.slug)}">Voir le programme</button>` : ''}
+      </div>`}
     </article>`;
 }
 
@@ -62,8 +47,8 @@ function renderCalls() {
   const open = CALLS.filter((c) => c.endsAt > now).sort((a, b) => a.endsAt - b.endsAt);
   const past = CALLS.filter((c) => !(c.endsAt > now));
   $('#calls').innerHTML = `
-    <p class="calls-title">Appels à candidatures</p>
-    ${open.length ? open.map(callCard).join('') : '<p class="calls-none">Aucun appel n’est ouvert en ce moment. Écrivez-nous quand même : nous vous préviendrons du prochain.</p>'}
+    <p class="calls-title">Ouvert en ce moment</p>
+    ${open.length ? open.map(callCard).join('') : '<p class="calls-none">Aucun appel n’est ouvert en ce moment. Suivez notre page Facebook pour être prévenu(e) du prochain.</p>'}
     ${past.length ? `<p class="calls-sub">Appels terminés</p>${past.map(callCard).join('')}` : ''}`;
 }
 
@@ -76,86 +61,16 @@ export function render() {
     </div>`).join('');
 }
 
-export function init({ gsap, reduced }) {
+export function init() {
   accordion($('#faq'));
   initCalls();
 
-  const form = $('#contact-form');
-  const rules = [
-    ['#f-name', (v) => v.trim().length > 1, 'Indiquez votre nom'],
-    ['#f-mail', (v) => /^\S+@\S+\.\S+$/.test(v), 'Adresse e-mail invalide'],
-    ['#f-msg', (v) => v.trim().length > 4, 'Écrivez quelques mots'],
-    ['#f-ok', (_, el) => el.checked, 'Cochez la case pour que nous puissions vous répondre'],
-  ];
-  const started = Date.now(); // anti-spam : un robot remplit le formulaire en moins de 3 s
-  const status = $('#form-status');
-  const check = ([sel, test, msg]) => {
-    const el = $(sel), field = el.closest('.field, .consent-wrap');
-    field.classList.remove('has-error');
-    field.querySelector('.error')?.remove();
-    el.removeAttribute('aria-invalid');
-    if (test(el.value, el)) return true;
-    void field.offsetWidth; // relance l'animation de secousse
-    field.classList.add('has-error');
-    el.setAttribute('aria-invalid', 'true');
-    field.insertAdjacentHTML('beforeend', `<span class="error" role="alert">${msg}</span>`);
-    return false;
-  };
-  rules.slice(0, 3).forEach((r) => $(r[0]).addEventListener('blur', () => { if ($(r[0]).value) check(r); }));
-  $('#f-ok').addEventListener('change', () => check(rules[3]));
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const ok = rules.map(check).every(Boolean);
-    if (!ok) { form.querySelector('[aria-invalid]')?.focus(); return; }
-    const btn = form.querySelector('[type=submit]');
-    status.hidden = true;
-    // Robot détecté (champ piège rempli ou envoi trop rapide) : on fait semblant d’envoyer
-    const bot = $('#f-site').value || Date.now() - started < 3000;
-    btn.disabled = true;
-    if (!bot) {
-      const data = Object.fromEntries(new FormData(form));
-      delete data._honey;
-      data._subject = `Site Donilab : ${data.sujet || 'message'} de ${data.nom}`;
-      data._template = 'table';
-      data._captcha = 'false';
-      data._replyto = data.email;
-      try {
-        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
-      } catch {
-        status.innerHTML = 'Le message n’a pas pu partir. Réessayez, ou écrivez-nous à <a href="mailto:contact@donilab.net">contact@donilab.net</a>.';
-        status.hidden = false;
-        btn.disabled = false;
-        return;
-      }
-    }
-    if (!reduced) await gsap.to(form.querySelector('.form-fields'), { opacity: 0, y: -20, duration: .4, ease: 'power2.in' });
-    form.classList.add('is-sent');
-    if (!reduced) gsap.from(form.querySelectorAll('.form-done > *'), { y: 24, opacity: 0, duration: .7, ease: 'back.out(1.6)', stagger: .08 });
-    btn.disabled = false;
-  });
-
-  $('#form-again').addEventListener('click', () => {
-    form.reset();
-    form.classList.remove('is-sent');
-    gsap.set(form.querySelector('.form-fields'), { opacity: 1, y: 0 });
-  });
 }
 
-// Compte à rebours et ouverture des fiches au toucher (sur ordinateur : au survol)
+// Compte à rebours des appels ouverts
 function initCalls() {
   const box = $('#calls');
   if (!box) return;
-  box.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return;
-    const card = e.target.closest('.call');
-    if (!card) return;
-    box.querySelectorAll('.call.is-open').forEach((el) => el !== card && el.classList.remove('is-open'));
-    card.classList.toggle('is-open');
-  });
-  document.addEventListener('click', (e) => { if (!e.target.closest('#calls')) box.querySelectorAll('.call.is-open').forEach((el) => el.classList.remove('is-open')); });
 
   const cards = [...box.querySelectorAll('.call.is-live')];
   if (!cards.length) return;
