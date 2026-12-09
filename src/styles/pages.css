@@ -477,6 +477,15 @@
 .story-facts dl { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 0; }
 .story-facts dt { font-size: 13px; color: var(--sky); margin-bottom: 4px; }
 .story-facts dd { margin: 0; font-weight: 600; font-size: 15.5px; }
+.story-logo { width: 92px; height: 92px; flex-shrink: 0; object-fit: contain; padding: 8px; box-sizing: border-box; border-radius: 12px; background: #fff; }
+.story-facts dl { flex: 1 1 320px; }
+.story-contact { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.16); }
+.story-contact > p { flex: 1 1 100%; margin: 0; font-size: 13px; color: var(--sky); }
+.story-contact-list { display: flex; flex-wrap: wrap; gap: 10px 22px; flex: 1 1 auto; }
+.story-contact-list a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
+.story-contact-list a:hover span { text-decoration: underline; }
+.story-contact svg { width: 18px; height: 18px; flex-shrink: 0; }
+.story-contact .btn svg:first-child { width: 18px; height: 18px; }
 .story-text { margin-top: 48px; }
 .story-text h2 { font: 700 clamp(28px, 3vw, 40px)/1.1 var(--font-title); color: var(--ink); margin: 52px 0 18px; scroll-margin-top: 110px; }
 .story-text h2:first-child { margin-top: 0; }

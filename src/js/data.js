@@ -97,18 +97,22 @@ export const CHANGES = [
 // Photos réelles (1 à 5) avec noms et entreprises provisoires, à remplacer par les vrais.
 export const ENTREPRENEURS = [
   {
-    photo: 'img/entrepreneurs/real/photo-4.webp', company: 'Karya Food', name: 'Ramatou DIAWARA', place: 'Bamako', sector: 'Restauration', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
+    photo: 'img/entrepreneurs/real/photo-4.webp', company: 'Kariya Food', name: 'Ramatou DIAWARA', place: 'Bamako',
+    logo: 'img/entrepreneurs/logos/kariya.webp', phone: '+223 77 77 13 35', whatsapp: '22377771335', facebook: 'https://www.facebook.com/kariyafood/', website: 'https://kariyafood.com',
+    sector: 'Restauration', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
     wins: ['Chiffre d’affaires en hausse de 142 %', 'Gestion et marketing structurés', 'Un partenariat technologique avec Univers Tech et Communication'],
-    headline: 'Karya Food : +142 % de chiffre d’affaires avec le programme BAP2',
-    intro: 'Avec une hausse de 142 % de son chiffre d’affaires, Karya Food, dirigée par Ramatou Diawara, s’impose comme l’une des plus belles réussites du programme BAP2.',
+    headline: 'Kariya Food : +142 % de chiffre d’affaires avec le programme BAP2',
+    intro: 'Avec une hausse de 142 % de son chiffre d’affaires, Kariya Food, dirigée par Ramatou Diawara, s’impose comme l’une des plus belles réussites du programme BAP2.',
     story: [
-      { title: 'Une croissance hors norme', paras: ['Karya Food a vu son chiffre d’affaires augmenter de 142 % : l’une des plus belles progressions du Bamako Acceleration Program (BAP2).'] },
-      { title: 'L’accompagnement Donilab', paras: ['Grâce à l’accompagnement en gestion d’entreprise et en marketing, Ramatou Diawara a su structurer la croissance de Karya Food et saisir de nouvelles opportunités.'] },
-      { title: 'La force du réseau BAP2', paras: ['La collaboration de Karya Food avec Univers Tech et Communication, une autre entreprise du réseau, pour le développement d’un logiciel et de composants électroniques illustre l’impact du réseau BAP2.', 'Une belle dynamique qui ne fait que commencer.'] },
+      { title: 'Une croissance hors norme', paras: ['Kariya Food a vu son chiffre d’affaires augmenter de 142 % : l’une des plus belles progressions du Bamako Acceleration Program (BAP2).'] },
+      { title: 'L’accompagnement Donilab', paras: ['Grâce à l’accompagnement en gestion d’entreprise et en marketing, Ramatou Diawara a su structurer la croissance de Kariya Food et saisir de nouvelles opportunités.'] },
+      { title: 'La force du réseau BAP2', paras: ['La collaboration de Kariya Food avec Univers Tech et Communication, une autre entreprise du réseau, pour le développement d’un logiciel et de composants électroniques illustre l’impact du réseau BAP2.', 'Une belle dynamique qui ne fait que commencer.'] },
     ],
   },
   {
-    photo: 'img/entrepreneurs/real/photo-5.webp', company: 'Widoo Design', name: 'Massira TOURÉ', place: 'Bamako', sector: 'Design', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
+    photo: 'img/entrepreneurs/real/photo-5.webp', company: 'Widoo Design', name: 'Massira TOURÉ', place: 'Ntomikorobougou, Bamako',
+    logo: 'img/entrepreneurs/logos/widoo.webp', phone: '+223 78 76 99 65', email: 'widoodesignhome@gmail.com', facebook: 'https://www.facebook.com/ByWidoo/', website: 'http://www.widoodesign.net/',
+    sector: 'Design', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
     wins: ['Chiffre d’affaires en hausse de 38 %', 'Une activité structurée en gestion et marketing', 'Un recrutement en cours pour renforcer l’équipe'],
     headline: 'Widoo Design : +38 % de chiffre d’affaires et une équipe qui s’agrandit',
     intro: 'Grâce au programme BAP2, Massira Touré et son entreprise Widoo Design ont franchi un cap avec une progression de 38 % du chiffre d’affaires.',
@@ -119,7 +123,9 @@ export const ENTREPRENEURS = [
     ],
   },
   {
-    photo: 'img/entrepreneurs/real/photo-6.webp', company: 'Touma Tomate', name: 'Fatoumata KEITA', place: 'Mali', sector: 'Agroalimentaire', programme: 'Orange Corners Mali', year: '2025',
+    photo: 'img/entrepreneurs/real/photo-6.webp', company: 'Touma Tomate', name: 'Fatoumata KEITA', place: 'Ségou',
+    logo: 'img/entrepreneurs/logos/touma.webp', phone: '+223 73 28 98 70', facebook: 'https://www.facebook.com/p/Entrepise-TOUMA-Tomate-100083384820630/',
+    sector: 'Agroalimentaire', programme: 'Orange Corners Mali', year: '2025',
     wins: ['Un local deux fois plus grand', '4 nouveaux partenariats stratégiques', 'Une vingtaine de nouveaux clients'],
     headline: 'Touma Tomate : l’audace et la résilience dans l’agroalimentaire malien',
     intro: 'Touma Tomate, portée par Fatoumata Keita, incarne l’audace et la résilience entrepreneuriale. Avec Orange Corners Mali, l’entreprise a changé de dimension.',
@@ -130,7 +136,9 @@ export const ENTREPRENEURS = [
     ],
   },
   {
-    photo: 'img/entrepreneurs/real/photo-3.webp', company: 'Cajoucy', name: 'Kassim SIDIBÉ', place: 'Mali', sector: 'Jus de fruits locaux', programme: 'Orange Corners Mali', year: '2025',
+    photo: 'img/entrepreneurs/real/photo-3.webp', company: 'Cajoucy', name: 'Kassim SIDIBÉ', place: 'Senou, Bamako',
+    logo: 'img/entrepreneurs/logos/cajoucy.webp', phone: '+223 77 09 64 09', email: 'cajoucy@gmail.com', facebook: 'https://www.facebook.com/Cajoucy/', tiktok: 'https://www.tiktok.com/@cajoucy',
+    sector: 'Jus de fruits locaux', programme: 'Orange Corners Mali', year: '2025',
     wins: ['Chiffre d’affaires en hausse de 10 %', 'Une gestion financière renforcée', 'Des coûts de production optimisés'],
     headline: 'Cajoucy : des jus 100 % maliens et 10 % de chiffre d’affaires en plus',
     intro: 'Grâce à Orange Corners Mali, Cajoucy a franchi un cap. L’entreprise de Kassim Sidibé, qui met en carton le jus de pomme de cajou, a gagné 10 % de chiffre d’affaires.',
@@ -141,7 +149,9 @@ export const ENTREPRENEURS = [
     ],
   },
   {
-    photo: 'img/entrepreneurs/real/photo-2.webp', company: 'LEAF SARL', name: 'Ibrahim Hamidou TRAORÉ', place: 'Mali', sector: 'Agroalimentaire', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
+    photo: 'img/entrepreneurs/real/photo-2.webp', company: 'LEAF SARL', name: 'Ibrahim Hamidou TRAORÉ', place: 'Sotuba ACI, Bamako',
+    logo: 'img/entrepreneurs/logos/leaf.webp', phone: '+223 79 01 05 05', whatsapp: '22379010505', email: 'contact@leafdairy.com', facebook: 'https://www.facebook.com/Leafsarl/', website: 'http://www.leafdairy.com/',
+    sector: 'Agroalimentaire', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
     wins: ['Un réseau de mentors et d’experts', 'De nouvelles stratégies commerciales et marketing', 'Une croissance mieux structurée'],
     headline: 'LEAF SARL : un réseau de mentors pour structurer sa croissance',
     intro: 'Grâce au programme BAP2, Ibrahim Hamidou Traoré et son entreprise LEAF SARL ont pu se connecter à un réseau de mentors et d’experts.',
