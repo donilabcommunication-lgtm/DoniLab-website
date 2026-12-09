@@ -43,7 +43,7 @@ export function init({ gsap, ScrollTrigger, reduced }) {
   if (!reduced) {
     ScrollTrigger.batch(cards, {
       start: 'top 90%',
-      onEnter: (batch) => gsap.from(batch, { y: 40, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08 }),
+      onEnter: (batch) => gsap.from(batch, { opacity: 0, duration: .8, ease: 'power2.out', stagger: .06, clearProps: 'opacity,transform' }),
       once: true,
     });
   }
@@ -65,7 +65,7 @@ export function init({ gsap, ScrollTrigger, reduced }) {
         show.forEach((c) => { c.hidden = false; });
         show.forEach((c) => {
           const a = first.get(c), z = c.getBoundingClientRect();
-          if (a && a.width) gsap.fromTo(c, { x: a.left - z.left, y: a.top - z.top }, { x: 0, y: 0, duration: .8, ease: 'expo.out' });
+          if (a && a.width) gsap.fromTo(c, { x: a.left - z.left, y: a.top - z.top }, { x: 0, y: 0, duration: .8, ease: 'expo.out', clearProps: 'transform' });
         });
         gsap.fromTo(show.filter((c) => +getComputedStyle(c).opacity < 1 || !first.get(c)?.width), { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: .6, ease: 'back.out(1.6)', stagger: .05 });
         ScrollTrigger.refresh();
