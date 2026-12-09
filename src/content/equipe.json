@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "name": "Tidiane Ball",
+      "role": "Directeur",
+      "photo": "img/dl/1737457699937.webp"
+    },
+    {
+      "name": "Adama Aliou Maiga",
+      "role": "Informaticien",
+      "photo": "img/dl/1742201409671.webp"
+    },
+    {
+      "name": "Zancho Madeleine Dembélé",
+      "role": "Chargée des ressources humaines",
+      "photo": "img/dl/1737458082016.webp"
+    },
+    {
+      "name": "Issa Koné",
+      "role": "Responsable administratif et financier",
+      "photo": "img/dl/1742201558120.webp"
+    },
+    {
+      "name": "Dienebou Keita",
+      "role": "Responsable communication",
+      "photo": "img/dl/1737460393308.webp"
+    },
+    {
+      "name": "Hawa Traoré",
+      "role": "Chargée des programmes",
+      "photo": "img/dl/1737460669011.webp"
+    },
+    {
+      "name": "Wé Diarra",
+      "role": "Responsable suivi-évaluation",
+      "photo": "img/dl/1737460761727.webp"
+    },
+    {
+      "name": "Djrilla Maiga",
+      "role": "Photographe et réalisateur",
+      "photo": "img/dl/1742201442764.webp"
+    },
+    {
+      "name": "Idrissa Sylla",
+      "role": "Graphiste",
+      "photo": "img/dl/1742201476685.webp"
+    },
+    {
+      "name": "Kadidiatou Sissoko",
+      "role": "Assistante comptable",
+      "photo": "img/dl/1742201633669.webp"
+    },
+    {
+      "name": "Ousmane Serry",
+      "role": "Chargé d’accompagnement",
+      "photo": "img/dl/1742201673937.webp"
+    },
+    {
+      "name": "Djenebou Diabaté",
+      "role": "Assistante de projet",
+      "photo": "img/dl/1737548505573.webp"
+    },
+    {
+      "name": "Esaïe Diallo",
+      "role": "Assistant chargé d’accompagnement",
+      "photo": "img/dl/1737548792960.webp"
+    },
+    {
+      "name": "N’Daga Jean Luc Koné",
+      "role": "Chargé d’accompagnement",
+      "photo": "img/dl/1737548869887.webp"
+    },
+    {
+      "name": "Sidiki Diarra",
+      "role": "Chargé d’accompagnement",
+      "photo": "img/dl/1737548949114.webp"
+    },
+    {
+      "name": "Amara Koné",
+      "role": "Comptable",
+      "photo": "img/dl/1742201973441.webp"
+    },
+    {
+      "name": "Kadiatou Diarra",
+      "role": "Chargée d’accompagnement",
+      "photo": "img/dl/1742202773010.webp"
+    }
+  ]
+}

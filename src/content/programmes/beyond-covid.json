@@ -1,0 +1,41 @@
+{
+  "order": 29,
+  "featured": false,
+  "name": "Beyond COVID",
+  "slug": "beyond-covid",
+  "cat": "Accélération",
+  "meta": "Banque mondiale · 2021",
+  "text": "Aider des entreprises locales à innover face à la Covid-19.",
+  "photo": "img/programmes/beyond-covid-cover.jpg",
+  "logo": "",
+  "fig": "10",
+  "figLabel": "entreprises accompagnées",
+  "figs": [
+    {
+      "value": "10",
+      "label": "entreprises accompagnées"
+    },
+    {
+      "value": "70 %",
+      "label": "ont augmenté leur chiffre d’affaires"
+    },
+    {
+      "value": "50 %",
+      "label": "ont lancé de nouveaux produits"
+    }
+  ],
+  "intro": [
+    "Trois mois d’accompagnement pour innover face à la crise."
+  ],
+  "target": "Des entreprises locales touchées par la Covid-19.",
+  "impact": "70 % des entreprises ont augmenté leur chiffre d’affaires et 50 % ont lancé de nouveaux produits ou services.",
+  "facts": {
+    "partners": "Banque mondiale",
+    "zones": "Mali",
+    "duration": "2021"
+  },
+  "gallery": [
+    "img/programmes/beyond-covid-1.webp",
+    "img/programmes/beyond-covid-2.webp"
+  ]
+}

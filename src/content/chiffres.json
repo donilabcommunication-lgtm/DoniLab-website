@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "value": 1872,
+      "dec": 0,
+      "suffix": "",
+      "label": "entrepreneurs accompagnés depuis 2015",
+      "icon": "people"
+    },
+    {
+      "value": 980,
+      "dec": 0,
+      "suffix": "",
+      "label": "entreprises soutenues",
+      "icon": "cube"
+    },
+    {
+      "value": 579,
+      "dec": 0,
+      "suffix": "",
+      "label": "emplois directs créés",
+      "icon": "accel"
+    },
+    {
+      "value": 1.15,
+      "dec": 2,
+      "suffix": " Md",
+      "label": "FCFA mobilisés pour les entreprises",
+      "icon": "coins"
+    }
+  ]
+}

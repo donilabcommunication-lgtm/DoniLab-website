@@ -1,0 +1,36 @@
+{
+  "order": 18,
+  "featured": false,
+  "name": "Meet Africa 2",
+  "slug": "meet-africa-2",
+  "cat": "Diaspora",
+  "meta": "Union européenne · AFD (Expertise France) · 2022–2023",
+  "text": "Accompagner les entrepreneurs de la diaspora, en France et à Bamako.",
+  "photo": "img/programmes/meet-africa-2-cover.jpg",
+  "logo": "",
+  "fig": "2",
+  "figLabel": "pays : France et Mali",
+  "figs": [
+    {
+      "value": "2",
+      "label": "pays : France et Mali"
+    },
+    {
+      "value": "2 ans",
+      "label": "2022 à 2023"
+    }
+  ],
+  "intro": [
+    "Meet Africa accompagne les entrepreneurs de la diaspora qui investissent dans leur pays d’origine."
+  ],
+  "target": "Les porteurs de projets et entrepreneurs de la diaspora malienne.",
+  "impact": "Un accompagnement de porteurs de projets et d’entrepreneurs de la diaspora, en France et à Bamako.",
+  "facts": {
+    "partners": "Union européenne · AFD (Expertise France)",
+    "zones": "France, Mali",
+    "duration": "2022 à 2023"
+  },
+  "gallery": [
+    "img/programmes/meet-africa-2-1.webp"
+  ]
+}

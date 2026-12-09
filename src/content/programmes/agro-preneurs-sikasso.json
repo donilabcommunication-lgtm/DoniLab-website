@@ -1,0 +1,38 @@
+{
+  "order": 38,
+  "featured": false,
+  "name": "Agro-preneurs Sikasso",
+  "slug": "agro-preneurs-sikasso",
+  "cat": "Agriculture",
+  "meta": "ADA Microfinance · 2019",
+  "text": "Former de jeunes agro-entrepreneurs aux technologies agricoles innovantes.",
+  "photo": "",
+  "logo": "",
+  "fig": "25",
+  "figLabel": "jeunes agro-entrepreneurs formés",
+  "figs": [
+    {
+      "value": "25",
+      "label": "jeunes formés"
+    },
+    {
+      "value": "2",
+      "label": "volets : entrepreneuriat et technologies"
+    },
+    {
+      "value": "1",
+      "label": "région : Sikasso"
+    }
+  ],
+  "intro": [
+    "Programme agro-preneurs."
+  ],
+  "target": "De jeunes agro-entrepreneurs de Sikasso.",
+  "impact": "25 jeunes formés à l’entrepreneuriat et aux technologies agricoles innovantes.",
+  "facts": {
+    "partners": "ADA Microfinance",
+    "zones": "Sikasso",
+    "duration": "2019"
+  },
+  "gallery": []
+}

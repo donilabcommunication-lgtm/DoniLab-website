@@ -1,0 +1,38 @@
+{
+  "order": 24,
+  "featured": false,
+  "name": "CSAT, technologies agricoles intelligentes",
+  "slug": "csat",
+  "cat": "Agriculture",
+  "meta": "IITA · 2022",
+  "text": "Former les jeunes à gérer une entreprise agricole adaptée au climat.",
+  "photo": "",
+  "logo": "",
+  "fig": "44",
+  "figLabel": "jeunes formés à la gestion d’entreprise",
+  "figs": [
+    {
+      "value": "44",
+      "label": "jeunes formés"
+    },
+    {
+      "value": "9",
+      "label": "plans d’affaires"
+    },
+    {
+      "value": "15",
+      "label": "entreprises formalisées"
+    }
+  ],
+  "intro": [
+    "Technologies agricoles intelligentes face au climat."
+  ],
+  "target": "Des jeunes de Sikasso, Ségou et Kayes.",
+  "impact": "44 jeunes formés à la gestion d’entreprise, 9 plans d’affaires et 15 entreprises formalisées.",
+  "facts": {
+    "partners": "IITA",
+    "zones": "Sikasso, Ségou, Kayes",
+    "duration": "2022"
+  },
+  "gallery": []
+}

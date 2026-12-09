@@ -1,0 +1,42 @@
+{
+  "order": 25,
+  "featured": false,
+  "name": "Youth Connekt Bootcamp Mali",
+  "slug": "youth-connekt",
+  "cat": "Jeunes",
+  "meta": "PNUD · 2022",
+  "text": "Former de jeunes entrepreneurs à l’inclusion financière et à la gestion.",
+  "photo": "img/programmes/youth-connekt-cover.jpg",
+  "logo": "",
+  "fig": "19",
+  "figLabel": "jeunes formés",
+  "figs": [
+    {
+      "value": "19",
+      "label": "jeunes formés"
+    },
+    {
+      "value": "+20",
+      "label": "emplois créés"
+    },
+    {
+      "value": "+54 %",
+      "label": "de chiffre d’affaires en moyenne"
+    }
+  ],
+  "intro": [
+    "Bootcamp Youth Connekt."
+  ],
+  "target": "Des jeunes du programme PNUD-TEF.",
+  "impact": "19 jeunes formés en inclusion financière et gestion de micro-entreprise ; plus de 20 emplois créés.",
+  "facts": {
+    "partners": "PNUD",
+    "zones": "Mali",
+    "duration": "2022"
+  },
+  "gallery": [
+    "img/programmes/youth-connekt-1.webp",
+    "img/programmes/youth-connekt-2.webp",
+    "img/programmes/youth-connekt-3.webp"
+  ]
+}

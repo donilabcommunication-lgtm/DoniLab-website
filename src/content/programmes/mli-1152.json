@@ -1,0 +1,38 @@
+{
+  "order": 7,
+  "featured": false,
+  "name": "Sécurité alimentaire des groupes vulnérables",
+  "slug": "mli-1152",
+  "cat": "Agriculture",
+  "meta": "Welthungerhilfe · NORAD · 2024",
+  "text": "Appuyer des PME et des tontines face à la hausse des prix des denrées alimentaires.",
+  "photo": "",
+  "logo": "",
+  "fig": "15",
+  "figLabel": "PME appuyées et 10 tontines formées",
+  "figs": [
+    {
+      "value": "15",
+      "label": "PME appuyées"
+    },
+    {
+      "value": "10",
+      "label": "tontines formées"
+    },
+    {
+      "value": "2",
+      "label": "zones : Mopti et Bandiagara"
+    }
+  ],
+  "intro": [
+    "Projet MLI 1152 : sécurité alimentaire des groupes vulnérables touchés par la hausse des prix des denrées alimentaires."
+  ],
+  "target": "Des PME et des tontines des zones de Mopti et Bandiagara touchées par la hausse des prix.",
+  "impact": "Micro-projets, formalisation, renforcement des compétences et suivi pour 15 PME, et formation de 10 tontines.",
+  "facts": {
+    "partners": "Welthungerhilfe · NORAD",
+    "zones": "Mopti, Bandiagara",
+    "duration": "2024"
+  },
+  "gallery": []
+}

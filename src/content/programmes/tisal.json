@@ -1,0 +1,43 @@
+{
+  "order": 6,
+  "featured": false,
+  "name": "Tisal",
+  "slug": "tisal",
+  "cat": "Agriculture",
+  "meta": "Welthungerhilfe · BMZ · depuis 2024",
+  "text": "Rendre les systèmes alimentaires de Ségou, Mopti et Bandiagara plus inclusifs et plus résilients.",
+  "photo": "img/programmes/tisal-cover.jpg",
+  "logo": "img/logo_13.jpg",
+  "fig": "150",
+  "figLabel": "coopératives et associations accompagnées",
+  "figs": [
+    {
+      "value": "150",
+      "label": "coopératives et associations accompagnées"
+    },
+    {
+      "value": "3",
+      "label": "zones : Ségou, Mopti, Bandiagara"
+    },
+    {
+      "value": "2024",
+      "label": "année de lancement"
+    }
+  ],
+  "intro": [
+    "Le projet TISAL, « Transformation Inclusive des Systèmes Alimentaires Locaux dans le centre du Mali », vise à renforcer durablement les moyens de subsistance des jeunes adultes en consolidant des chaînes de valeur centrales et résilientes dans les systèmes alimentaires des régions de Ségou, Mopti et Bandiagara.",
+    "Il est mis en œuvre par un consortium composé de l’ONG Welthungerhilfe (WHH, chef de file), de Humanité & Inclusion (HI) et de Donilab, avec une approche intégrée fondée sur la résilience, l’inclusion socio-économique des personnes en situation de handicap et le renforcement des capacités locales."
+  ],
+  "target": "150 coopératives et associations des chaînes de valeur alimentaires, identifiées, sélectionnées et accompagnées par Donilab.",
+  "impact": "Des chaînes de valeur alimentaires plus résilientes et plus inclusives dans le centre du Mali, avec 150 groupements accompagnés pendant les 4 ans du projet.",
+  "facts": {
+    "partners": "Welthungerhilfe · Humanité & Inclusion · BMZ",
+    "zones": "Ségou, Mopti, Bandiagara",
+    "duration": "Depuis octobre 2024"
+  },
+  "gallery": [
+    "img/programmes/tisal-1.webp",
+    "img/programmes/tisal-2.webp",
+    "img/programmes/tisal-3.webp"
+  ]
+}

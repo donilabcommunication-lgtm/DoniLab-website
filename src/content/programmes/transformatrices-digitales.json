@@ -1,0 +1,38 @@
+{
+  "order": 30,
+  "featured": false,
+  "name": "Les Transformatrices digitales",
+  "slug": "transformatrices-digitales",
+  "cat": "Femmes",
+  "meta": "Organisation internationale de la Francophonie · 2021",
+  "text": "Former des transformatrices agroalimentaires à la gestion et aux outils numériques.",
+  "photo": "",
+  "logo": "",
+  "fig": "30",
+  "figLabel": "femmes transformatrices formées",
+  "figs": [
+    {
+      "value": "30",
+      "label": "femmes formées"
+    },
+    {
+      "value": "2",
+      "label": "volets : gestion financière et numérique"
+    },
+    {
+      "value": "1",
+      "label": "ville : Sikasso"
+    }
+  ],
+  "intro": [
+    "Le numérique au service des transformatrices."
+  ],
+  "target": "Des femmes transformatrices agroalimentaires de Sikasso.",
+  "impact": "30 femmes formées à la gestion financière et aux outils numériques.",
+  "facts": {
+    "partners": "Organisation internationale de la Francophonie",
+    "zones": "Sikasso",
+    "duration": "2021"
+  },
+  "gallery": []
+}

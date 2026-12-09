@@ -1,0 +1,38 @@
+{
+  "order": 39,
+  "featured": false,
+  "name": "Marathon du Sahel",
+  "slug": "marathon-du-sahel",
+  "cat": "Innovation",
+  "meta": "Banque mondiale · 2019",
+  "text": "Un concours d’entrepreneuriat de 42 jours dans 7 pays du Sahel.",
+  "photo": "",
+  "logo": "",
+  "fig": "23",
+  "figLabel": "équipes en compétition",
+  "figs": [
+    {
+      "value": "23",
+      "label": "équipes"
+    },
+    {
+      "value": "7",
+      "label": "pays du Sahel"
+    },
+    {
+      "value": "42",
+      "label": "jours de concours"
+    }
+  ],
+  "intro": [
+    "Concours d’entrepreneuriat régional."
+  ],
+  "target": "Des équipes d’entrepreneurs du Sahel.",
+  "impact": "23 équipes, 5 prix « Champions du Sahel 2019 » et 2 projets entrés en financement.",
+  "facts": {
+    "partners": "Banque mondiale",
+    "zones": "7 pays du Sahel",
+    "duration": "2019"
+  },
+  "gallery": []
+}

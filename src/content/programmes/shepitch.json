@@ -1,0 +1,37 @@
+{
+  "order": 16,
+  "featured": false,
+  "name": "ShePitch Bamako",
+  "slug": "shepitch",
+  "cat": "Femmes",
+  "meta": "REAO · Banque mondiale (We-Fi) · 2023",
+  "text": "Une compétition pour mettre en lumière les entrepreneures de Bamako.",
+  "photo": "img/programmes/shepitch-cover.jpg",
+  "logo": "",
+  "fig": "1",
+  "figLabel": "compétition d’entrepreneures",
+  "figs": [
+    {
+      "value": "1",
+      "label": "compétition d’entrepreneures"
+    },
+    {
+      "value": "2023",
+      "label": "édition à Bamako"
+    }
+  ],
+  "intro": [
+    "ShePitch est la compétition d’entrepreneures de Bamako."
+  ],
+  "target": "Les entrepreneures de Bamako.",
+  "impact": "Une compétition mise en œuvre par Donilab, portée par le Réseau des Entrepreneurs de l’Afrique de l’Ouest dans le cadre de We-Fi.",
+  "facts": {
+    "partners": "REAO · Banque mondiale (We-Fi)",
+    "zones": "Bamako",
+    "duration": "2023"
+  },
+  "gallery": [
+    "img/programmes/shepitch-1.webp",
+    "img/programmes/shepitch-2.webp"
+  ]
+}

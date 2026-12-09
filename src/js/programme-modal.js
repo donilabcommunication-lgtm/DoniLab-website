@@ -18,7 +18,7 @@ const FACTS = [
 
 // Galerie : la photo du programme, puis les photos de p.gallery
 const photos = (p) => [
-  ...(p.photo ? [{ full: `img/${p.photo}.jpg`, thumb: `img/${p.photo}.jpg` }] : []),
+  ...(p.photo ? [{ full: p.photo, thumb: p.photo }] : []),
   ...(p.gallery || []).map((g) => ({ full: galleryUrl(g, 1600), thumb: galleryUrl(g, 700) })),
 ];
 function gallery(p) {
@@ -53,11 +53,11 @@ function template(p, i) {
   const facts = FACTS.filter(([k]) => p.facts?.[k]);
   return `
     <div class="pm-hero${p.photo ? '' : ' is-plain'}">
-      ${p.photo ? `<img class="pm-hero-img" src="img/${p.photo}.jpg" alt="Programme ${esc(p.name)}">` : ''}
+      ${p.photo ? `<img class="pm-hero-img" src="${p.photo}" alt="Programme ${esc(p.name)}">` : ''}
       <div class="pm-hero-top">
         <span class="pm-tag">${esc(p.cat)}</span>
       </div>
-      ${p.logo ? `<span class="pm-logo"><img src="img/${p.logo}.jpg" alt="${esc(p.name)}"></span>` : ''}
+      ${p.logo ? `<span class="pm-logo"><img src="${p.logo}" alt="${esc(p.name)}"></span>` : ''}
     </div>
 
     <div class="pm-body">

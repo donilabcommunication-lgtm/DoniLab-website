@@ -1,0 +1,215 @@
+# Configuration du CMS Donilab (Sveltia CMS). Chaque enregistrement crée un commit sur la branche main,
+# puis Vercel reconstruit le site automatiquement (1 à 2 minutes).
+backend:
+  name: github
+  repo: donilabcommunication-lgtm/DoniLab-website
+  branch: main
+  commit_messages:
+    create: 'CMS : ajout de {{collection}} « {{slug}} »'
+    update: 'CMS : modification de {{collection}} « {{slug}} »'
+    delete: 'CMS : suppression de {{collection}} « {{slug}} »'
+    uploadMedia: 'CMS : ajout de l’image {{path}}'
+    deleteMedia: 'CMS : suppression de l’image {{path}}'
+
+logo_url: /img/donilab-logo.png
+
+# Images envoyées par défaut. Les chemins restent relatifs (img/...) comme dans le reste du site.
+media_folder: public/img/uploads
+public_folder: img/uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 15000000
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 2000, height: 2000 }
+
+collections:
+  - name: programmes
+    label: Programmes
+    label_singular: Programme
+    description: 'Les programmes de la page Programmes. « Ordre » : 1 = en haut de la liste.'
+    folder: src/content/programmes
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    slug: '{{fields.slug}}'
+    summary: '{{order}} · {{name}} ({{cat}})'
+    sortable_fields: { fields: [order, name, cat], default: { field: order, direction: ascending } }
+    view_filters:
+      - { label: 'Programme phare', field: featured, pattern: true }
+    media_folder: /public/img/programmes
+    public_folder: img/programmes
+    fields:
+      - { name: order, label: Ordre d’affichage, widget: number, value_type: int, min: 1, default: 1, hint: '1 = premier. Décalez les autres si besoin.' }
+      - { name: featured, label: Programme phare, widget: boolean, default: false, hint: 'Affiché en grand en haut de la page (un seul à la fois).' }
+      - { name: name, label: Nom du programme, widget: string }
+      - { name: slug, label: Identifiant web, widget: string, pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Minuscules, chiffres et tirets seulement (ex. orange-corners)'], hint: 'Sert au lien programmes.html#identifiant. Ne pas changer après publication.' }
+      - name: cat
+        label: Catégorie
+        widget: select
+        options: [Jeunes, Femmes, Agriculture, Économie verte, Innovation, Accélération, Diaspora, Territoires, Réfugiés et déplacés]
+      - { name: meta, label: Partenaires et années (sous le titre), widget: string, hint: 'Ex. HCR (UNHCR) Mali · 2026. Les années servent au badge Terminé / En cours.' }
+      - { name: text, label: Résumé (une phrase), widget: text, required: false }
+      - { name: photo, label: Photo principale, widget: image, required: false, hint: 'Choisir une photo avec beaucoup de participants.' }
+      - { name: logo, label: Logo du programme, widget: image, required: false, media_folder: /public/img, public_folder: img }
+      - { name: fig, label: Chiffre clé, widget: string, required: false, hint: 'Affiché si le programme n’a pas de photo.' }
+      - { name: figLabel, label: Légende du chiffre clé, widget: string, required: false }
+      - name: figs
+        label: Chiffres de la fiche
+        widget: list
+        required: false
+        summary: '{{value}} {{label}}'
+        fields:
+          - { name: value, label: Chiffre, widget: string }
+          - { name: label, label: Légende, widget: string }
+      - name: intro
+        label: Présentation (paragraphes)
+        widget: list
+        required: false
+        field: { name: paragraph, label: Paragraphe, widget: text }
+      - { name: target, label: Public cible, widget: text, required: false }
+      - { name: impact, label: Impact, widget: text, required: false }
+      - name: facts
+        label: Infos pratiques
+        widget: object
+        fields:
+          - { name: partners, label: Partenaires, widget: string, required: false }
+          - { name: zones, label: Zones, widget: string, required: false }
+          - { name: duration, label: Durée, widget: string, required: false, hint: 'Ex. 2024 à 2028, ou « Depuis 2020 » si toujours en cours.' }
+      - name: gallery
+        label: Galerie photos
+        widget: list
+        required: false
+        field: { name: image, label: Photo, widget: image }
+
+  - name: evenements
+    label: Événements
+    label_singular: Événement
+    description: 'Page Événements. Un événement dont la date n’est pas encore passée s’affiche automatiquement dans « À venir ».'
+    folder: src/content/evenements
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{slug}}'
+    summary: '{{start}} · {{title}}'
+    sortable_fields: { fields: [start, title], default: { field: start, direction: descending } }
+    media_folder: /public/img/evenements
+    public_folder: img/evenements
+    fields:
+      - { name: title, label: Titre, widget: string }
+      - { name: start, label: Date de début, widget: datetime, time_format: false, format: YYYY-MM-DD, hint: 'Sert au classement et au passage automatique de « À venir » à « Passé ».' }
+      - { name: date, label: Date affichée, widget: string, hint: 'Ex. 21–24 juillet 2026, ou Jeudi 22 janvier 2027' }
+      - { name: time, label: Heure, widget: string, required: false, hint: 'Pour un événement à venir. Ex. 09h00 – 13h00' }
+      - { name: place, label: Lieu, widget: string }
+      - { name: text, label: Description, widget: text }
+      - { name: cover, label: Photo, widget: image }
+      - { name: url, label: Lien vers les photos (Facebook…), widget: string, required: false, hint: 'Pour un événement passé : lien de l’album ou de la publication.' }
+
+  - name: etudes
+    label: Études
+    label_singular: Étude
+    description: 'Page Publications, « Nos différentes études ». Classées de la plus récente à la plus ancienne.'
+    folder: src/content/etudes
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: title
+    slug: '{{slug}}'
+    summary: '{{year}} · {{title}}'
+    sortable_fields: { fields: [year, title], default: { field: year, direction: descending } }
+    media_folder: /public/img/etudes
+    public_folder: img/etudes
+    fields:
+      - { name: year, label: Année, widget: string, pattern: ['^\d{4}$', 'Année sur 4 chiffres'] }
+      - { name: title, label: Titre, widget: string }
+      - { name: sub, label: Sous-titre, widget: text }
+      - { name: authors, label: Auteurs, widget: string }
+      - { name: cover, label: Couverture, widget: image }
+      - { name: square, label: Couverture carrée (visuel Facebook), widget: boolean, default: false }
+      - { name: url, label: 'Lien vers l’étude (PDF, Drive…)', widget: string }
+
+  - name: listes
+    label: Autres contenus
+    description: Rapports, chiffres clés, témoignages, FAQ et équipe.
+    editor: { preview: false }
+    files:
+      - name: rapports
+        label: Rapports d’activité
+        file: src/content/rapports.json
+        media_folder: /public/img/dl
+        public_folder: img/dl
+        fields:
+          - name: items
+            label: Rapports (le plus récent en haut)
+            widget: list
+            summary: 'Rapport {{year}}'
+            fields:
+              - { name: year, label: Année, widget: string }
+              - { name: cover, label: Couverture, widget: image, required: false }
+              - { name: url, label: Lien du PDF, widget: string, required: false, hint: 'Vide = « Disponible sur demande » (mène au formulaire de contact).' }
+      - name: chiffres
+        label: Chiffres clés (accueil et Publications)
+        file: src/content/chiffres.json
+        fields:
+          - name: items
+            label: Chiffres
+            widget: list
+            summary: '{{value}}{{suffix}} {{label}}'
+            fields:
+              - { name: value, label: Valeur, widget: number, value_type: float }
+              - { name: dec, label: Décimales affichées, widget: number, value_type: int, default: 0, min: 0, max: 2 }
+              - { name: suffix, label: Suffixe, widget: string, required: false, hint: 'Ex. « Md » (avec un espace avant)' }
+              - { name: label, label: Légende, widget: string }
+              - { name: icon, label: Icône, widget: select, options: [people, cube, accel, coins, rocket, leaf, globe, handshake, star, target, form] }
+      - name: temoignages
+        label: Témoignages (accueil)
+        file: src/content/temoignages.json
+        media_folder: /public/img/entrepreneurs
+        public_folder: img/entrepreneurs
+        fields:
+          - name: items
+            label: Témoignages
+            widget: list
+            summary: '{{name}}'
+            fields:
+              - { name: quote, label: Citation, widget: text }
+              - { name: name, label: Nom, widget: string }
+              - { name: role, label: Fonction et entreprise, widget: string }
+              - { name: photo, label: Photo (portrait détouré), widget: image }
+      - name: faq
+        label: Questions fréquentes
+        file: src/content/faq.json
+        fields:
+          - name: home
+            label: FAQ de l’accueil
+            widget: list
+            summary: '{{q}}'
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Réponse, widget: text }
+          - name: contact
+            label: FAQ de la page Contact
+            widget: list
+            summary: '{{q}}'
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Réponse, widget: text }
+      - name: equipe
+        label: Équipe (page À propos, section masquée pour l’instant)
+        file: src/content/equipe.json
+        media_folder: /public/img/dl
+        public_folder: img/dl
+        fields:
+          - name: items
+            label: Membres
+            widget: list
+            summary: '{{name}} · {{role}}'
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - { name: role, label: Poste, widget: string }
+              - { name: photo, label: Photo, widget: image }

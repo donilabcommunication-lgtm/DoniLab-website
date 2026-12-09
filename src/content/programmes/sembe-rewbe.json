@@ -1,0 +1,43 @@
+{
+  "order": 20,
+  "featured": false,
+  "name": "Sembe Rewbe",
+  "slug": "sembe-rewbe",
+  "cat": "Femmes",
+  "meta": "Avec la GIZ · 2022 · site de Sénou, Bamako",
+  "text": "Aider 20 jeunes femmes déplacées internes à lancer leur activité de transformation du lait et des céréales.",
+  "photo": "img/prog_08.jpg",
+  "logo": "img/logo_08.jpg",
+  "fig": "+200 %",
+  "figLabel": "d’objectifs atteints",
+  "figs": [
+    {
+      "value": "20",
+      "label": "femmes déplacées internes soutenues"
+    },
+    {
+      "value": "+10 %",
+      "label": "de revenu au moins pour le groupement"
+    },
+    {
+      "value": "+200 %",
+      "label": "d’objectifs atteints"
+    }
+  ],
+  "intro": [
+    "Programme d’accompagnement à l’entrepreneuriat de jeunes femmes déplacées internes du site de Sénou, ayant antérieurement bénéficié d’une formation sur les techniques de transformation du lait et des céréales.",
+    "Ce programme s’appuie sur le projet de Renforcement de la participation socio-économique des déplacé(e)s internes, des réfugié(e)s et des communautés hôtes vulnérables au Mali (PAPSE), notamment sur la formation professionnelle et sociale, la collaboration avec le secteur privé, la cohésion sociale et le développement communal."
+  ],
+  "target": "20 jeunes femmes déplacées internes du site d’accueil de Sénou.",
+  "impact": "Avec un dépassement des objectifs de plus de 200 %, le programme Sembe Rewbe a eu un impact considérable sur les bénéficiaires : de leur autonomisation à la création d’une autre source de revenu, leur permettant de soutenir et de contribuer au développement de leur communauté.",
+  "facts": {
+    "partners": "GIZ · projet PAPSE",
+    "zones": "Site de Sénou, Bamako",
+    "duration": "2022"
+  },
+  "gallery": [
+    "https://images.unsplash.com/photo-1509099863731-ef4bff19e808?w=1400&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1515658323406-25d61c141a6e?w=1400&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1509099896299-af46ad97ff57?w=1400&q=75&auto=format&fit=crop"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "order": 1,
+  "featured": true,
+  "name": "Orange Corners Mali",
+  "slug": "orange-corners",
+  "cat": "Jeunes",
+  "meta": "Ministère des Affaires étrangères des Pays-Bas (RVO) · 2024–2028",
+  "text": "Formation, mentorat, réseau, financement et espaces de travail pour les jeunes entrepreneurs.",
+  "photo": "img/programmes/orange-corners-cover.jpg",
+  "logo": "img/logo_12.jpg",
+  "fig": "189",
+  "figLabel": "jeunes entrepreneurs accompagnés",
+  "figs": [
+    {
+      "value": "189",
+      "label": "jeunes entrepreneurs accompagnés"
+    },
+    {
+      "value": "3",
+      "label": "zones : Bamako, Ségou, Sikasso"
+    },
+    {
+      "value": "5 ans",
+      "label": "de programme, 2024 à 2028"
+    }
+  ],
+  "intro": [
+    "Orange Corners est une initiative du ministère des Affaires étrangères des Pays-Bas, offrant aux jeunes entrepreneurs d’Afrique, d’Asie et du Moyen-Orient une formation, un mentorat, un réseau, un financement et des installations pour démarrer et développer leur entreprise.",
+    "Le programme vise à sélectionner et à accompagner des jeunes entrepreneurs, leur donnant les moyens de contribuer au développement économique du Mali ainsi qu’à la création d’entreprises et d’emplois."
+  ],
+  "target": "Les jeunes entrepreneurs de 18 à 35 ans vivant dans les régions de Sikasso, Ségou et le District de Bamako.",
+  "impact": "Contribuer, sur 2024–2028, au développement de 189 entreprises à fort potentiel dans les zones d’intervention du projet, et ainsi participer au développement économique et social du Mali.",
+  "facts": {
+    "partners": "Ministère des Affaires étrangères des Pays-Bas (RVO)",
+    "zones": "Bamako, Ségou, Sikasso",
+    "duration": "2024 à 2028"
+  },
+  "gallery": [
+    "img/programmes/orange-corners-1.webp",
+    "img/programmes/orange-corners-2.webp",
+    "img/programmes/orange-corners-3.webp",
+    "img/programmes/orange-corners-4.webp"
+  ]
+}

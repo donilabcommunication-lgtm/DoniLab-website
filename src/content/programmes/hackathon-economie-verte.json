@@ -1,0 +1,41 @@
+{
+  "order": 27,
+  "featured": false,
+  "name": "Hackathon régional économie verte",
+  "slug": "hackathon-economie-verte",
+  "cat": "Économie verte",
+  "meta": "PNUD Mali (Accelerator Lab) · 2021",
+  "text": "Un hackathon en région pour faire émerger des solutions vertes.",
+  "photo": "img/programmes/hackathon-economie-verte-cover.jpg",
+  "logo": "",
+  "fig": "3",
+  "figLabel": "équipes gagnantes accompagnées",
+  "figs": [
+    {
+      "value": "3",
+      "label": "équipes gagnantes"
+    },
+    {
+      "value": "1",
+      "label": "hackathon en région"
+    },
+    {
+      "value": "2021",
+      "label": "édition"
+    }
+  ],
+  "intro": [
+    "Hackathon en région sur l’économie verte."
+  ],
+  "target": "Des jeunes porteurs de solutions pour l’économie verte.",
+  "impact": "Un hackathon et l’accompagnement de 3 équipes gagnantes.",
+  "facts": {
+    "partners": "PNUD Mali (Accelerator Lab)",
+    "zones": "Mali",
+    "duration": "2021"
+  },
+  "gallery": [
+    "img/programmes/hackathon-economie-verte-1.webp",
+    "img/programmes/hackathon-economie-verte-2.webp"
+  ]
+}

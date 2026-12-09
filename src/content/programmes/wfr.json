@@ -1,0 +1,41 @@
+{
+  "order": 15,
+  "featured": false,
+  "name": "WFR, Women Funding Readiness",
+  "slug": "wfr",
+  "cat": "Femmes",
+  "meta": "AfriLabs · AFD · 2023",
+  "text": "Préparer des femmes entrepreneures à lever des fonds.",
+  "photo": "img/programmes/wfr-cover.jpg",
+  "logo": "",
+  "fig": "15",
+  "figLabel": "femmes préparées au financement",
+  "figs": [
+    {
+      "value": "50",
+      "label": "femmes sensibilisées"
+    },
+    {
+      "value": "15",
+      "label": "entrepreneures formées et coachées"
+    },
+    {
+      "value": "1",
+      "label": "ville : Ségou"
+    }
+  ],
+  "intro": [
+    "Women Funding Readiness prépare les femmes entrepreneures à accéder au financement."
+  ],
+  "target": "Des femmes entrepreneures de Ségou.",
+  "impact": "50 femmes sensibilisées et 15 entrepreneures formées, coachées et préparées au financement.",
+  "facts": {
+    "partners": "AfriLabs · AFD",
+    "zones": "Ségou",
+    "duration": "2023"
+  },
+  "gallery": [
+    "img/programmes/wfr-1.webp",
+    "img/programmes/wfr-2.webp"
+  ]
+}

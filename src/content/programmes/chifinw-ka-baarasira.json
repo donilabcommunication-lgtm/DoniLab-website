@@ -1,0 +1,41 @@
+{
+  "order": 3,
+  "featured": false,
+  "name": "Chifinw ka Baarasira",
+  "slug": "chifinw-ka-baarasira",
+  "cat": "Innovation",
+  "meta": "Union européenne · LuxDev · 2026–2027",
+  "text": "Aider des MPME de Sikasso à adopter des technologies et des pratiques innovantes.",
+  "photo": "img/programmes/chifinw-ka-baarasira-cover.jpg",
+  "logo": "",
+  "fig": "10",
+  "figLabel": "MPME accompagnées à Sikasso",
+  "figs": [
+    {
+      "value": "10",
+      "label": "MPME accompagnées"
+    },
+    {
+      "value": "15 mois",
+      "label": "d’accompagnement"
+    },
+    {
+      "value": "1",
+      "label": "région : Sikasso"
+    }
+  ],
+  "intro": [
+    "Projet MLI/805, lot 3 Sikasso : accompagnement de MPME dans l’adoption de technologies et de pratiques innovantes."
+  ],
+  "target": "Des micro, petites et moyennes entreprises de la région de Sikasso.",
+  "impact": "10 MPME accompagnées pendant 15 mois dans l’adoption de technologies et de pratiques innovantes.",
+  "facts": {
+    "partners": "Union européenne · LuxDev",
+    "zones": "Région de Sikasso",
+    "duration": "2026 à 2027"
+  },
+  "gallery": [
+    "img/programmes/chifinw-ka-baarasira-1.webp",
+    "img/programmes/chifinw-ka-baarasira-2.webp"
+  ]
+}

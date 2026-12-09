@@ -1,0 +1,41 @@
+{
+  "order": 31,
+  "featured": false,
+  "name": "Anwkathon économie verte",
+  "slug": "anwkathon",
+  "cat": "Économie verte",
+  "meta": "PNUD Mali (Accelerator Lab) · 2020–2021",
+  "text": "Trois jours de hackathon, puis six mois d’accompagnement pour les meilleures solutions.",
+  "photo": "img/programmes/anwkathon-cover.jpg",
+  "logo": "",
+  "fig": "12",
+  "figLabel": "entreprises formées",
+  "figs": [
+    {
+      "value": "12",
+      "label": "entreprises formées"
+    },
+    {
+      "value": "3",
+      "label": "solutions accompagnées 6 mois"
+    },
+    {
+      "value": "2",
+      "label": "entrepreneurs financés"
+    }
+  ],
+  "intro": [
+    "Hackathon de 3 jours sur l’économie verte."
+  ],
+  "target": "Des entrepreneurs de l’économie verte.",
+  "impact": "12 entreprises formées, 3 solutions accompagnées pendant 6 mois et 2 entrepreneurs financés.",
+  "facts": {
+    "partners": "PNUD Mali (Accelerator Lab)",
+    "zones": "Mali",
+    "duration": "2020 à 2021"
+  },
+  "gallery": [
+    "img/programmes/anwkathon-1.webp",
+    "img/programmes/anwkathon-2.webp"
+  ]
+}

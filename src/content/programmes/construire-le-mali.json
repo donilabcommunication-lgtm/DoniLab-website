@@ -1,0 +1,43 @@
+{
+  "order": 34,
+  "featured": false,
+  "name": "Construire le Mali",
+  "slug": "construire-le-mali",
+  "cat": "Diaspora",
+  "meta": "AFD · 5 incubateurs · 2019–2021",
+  "text": "Accompagner les Maliens de la diaspora qui veulent investir et entreprendre dans leur pays.",
+  "photo": "img/prog_15.jpg",
+  "logo": "img/logo_15.jpg",
+  "fig": "100",
+  "figLabel": "entrepreneurs de la diaspora",
+  "figs": [
+    {
+      "value": "100",
+      "label": "Maliens de la diaspora accompagnés"
+    },
+    {
+      "value": "5",
+      "label": "incubateurs partenaires"
+    },
+    {
+      "value": "3 ans",
+      "label": "de programme, 2019 à 2021"
+    }
+  ],
+  "intro": [
+    "Construire le Mali était un programme d’accompagnement des Maliens de la diaspora souhaitant investir dans leur pays.",
+    "Il a été mis en œuvre par cinq incubateurs, dont Donilab."
+  ],
+  "target": "Les Maliens de la diaspora qui souhaitent créer leur entreprise au Mali.",
+  "impact": "100 Maliens de la diaspora accompagnés dans la création de leur entreprise au Mali.",
+  "facts": {
+    "partners": "AFD · 5 incubateurs, dont Donilab",
+    "zones": "",
+    "duration": "2019 à 2021"
+  },
+  "gallery": [
+    "https://images.unsplash.com/photo-1573497019418-b400bb3ab074?w=1400&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1573166953836-06864dc70a21?w=1400&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1668752515680-075bf648d8fa?w=1400&q=75&auto=format&fit=crop"
+  ]
+}

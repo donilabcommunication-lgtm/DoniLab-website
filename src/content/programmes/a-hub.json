@@ -1,0 +1,41 @@
+{
+  "order": 22,
+  "featured": false,
+  "name": "A-hub Acceleration",
+  "slug": "a-hub",
+  "cat": "Accélération",
+  "meta": "ICESCO · Newspace Innovation · 2022",
+  "text": "Six semaines pour accélérer des startups innovantes et les présenter à des investisseurs.",
+  "photo": "img/programmes/a-hub-cover.jpg",
+  "logo": "",
+  "fig": "10",
+  "figLabel": "startups accélérées",
+  "figs": [
+    {
+      "value": "10",
+      "label": "startups accélérées"
+    },
+    {
+      "value": "6",
+      "label": "semaines"
+    },
+    {
+      "value": "2022",
+      "label": "édition"
+    }
+  ],
+  "intro": [
+    "Programme d’accélération de 6 semaines."
+  ],
+  "target": "Des startups innovantes issues des universités, des PME et des grandes organisations.",
+  "impact": "10 startups accélérées et mises en relation avec des investisseurs.",
+  "facts": {
+    "partners": "ICESCO · Newspace Innovation",
+    "zones": "Mali",
+    "duration": "2022"
+  },
+  "gallery": [
+    "img/programmes/a-hub-1.webp",
+    "img/programmes/a-hub-2.webp"
+  ]
+}

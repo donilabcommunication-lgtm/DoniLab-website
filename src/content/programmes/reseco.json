@@ -1,0 +1,41 @@
+{
+  "order": 4,
+  "featured": false,
+  "name": "RESECO, autonomisation des femmes",
+  "slug": "reseco",
+  "cat": "Femmes",
+  "meta": "SNV · Union européenne · 2026–2027",
+  "text": "Renforcer les groupements, associations et coopératives de femmes et leurs initiatives innovantes.",
+  "photo": "img/programmes/reseco-cover.jpg",
+  "logo": "",
+  "fig": "5",
+  "figLabel": "régions d’intervention",
+  "figs": [
+    {
+      "value": "5",
+      "label": "régions d’intervention"
+    },
+    {
+      "value": "12 mois",
+      "label": "d’appui technique"
+    },
+    {
+      "value": "2026",
+      "label": "lancement en juillet"
+    }
+  ],
+  "intro": [
+    "RESECO, trajectoire 2 : appui technique aux structures féminines, de leur identification jusqu’à l’accès au marché et au financement."
+  ],
+  "target": "Les groupements, associations et coopératives féminines et les initiatives innovantes de femmes.",
+  "impact": "Diagnostics organisationnels et financiers, plans de renforcement, formations, accès au marché et au financement, mise en réseau.",
+  "facts": {
+    "partners": "SNV · Union européenne",
+    "zones": "Kayes, Sikasso, Koulikoro, Ségou, Bamako",
+    "duration": "2026 à 2027"
+  },
+  "gallery": [
+    "img/programmes/reseco-1.webp",
+    "img/programmes/reseco-2.webp"
+  ]
+}

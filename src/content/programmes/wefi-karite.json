@@ -1,0 +1,46 @@
+{
+  "order": 11,
+  "featured": false,
+  "name": "WeFi · filière karité",
+  "slug": "wefi-karite",
+  "cat": "Femmes",
+  "meta": "Banque mondiale (We-Fi) · 2023–2024",
+  "text": "Renforcer la compétitivité des femmes de la filière karité pour accéder aux marchés internationaux et au financement.",
+  "photo": "img/programmes/wefi-karite-cover.jpg",
+  "logo": "img/logo_10.jpg",
+  "fig": "10 257",
+  "figLabel": "personnes formées, 50 coopératives",
+  "figs": [
+    {
+      "value": "10 257",
+      "label": "personnes formées"
+    },
+    {
+      "value": "50",
+      "label": "coopératives et 10 PME accompagnées"
+    },
+    {
+      "value": "100 %",
+      "label": "des groupements formalisés"
+    }
+  ],
+  "intro": [
+    "Le Mali est le deuxième pays d’Afrique le mieux doté en parcs de karité, dont l’exploitation mobilise environ 3 millions de femmes en milieu rural, selon le Fonds pour l’application des normes et le développement du commerce.",
+    "Initié par la Banque mondiale et exécuté par Donilab, le programme WeFi vise à renforcer la compétitivité des femmes afin qu’elles rivalisent avec les normes internationales et accèdent aux marchés et au financement, pour renforcer toute la chaîne de valeur du karité."
+  ],
+  "target": "50 coopératives et 10 PME de femmes de la filière karité, à Sikasso, Koulikoro et Bamako.",
+  "impact": "50 coopératives et 10 PME accompagnées, 10 257 personnes formées et 100 % des groupements formalisés pour la transformation et la commercialisation du karité.",
+  "facts": {
+    "partners": "Banque mondiale (We-Fi)",
+    "zones": "Sikasso, Koulikoro, Bamako",
+    "duration": "2023 à 2024"
+  },
+  "gallery": [
+    "img/programmes/wefi-karite-1.webp",
+    "img/programmes/wefi-karite-2.webp",
+    "img/programmes/wefi-karite-3.webp",
+    "img/programmes/wefi-karite-4.webp",
+    "img/programmes/wefi-karite-5.webp",
+    "img/programmes/wefi-karite-6.webp"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "order": 36,
+  "featured": false,
+  "name": "PROCEJ",
+  "slug": "procej",
+  "cat": "Jeunes",
+  "meta": "Banque mondiale · PROCEJ · 2019–2020",
+  "text": "Accompagner de jeunes porteurs de projets dans leurs plans d’affaires.",
+  "photo": "img/programmes/procej-cover.jpg",
+  "logo": "",
+  "fig": "17",
+  "figLabel": "jeunes porteurs de projets accompagnés",
+  "figs": [
+    {
+      "value": "17",
+      "label": "jeunes accompagnés"
+    },
+    {
+      "value": "17",
+      "label": "plans d’affaires"
+    },
+    {
+      "value": "2 ans",
+      "label": "2019 à 2020"
+    }
+  ],
+  "intro": [
+    "Programme d’accompagnement à la création d’entreprise."
+  ],
+  "target": "De jeunes porteurs de projets.",
+  "impact": "17 jeunes accompagnés dans la conception de leurs plans d’affaires.",
+  "facts": {
+    "partners": "Banque mondiale · PROCEJ",
+    "zones": "Mali",
+    "duration": "2019 à 2020"
+  },
+  "gallery": [
+    "img/programmes/procej-1.webp",
+    "img/programmes/procej-2.webp"
+  ]
+}

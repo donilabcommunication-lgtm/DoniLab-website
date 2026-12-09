@@ -1,0 +1,34 @@
+{
+  "order": 28,
+  "featured": false,
+  "name": "Test des solutions du hackathon",
+  "slug": "test-solutions",
+  "cat": "Économie verte",
+  "meta": "PNUD Mali · 2021",
+  "text": "Tester sur le terrain deux solutions vertes issues du hackathon.",
+  "photo": "",
+  "logo": "",
+  "fig": "2",
+  "figLabel": "solutions testées sur le terrain",
+  "figs": [
+    {
+      "value": "2",
+      "label": "solutions testées"
+    },
+    {
+      "value": "3 mois",
+      "label": "août à octobre 2021"
+    }
+  ],
+  "intro": [
+    "Passer de l’idée au terrain."
+  ],
+  "target": "Les équipes lauréates du hackathon.",
+  "impact": "Test terrain du moringa « un sachet vendu, un arbre planté » et du recyclage des huiles moteur usagées.",
+  "facts": {
+    "partners": "PNUD Mali",
+    "zones": "Mali",
+    "duration": "2021"
+  },
+  "gallery": []
+}

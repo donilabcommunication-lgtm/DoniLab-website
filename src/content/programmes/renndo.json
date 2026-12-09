@@ -1,0 +1,43 @@
+{
+  "order": 2,
+  "featured": false,
+  "name": "RENNDO",
+  "slug": "renndo",
+  "cat": "Réfugiés et déplacés",
+  "meta": "HCR (UNHCR) Mali · 2026",
+  "text": "Accompagner 50 jeunes réfugiés et déplacés internes vers une activité qui les fait vivre.",
+  "photo": "img/programmes/renndo-cover.jpg",
+  "logo": "",
+  "fig": "50",
+  "figLabel": "jeunes réfugiés et déplacés accompagnés",
+  "figs": [
+    {
+      "value": "50",
+      "label": "jeunes accompagnés"
+    },
+    {
+      "value": "1",
+      "label": "ville : Bamako"
+    },
+    {
+      "value": "2026",
+      "label": "septembre à décembre"
+    }
+  ],
+  "intro": [
+    "RENNDO (anciennement PAREDI, Programme d’Accompagnement Entrepreneurial des REfugiés et Déplacés Internes) offre un accompagnement socio-économique à de jeunes réfugiés et déplacés internes à Bamako."
+  ],
+  "target": "Des jeunes réfugiés et déplacés internes vivant à Bamako.",
+  "impact": "Incubation, plans d’affaires et activités génératrices de revenus pour 50 jeunes réfugiés et déplacés internes.",
+  "facts": {
+    "partners": "HCR (UNHCR) Mali",
+    "zones": "Bamako",
+    "duration": "2026"
+  },
+  "gallery": [
+    "img/programmes/renndo-1.webp",
+    "img/programmes/renndo-2.webp",
+    "img/programmes/renndo-3.webp",
+    "img/programmes/renndo-4.webp"
+  ]
+}

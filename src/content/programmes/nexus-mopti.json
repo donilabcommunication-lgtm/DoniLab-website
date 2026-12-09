@@ -1,0 +1,40 @@
+{
+  "order": 12,
+  "featured": false,
+  "name": "Nexus Résilience Mopti",
+  "slug": "nexus-mopti",
+  "cat": "Agriculture",
+  "meta": "Welthungerhilfe · AMASSA · 2023–2024",
+  "text": "Former des micro-entreprises qui transforment et vendent des produits agricoles, d’élevage et de pêche.",
+  "photo": "img/programmes/nexus-mopti-cover.jpg",
+  "logo": "",
+  "fig": "2",
+  "figLabel": "régions : Mopti et Bandiagara",
+  "figs": [
+    {
+      "value": "2",
+      "label": "régions : Mopti et Bandiagara"
+    },
+    {
+      "value": "3",
+      "label": "filières : agriculture, élevage, pêche"
+    },
+    {
+      "value": "2 ans",
+      "label": "2023 à 2024"
+    }
+  ],
+  "intro": [
+    "Projet Nexus Résilience Mopti (BMZ PN 2020.1841.4)."
+  ],
+  "target": "Des micro-entreprises de transformation et de vente de produits agricoles, d’élevage et de pêche.",
+  "impact": "Des micro-entreprises formées et accompagnées pour mieux transformer et vendre leurs produits.",
+  "facts": {
+    "partners": "Welthungerhilfe · AMASSA",
+    "zones": "Mopti, Bandiagara",
+    "duration": "2023 à 2024"
+  },
+  "gallery": [
+    "img/programmes/nexus-mopti-1.webp"
+  ]
+}

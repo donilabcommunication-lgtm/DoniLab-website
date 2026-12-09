@@ -1,0 +1,41 @@
+{
+  "order": 8,
+  "featured": false,
+  "name": "AWE Mali, Academy for Women Entrepreneurs",
+  "slug": "awe-mali",
+  "cat": "Femmes",
+  "meta": "Département d’État des États-Unis · 2024",
+  "text": "Former et accompagner des femmes entrepreneures qui se lancent.",
+  "photo": "img/programmes/awe-mali-cover.jpg",
+  "logo": "",
+  "fig": "40",
+  "figLabel": "femmes entrepreneures formées",
+  "figs": [
+    {
+      "value": "40",
+      "label": "femmes entrepreneures formées"
+    },
+    {
+      "value": "6 à 8 mois",
+      "label": "de parcours"
+    },
+    {
+      "value": "2",
+      "label": "villes : Bamako et Ségou"
+    }
+  ],
+  "intro": [
+    "L’Academy for Women Entrepreneurs (AWE) Mali 2024 accompagne des femmes entrepreneures sur 6 à 8 mois."
+  ],
+  "target": "Des femmes entrepreneures aspirantes ou en démarrage à Bamako et Ségou.",
+  "impact": "Formation, mentorat et accès au financement pour 40 femmes entrepreneures.",
+  "facts": {
+    "partners": "Département d’État des États-Unis",
+    "zones": "Bamako, Ségou",
+    "duration": "2024"
+  },
+  "gallery": [
+    "img/programmes/awe-mali-1.webp",
+    "img/programmes/awe-mali-2.webp"
+  ]
+}

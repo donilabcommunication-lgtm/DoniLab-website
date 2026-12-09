@@ -1,0 +1,43 @@
+{
+  "order": 10,
+  "featured": false,
+  "name": "PEJ, Programme Entrepreneuriat Jeunes",
+  "slug": "boot-camps",
+  "cat": "Jeunes",
+  "meta": "Avec le PNUD · 2023 · Koulikoro, Mopti, Gao",
+  "text": "Trois bootcamps et du coaching individuel pour 120 entrepreneurs, dont la moitié de femmes.",
+  "photo": "img/programmes/boot-camps-cover.jpg",
+  "logo": "img/logo_16.jpg",
+  "fig": "120",
+  "figLabel": "entrepreneurs, dont 50 % de femmes",
+  "figs": [
+    {
+      "value": "120",
+      "label": "entrepreneurs formés"
+    },
+    {
+      "value": "50 %",
+      "label": "de femmes"
+    },
+    {
+      "value": "3",
+      "label": "bootcamps"
+    }
+  ],
+  "intro": [
+    "Renforcer les capacités de 120 jeunes, dont 60 femmes, sur des thématiques clés de l’entrepreneuriat dans les régions de Koulikoro, Mopti et Gao, à travers trois boot camps et des séances de coaching individuel."
+  ],
+  "target": "120 jeunes, dont 60 femmes, des régions de Koulikoro, Mopti et Gao.",
+  "impact": "L’objectif du projet a été atteint avec succès : 120 jeunes formés et coachés.",
+  "facts": {
+    "partners": "PNUD Mali",
+    "zones": "Koulikoro, Mopti, Gao",
+    "duration": "Novembre à décembre 2023"
+  },
+  "gallery": [
+    "img/programmes/boot-camps-1.webp",
+    "img/programmes/boot-camps-2.webp",
+    "img/programmes/boot-camps-3.webp",
+    "img/programmes/boot-camps-4.webp"
+  ]
+}

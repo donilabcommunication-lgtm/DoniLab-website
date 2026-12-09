@@ -1,0 +1,44 @@
+{
+  "order": 13,
+  "featured": false,
+  "name": "Go Green",
+  "slug": "go-green",
+  "cat": "Économie verte",
+  "meta": "SNV · Ambassade des Pays-Bas · 2023–2024",
+  "text": "Favoriser l’emploi et l’entrepreneuriat vert des jeunes : agriculture durable, énergie, eau, élevage.",
+  "photo": "img/programmes/go-green-cover.jpg",
+  "logo": "img/logo_11.jpg",
+  "fig": "120",
+  "figLabel": "MPME vertes accompagnées",
+  "figs": [
+    {
+      "value": "120",
+      "label": "MPME vertes accompagnées"
+    },
+    {
+      "value": "100",
+      "label": "suivies après financement"
+    },
+    {
+      "value": "4",
+      "label": "régions d’intervention"
+    }
+  ],
+  "intro": [
+    "Le projet Emplois et Entrepreneuriat Verts par et pour les Jeunes au Mali « GO GREEN » est une initiative de la SNV Mali, financée par l’Ambassade des Pays-Bas au Mali. Il vise à favoriser l’insertion professionnelle des jeunes Maliens par l’employabilité et l’entrepreneuriat dans l’économie verte.",
+    "En mettant l’accent sur l’agriculture durable, l’agroalimentaire, l’énergie renouvelable, la gestion de l’eau, la technologie, la pêche et l’élevage durable, le projet veut concilier croissance économique et préservation de l’environnement."
+  ],
+  "target": "Les jeunes à risque (déplacés internes, NEET, migrants de retour) et 120 MPME vertes de Bamako, Ségou, Mopti et Sikasso.",
+  "impact": "120 MPME vertes sélectionnées, formées et préparées au financement, dont 100 suivies après leur financement : plus d’emplois verts pour la jeunesse.",
+  "facts": {
+    "partners": "SNV · Ambassade des Pays-Bas",
+    "zones": "Bamako, Ségou, Mopti, Sikasso",
+    "duration": "2023 à 2024"
+  },
+  "gallery": [
+    "img/programmes/go-green-1.webp",
+    "img/programmes/go-green-2.webp",
+    "img/programmes/go-green-3.webp",
+    "img/programmes/go-green-4.webp"
+  ]
+}

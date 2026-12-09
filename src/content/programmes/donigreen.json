@@ -1,0 +1,38 @@
+{
+  "order": 32,
+  "featured": false,
+  "name": "DoniGreen",
+  "slug": "donigreen",
+  "cat": "Économie verte",
+  "meta": "FCDO (Royaume-Uni) · 2020–2021",
+  "text": "Une formation 100 % en ligne sur le changement climatique.",
+  "photo": "",
+  "logo": "",
+  "fig": "200",
+  "figLabel": "participants formés en ligne",
+  "figs": [
+    {
+      "value": "500+",
+      "label": "inscrits"
+    },
+    {
+      "value": "200",
+      "label": "participants formés"
+    },
+    {
+      "value": "30",
+      "label": "conférences"
+    }
+  ],
+  "intro": [
+    "Formation 100 % en ligne sur le changement climatique."
+  ],
+  "target": "Les jeunes et entrepreneurs intéressés par le climat.",
+  "impact": "Plus de 500 inscrits, 200 participants formés, 30 conférences et 150 attestations délivrées.",
+  "facts": {
+    "partners": "FCDO (Royaume-Uni)",
+    "zones": "En ligne",
+    "duration": "2020 à 2021"
+  },
+  "gallery": []
+}

@@ -1,0 +1,34 @@
+{
+  "order": 33,
+  "featured": false,
+  "name": "PEJERIZ",
+  "slug": "pejeriz",
+  "cat": "Agriculture",
+  "meta": "AfricaRice · 2020",
+  "text": "L’entrepreneuriat et l’emploi durable des jeunes ruraux dans la filière riz.",
+  "photo": "",
+  "logo": "",
+  "fig": "1",
+  "figLabel": "filière : le riz",
+  "figs": [
+    {
+      "value": "1",
+      "label": "filière : le riz"
+    },
+    {
+      "value": "2020",
+      "label": "année du programme"
+    }
+  ],
+  "intro": [
+    "Entrepreneuriat et emploi durable des jeunes ruraux."
+  ],
+  "target": "Les jeunes ruraux de la chaîne de valeur riz.",
+  "impact": "Des jeunes ruraux accompagnés vers un emploi durable dans la filière riz.",
+  "facts": {
+    "partners": "AfricaRice",
+    "zones": "Mali",
+    "duration": "2020"
+  },
+  "gallery": []
+}

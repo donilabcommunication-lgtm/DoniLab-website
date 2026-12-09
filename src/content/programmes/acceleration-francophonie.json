@@ -1,0 +1,34 @@
+{
+  "order": 23,
+  "featured": false,
+  "name": "Accélération Francophonie",
+  "slug": "acceleration-francophonie",
+  "cat": "Accélération",
+  "meta": "Organisation internationale de la Francophonie · 2022",
+  "text": "Six mois d’accélération pour des entreprises francophones qui veulent lever des fonds.",
+  "photo": "",
+  "logo": "",
+  "fig": "6",
+  "figLabel": "mois d’accélération",
+  "figs": [
+    {
+      "value": "6",
+      "label": "mois d’accélération"
+    },
+    {
+      "value": "2022",
+      "label": "édition"
+    }
+  ],
+  "intro": [
+    "Programme d’accélération de l’Organisation internationale de la Francophonie."
+  ],
+  "target": "Des entreprises francophones en croissance qui souhaitent lever des fonds.",
+  "impact": "Un accompagnement de 6 mois, dont Donilab assure le volet non financier.",
+  "facts": {
+    "partners": "Organisation internationale de la Francophonie",
+    "zones": "Mali",
+    "duration": "2022"
+  },
+  "gallery": []
+}

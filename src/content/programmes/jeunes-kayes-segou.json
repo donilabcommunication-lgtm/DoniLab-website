@@ -1,0 +1,42 @@
+{
+  "order": 9,
+  "featured": false,
+  "name": "Autonomisation économique des jeunes, Kayes et Ségou",
+  "slug": "jeunes-kayes-segou",
+  "cat": "Jeunes",
+  "meta": "OIM Mali · AICS · 2024",
+  "text": "Des bootcamps pour donner aux jeunes des zones à fort départ une perspective économique sur place.",
+  "photo": "img/programmes/jeunes-kayes-segou-cover.jpg",
+  "logo": "",
+  "fig": "200",
+  "figLabel": "jeunes en bootcamps",
+  "figs": [
+    {
+      "value": "200",
+      "label": "jeunes formés"
+    },
+    {
+      "value": "8",
+      "label": "bootcamps"
+    },
+    {
+      "value": "2",
+      "label": "régions : Kayes et Ségou"
+    }
+  ],
+  "intro": [
+    "Renforcement de l’autonomisation économique des jeunes dans les zones à fort départ, de mars à août 2024."
+  ],
+  "target": "Les jeunes des zones à fort départ migratoire de Kayes et Ségou.",
+  "impact": "8 bootcamps pour 200 jeunes, suivis d’un accompagnement post-formation.",
+  "facts": {
+    "partners": "OIM Mali · AICS",
+    "zones": "Kayes, Ségou",
+    "duration": "2024"
+  },
+  "gallery": [
+    "img/programmes/jeunes-kayes-segou-1.webp",
+    "img/programmes/jeunes-kayes-segou-2.webp",
+    "img/programmes/jeunes-kayes-segou-3.webp"
+  ]
+}

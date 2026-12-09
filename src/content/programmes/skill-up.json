@@ -1,0 +1,45 @@
+{
+  "order": 19,
+  "featured": false,
+  "name": "Skill Up!",
+  "slug": "skill-up",
+  "cat": "Économie verte",
+  "meta": "Welthungerhilfe · Fondation Bauer · 2022–2023",
+  "text": "Promouvoir les emplois verts des jeunes dans la région de Ségou, avec les écoles de formation technique.",
+  "photo": "img/programmes/skill-up-cover.jpg",
+  "logo": "img/logo_14.jpg",
+  "fig": "48",
+  "figLabel": "MPME et startups formées",
+  "figs": [
+    {
+      "value": "48",
+      "label": "MPME et startups formées"
+    },
+    {
+      "value": "16",
+      "label": "accompagnées jusqu’au plan d’affaires"
+    },
+    {
+      "value": "1",
+      "label": "région : Ségou"
+    }
+  ],
+  "intro": [
+    "Le projet Skill Up! vise à promouvoir les emplois verts pour les jeunes dans des secteurs porteurs d’avenir de la région de Ségou.",
+    "Démarré en avril 2022 pour une durée de quatre ans, il s’inscrit dans la recherche d’une croissance qui repose sur la valorisation des ressources humaines et le développement des secteurs porteurs, en particulier l’économie verte."
+  ],
+  "target": "24 MPME et 24 startups de la région de Ségou, en lien avec les Écoles de Formation Technique et Professionnelle (EFTP).",
+  "impact": "48 MPME et startups formées, dont 8 MPME et 8 startups accompagnées jusqu’au plan d’affaires et à la recherche de financement.",
+  "facts": {
+    "partners": "Welthungerhilfe · Fondation Bauer",
+    "zones": "Région de Ségou",
+    "duration": "2022 à 2023"
+  },
+  "gallery": [
+    "img/programmes/skill-up-1.webp",
+    "img/programmes/skill-up-2.webp",
+    "img/programmes/skill-up-3.webp",
+    "img/programmes/skill-up-4.webp",
+    "img/programmes/skill-up-5.webp"
+  ]
+}

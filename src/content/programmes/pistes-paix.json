@@ -1,0 +1,41 @@
+{
+  "order": 5,
+  "featured": false,
+  "name": "Pistes et Infrastructures pour la Paix",
+  "slug": "pistes-paix",
+  "cat": "Territoires",
+  "meta": "Welthungerhilfe · KfW · depuis 2025 · Kayes et Kita",
+  "text": "Renforcer l’impact économique des pistes rurales grâce à des activités génératrices de revenus pour les communautés.",
+  "photo": "img/programmes/pistes-paix-cover.jpg",
+  "logo": "",
+  "fig": "150",
+  "figLabel": "coopératives et associations accompagnées",
+  "figs": [
+    {
+      "value": "150",
+      "label": "coopératives et associations"
+    },
+    {
+      "value": "2",
+      "label": "zones : Kayes et Kita"
+    },
+    {
+      "value": "2025",
+      "label": "année de lancement"
+    }
+  ],
+  "intro": [
+    "Programme de réhabilitation des routes rurales, phase III, « Pistes et Infrastructures pour la Paix » (PIP). Son objectif global est de contribuer à la stabilisation des régions de Kayes et Kita par le développement économique, grâce à la construction de routes rurales et à des activités connexes.",
+    "Donilab exécute la composante 2 du programme : des activités menées autour des pistes sélectionnées, qui renforcent leur impact socio-économique et la résilience des communautés."
+  ],
+  "target": "Les communautés vivant autour des pistes rurales réhabilitées dans les régions de Kayes et Kita.",
+  "impact": "150 coopératives et associations identifiées, sélectionnées et accompagnées dans des activités génératrices de revenus autour des pistes.",
+  "facts": {
+    "partners": "Welthungerhilfe · KfW",
+    "zones": "Kayes, Kita",
+    "duration": "Depuis mars 2025"
+  },
+  "gallery": [
+    "img/programmes/pistes-paix-1.webp"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "order": 35,
+  "featured": false,
+  "name": "FACEJ",
+  "slug": "facej",
+  "cat": "Jeunes",
+  "meta": "Ambassade du Danemark · Swisscontact · 2019–2021",
+  "text": "Appuyer les jeunes sortant d’une formation à créer leur entreprise, avec un accompagnement technique et financier.",
+  "photo": "img/prog_09.jpg",
+  "logo": "img/logo_09.jpg",
+  "fig": "50",
+  "figLabel": "porteurs de projets accompagnés",
+  "figs": [
+    {
+      "value": "50",
+      "label": "porteurs de projets accompagnés"
+    },
+    {
+      "value": "40",
+      "label": "entreprises formalisées"
+    },
+    {
+      "value": "3 ans",
+      "label": "d’accompagnement, 2019 à 2021"
+    }
+  ],
+  "intro": [
+    "Le Fonds d’appui à la création d’entreprise par les jeunes (FACEJ), créé par l’Ambassade du Danemark, est mis en œuvre par un gestionnaire de fonds, le consortium PLAN-BØRNEfonden et Swisscontact. Il travaille avec un ensemble de « facilitateurs » qui interviennent dans les zones cibles du FACEJ et sont spécialisés dans l’accompagnement des jeunes pour créer ou renforcer leur entreprise.",
+    "Ce Fonds a pour objectif d’appuyer les jeunes sortant d’une formation technique, professionnelle ou supérieure à démarrer leur entreprise."
+  ],
+  "target": "1 200 jeunes entrepreneurs de 18 à 35 ans, évoluant dans divers secteurs d’activités génératrices de revenus.",
+  "impact": "50 porteurs de projets issus de formations techniques, professionnelles ou supérieures accompagnés, et 40 entreprises formalisées sur les plans juridique et bancaire.",
+  "facts": {
+    "partners": "Ambassade du Danemark · Swisscontact",
+    "zones": "",
+    "duration": "2019 à 2021"
+  },
+  "gallery": [
+    "https://images.unsplash.com/photo-1622295023825-6e319464b810?w=1400&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1584365098838-50ccef838f4a?w=1400&q=75&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1573496528388-2c5e0088d40f?w=1400&q=75&auto=format&fit=crop"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "order": 21,
+  "featured": false,
+  "name": "Hackathon IPA",
+  "slug": "hackathon-ipa",
+  "cat": "Innovation",
+  "meta": "IPA · USAID · 2022",
+  "text": "Un concours de plans d’affaires pour pérenniser l’accès aux intrants agricoles.",
+  "photo": "img/programmes/hackathon-ipa-cover.jpg",
+  "logo": "",
+  "fig": "4",
+  "figLabel": "groupes de porteurs de projets accompagnés",
+  "figs": [
+    {
+      "value": "4",
+      "label": "villes de bootcamps"
+    },
+    {
+      "value": "4",
+      "label": "groupes accompagnés"
+    },
+    {
+      "value": "2022",
+      "label": "édition"
+    }
+  ],
+  "intro": [
+    "Bootcamps de sélection et concours de plans d’affaires."
+  ],
+  "target": "Des porteurs de projets agricoles.",
+  "impact": "4 groupes de porteurs de projets accompagnés pour pérenniser un projet d’accès aux intrants agricoles.",
+  "facts": {
+    "partners": "IPA · USAID",
+    "zones": "Bamako, Bougouni, Sikasso, Koulikoro",
+    "duration": "2022"
+  },
+  "gallery": [
+    "img/programmes/hackathon-ipa-1.webp",
+    "img/programmes/hackathon-ipa-2.webp"
+  ]
+}

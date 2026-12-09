@@ -1,0 +1,38 @@
+{
+  "order": 37,
+  "featured": false,
+  "name": "FIER",
+  "slug": "fier",
+  "cat": "Agriculture",
+  "meta": "Gouvernement du Mali · FIDA · 2019–2020",
+  "text": "Accompagner des jeunes ruraux et les ouvrir aux nouvelles technologies agricoles.",
+  "photo": "",
+  "logo": "",
+  "fig": "27",
+  "figLabel": "jeunes ruraux accompagnés",
+  "figs": [
+    {
+      "value": "27",
+      "label": "jeunes ruraux"
+    },
+    {
+      "value": "3",
+      "label": "cercles : Kolondiéba, Yorosso, Kangaba"
+    },
+    {
+      "value": "2 ans",
+      "label": "2019 à 2020"
+    }
+  ],
+  "intro": [
+    "Programme de formation et d’insertion des jeunes ruraux."
+  ],
+  "target": "Des jeunes ruraux de Kolondiéba, Yorosso et Kangaba.",
+  "impact": "27 jeunes accompagnés dans leurs plans d’affaires et l’usage de nouvelles technologies agricoles.",
+  "facts": {
+    "partners": "Gouvernement du Mali · FIDA",
+    "zones": "Kolondiéba, Yorosso, Kangaba",
+    "duration": "2019 à 2020"
+  },
+  "gallery": []
+}

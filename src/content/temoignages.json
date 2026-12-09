@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "quote": "Avec Donilab, j’ai appris à planifier ma production. Aujourd’hui je vends plus, et mon entreprise est en route vers la formalisation.",
+      "name": "Mariétou KONE",
+      "role": "Fondatrice, Kone Agroécologique",
+      "photo": "img/entrepreneurs/person-1.webp"
+    },
+    {
+      "quote": "Mon plan d’affaires est enfin structuré. L’accompagnement m’a ouvert un réseau de clients que je n’aurais jamais atteint seul.",
+      "name": "Aboubacar Sidiki DRAMÉ",
+      "role": "Fondateur, Agri Sam",
+      "photo": "img/entrepreneurs/person-3.webp"
+    },
+    {
+      "quote": "RCCM, compte bancaire, comptabilité tenue au jour le jour : Donilab m’a aidé à faire de ma ferme une vraie entreprise.",
+      "name": "Cheick Amad Amala DOUMBIA",
+      "role": "Fondateur, Ferme Agro Amala",
+      "photo": "img/entrepreneurs/person-7.webp"
+    }
+  ]
+}

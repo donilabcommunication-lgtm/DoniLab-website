@@ -1,0 +1,38 @@
+{
+  "order": 14,
+  "featured": false,
+  "name": "Auto-emploi de la jeunesse rurale",
+  "slug": "auto-emploi-rural",
+  "cat": "Jeunes",
+  "meta": "OIM · FAO · UNESCO · Gouvernement du Mali (PBF) · 2023",
+  "text": "Le mentorat de la diaspora au service des jeunes entrepreneurs ruraux, vecteur de paix.",
+  "photo": "",
+  "logo": "",
+  "fig": "50",
+  "figLabel": "jeunes mentorés, dont 25 femmes",
+  "figs": [
+    {
+      "value": "50",
+      "label": "jeunes mentorés"
+    },
+    {
+      "value": "25",
+      "label": "femmes"
+    },
+    {
+      "value": "2",
+      "label": "zones : Kita et Yanfolila"
+    }
+  ],
+  "intro": [
+    "Soutien à l’auto-emploi de la jeunesse rurale, vecteur de paix et de cohésion sociale."
+  ],
+  "target": "Des jeunes entrepreneurs ruraux de Kita et Yanfolila.",
+  "impact": "50 jeunes entrepreneurs, dont 25 femmes, mentorés par des experts de la diaspora malienne.",
+  "facts": {
+    "partners": "OIM · FAO · UNESCO · Gouvernement du Mali (PBF)",
+    "zones": "Kita, Yanfolila",
+    "duration": "2023"
+  },
+  "gallery": []
+}

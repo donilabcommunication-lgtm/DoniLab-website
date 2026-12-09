@@ -48,3 +48,23 @@ Dans le HTML, `<i data-icon="globe"></i>` insère une icône animée (ajoutez `d
 ## Accessibilité
 
 Les animations s’arrêtent si le visiteur a activé « réduire les animations » dans son système. Le menu, le carrousel et les onglets se pilotent au clavier.
+
+## Gérer le contenu sans code (CMS)
+
+L’éditeur est à l’adresse `/admin` du site (ex. https://donilab.vercel.app/admin). Il modifie :
+programmes, événements, études, rapports, chiffres clés, témoignages, FAQ et équipe.
+Ces contenus sont dans `src/content/` (un fichier JSON par programme, événement ou étude).
+
+- Chaque enregistrement crée un commit sur `main`, puis Vercel republie le site en 1 à 2 minutes.
+- Les photos envoyées sont converties en WebP automatiquement.
+- Un événement passe tout seul de « À venir » à « Derniers événements » le lendemain de sa date de début.
+- Pour se connecter, il faut un compte GitHub ayant accès au dépôt (Settings → Collaborators).
+
+Configuration de la connexion GitHub (une seule fois) :
+1. GitHub → Settings → Developer settings → OAuth Apps → New OAuth App.
+   Homepage URL : `https://donilab.vercel.app` ; Authorization callback URL : `https://donilab.vercel.app/api/callback`.
+2. Copier le Client ID et générer un Client secret.
+3. Vercel → projet → Settings → Environment Variables : `GITHUB_CLIENT_ID` et `GITHUB_CLIENT_SECRET`, puis redéployer.
+4. En cas de changement de nom de domaine, mettre à jour la callback URL de l’application OAuth.
+
+Les fichiers de l’éditeur : `public/admin/config.yml` (champs), `api/auth.js` et `api/callback.js` (connexion).

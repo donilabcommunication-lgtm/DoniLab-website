@@ -1,0 +1,46 @@
+{
+  "home": [
+    {
+      "q": "Qu’est-ce que Donilab ?",
+      "a": "Donilab est la première structure d’accompagnement à l’entrepreneuriat innovant du Mali. Nous aidons les porteurs de projets et les jeunes entreprises à se lancer, se structurer et grandir, à travers des programmes d’incubation, d’accélération, de formation et un réseau de hubs."
+    },
+    {
+      "q": "Qui peut être accompagné par Donilab ?",
+      "a": "Les jeunes, les femmes, les porteurs de projets et les entrepreneurs déjà en activité, quel que soit leur secteur : agriculture, économie verte, numérique, transformation, services… Chaque programme a ses propres critères, précisés dans son appel à candidatures."
+    },
+    {
+      "q": "Comment candidater à un programme ?",
+      "a": "Nos appels à candidatures sont publiés sur la page Programmes et sur nos réseaux sociaux. Vous pouvez aussi nous laisser vos coordonnées via le bouton « Candidater » pour être prévenu(e) dès leur ouverture."
+    },
+    {
+      "q": "L’accompagnement est-il payant ?",
+      "a": "Cela dépend du programme. Les conditions de participation sont indiquées dans chaque appel à candidatures ; en cas de doute, écrivez-nous via la page Contact."
+    },
+    {
+      "q": "Où se trouvent vos hubs ?",
+      "a": "Notre siège est à Bamako (Sotuba ACI), avec des hubs à Ségou, Mopti et Sikasso, ainsi qu’à Cotonou, Abidjan et Paris. Vous pouvez y travailler, rencontrer d’autres entrepreneurs et participer à nos événements."
+    },
+    {
+      "q": "Comment devenir partenaire de Donilab ?",
+      "a": "Bailleurs, fondations, entreprises et institutions : contactez-nous en choisissant « Proposer un partenariat » dans le formulaire de contact, notre équipe programmes vous répondra."
+    }
+  ],
+  "contact": [
+    {
+      "q": "Comment candidater à un programme ?",
+      "a": "Nos appels à candidatures sont publiés sur la page Programmes et sur nos réseaux sociaux. Laissez-nous votre adresse via le formulaire pour être prévenu(e) dès leur ouverture."
+    },
+    {
+      "q": "Puis-je visiter un hub ?",
+      "a": "Oui : choisissez « Réserver un espace de coworking » dans le formulaire et nous vous proposerons un créneau dans le hub le plus proche."
+    },
+    {
+      "q": "Comment devenir partenaire de Donilab ?",
+      "a": "Bailleurs, fondations et entreprises : sélectionnez « Proposer un partenariat » et décrivez votre projet, notre équipe programmes vous recontacte."
+    },
+    {
+      "q": "Le DoniFab est-il ouvert à tous ?",
+      "a": "Le fablab accueille les porteurs de projets, seuls ou en équipe, pour prototyper, tester et fabriquer avec l’appui de notre équipe."
+    }
+  ]
+}
