@@ -27,7 +27,7 @@ export function render() {
     <figure class="t-item${i ? '' : ' is-on'}"${i ? ' aria-hidden="true"' : ''}>
       <blockquote>« ${esc(t.quote)} »</blockquote>
       <figcaption>
-        <span class="t-avatar"><img src="${t.photo}" alt="Portrait de ${esc(t.name)}" loading="lazy" decoding="async"></span>
+        <span class="t-avatar${t.photo ? '' : ' is-initials'}">${t.photo ? `<img src="${t.photo}" alt="Portrait de ${esc(t.name)}" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(t.name.split(/\s+/).filter((w) => w.length > 1).slice(0, 2).map((w) => w[0]).join(''))}</i>`}</span>
         <span><b>${esc(t.name)}</b><small>${esc(t.role)}</small>${storyOf(t) ? `<a class="t-link" href="${storyOf(t)}">Lire son histoire</a>` : ''}</span>
       </figcaption>
     </figure>`).join('');

@@ -14,7 +14,7 @@ function storyOf(e) {
   return {
     headline: e.headline || `${e.company} : faire grandir une entreprise de ${sector} à ${e.place.split(',')[0]}`,
     intro: e.intro || `${e.company} est l’une des entreprises accompagnées par Donilab. ${e.wins[0]} : retour sur un parcours d’entrepreneur(e) au Mali.`,
-    quote: e.quote || `Avant, je travaillais au jour le jour. Aujourd’hui, je sais où va mon entreprise et comment la faire grandir.`,
+    quote: e.quote || '',
     year: e.year || '2024',
     programme: e.programme || 'Orange Corners Mali',
     sections: e.story || [
@@ -63,7 +63,7 @@ export function render() {
 
   const body = s.sections.map((sec) => `
       <h2 id="${slugId(sec.title)}">${esc(sec.title)}</h2>
-      ${sec.paras.map((p) => p === '__QUOTE__' ? `<blockquote><p>« ${esc(s.quote)} »</p><cite>${esc(e.name)}, ${esc(e.company)}</cite></blockquote>` : `<p>${esc(p)}</p>`).join('')}`).join('');
+      ${sec.paras.map((p) => p === '__QUOTE__' ? (s.quote ? `<blockquote><p>« ${esc(s.quote)} »</p><cite>${esc(e.name)}, ${esc(e.company)}</cite></blockquote>` : '') : `<p>${esc(p)}</p>`).join('')}`).join('');
 
   document.querySelector('#story-body').innerHTML = `
     <div class="story-col">

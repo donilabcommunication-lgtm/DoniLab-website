@@ -216,7 +216,7 @@ collections:
               - { name: quote, label: Citation, widget: text }
               - { name: name, label: Nom, widget: string }
               - { name: role, label: Fonction et entreprise, widget: string }
-              - { name: photo, label: Photo (portrait détouré), widget: image }
+              - { name: photo, label: Photo (portrait), widget: image, required: false, hint: 'Vide = initiales sur fond bleu.' }
       - name: faq
         label: Questions fréquentes
         file: src/content/faq.json

@@ -1,22 +1,46 @@
 {
   "items": [
     {
-      "quote": "Avec Donilab, j’ai appris à planifier ma production. Aujourd’hui je vends plus, et mon entreprise est en route vers la formalisation.",
-      "name": "Mariétou KONE",
-      "role": "Fondatrice, Kone Agroécologique",
-      "photo": "img/entrepreneurs/person-1.webp"
+      "quote": "Donilab m’a permis de peaufiner mon Business Plan, de plus croire en mon idée de projet, d’être informée des opportunités du secteur et de renforcer la visibilité d’Agrowomen.",
+      "name": "Fily KEITA",
+      "role": "Fondatrice, AgroWomen · Rapport annuel 2019",
+      "photo": "img/temoignages/fily-keita.webp"
     },
     {
-      "quote": "Mon plan d’affaires est enfin structuré. L’accompagnement m’a ouvert un réseau de clients que je n’aurais jamais atteint seul.",
-      "name": "Aboubacar Sidiki DRAMÉ",
-      "role": "Fondateur, Agri Sam",
-      "photo": "img/entrepreneurs/person-3.webp"
+      "quote": "Un gros plus, surtout pour la gestion de l’entreprise et la préparation au financement.",
+      "name": "Safoura CISSÉ",
+      "role": "Fondatrice, Health Secret · Rapport annuel 2021",
+      "photo": "img/temoignages/safoura-cisse.webp"
     },
     {
-      "quote": "RCCM, compte bancaire, comptabilité tenue au jour le jour : Donilab m’a aidé à faire de ma ferme une vraie entreprise.",
-      "name": "Cheick Amad Amala DOUMBIA",
-      "role": "Fondateur, Ferme Agro Amala",
-      "photo": "img/entrepreneurs/person-7.webp"
+      "quote": "Grâce à l’accompagnement, j’ai pu mieux étudier les opportunités et avoir un cadre plus adéquat.",
+      "name": "Zena TRAORÉ",
+      "role": "Promotrice, Zena Multiservices · Rapport annuel 2021",
+      "photo": ""
+    },
+    {
+      "quote": "DoniLab nous a permis de structurer notre entreprise en vue d’augmenter nos chances de faire plus de chiffre.",
+      "name": "Aichatoun Amadou TOURÉ",
+      "role": "Promotrice, Codesign · Rapport annuel 2020",
+      "photo": ""
+    },
+    {
+      "quote": "DoniLab n’a ménagé aucun effort pour la réussite de mon projet.",
+      "name": "Antoine KYERE",
+      "role": "Promoteur, Green Farming · Rapport annuel 2020",
+      "photo": ""
+    },
+    {
+      "quote": "Donilab m’a permis d’acquérir des compétences professionnelles en administration et un suivi personnalisé à chaque étape du développement de mon projet.",
+      "name": "Oumar COULIBALY",
+      "role": "Fondateur, Diez Star · Rapport annuel 2019",
+      "photo": ""
+    },
+    {
+      "quote": "Grâce à l’accompagnement, j’ai pu mieux comprendre la gestion d’une entreprise.",
+      "name": "Seydou TRAORÉ",
+      "role": "Sougoule Aviculture · Rapport annuel 2021",
+      "photo": ""
     }
   ]
 }

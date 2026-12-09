@@ -96,13 +96,61 @@ export const CHANGES = [
 // photo : image d'illustration (Unsplash), à remplacer par une vraie photo de l'entrepreneur
 // Photos réelles (1 à 5) avec noms et entreprises provisoires, à remplacer par les vrais.
 export const ENTREPRENEURS = [
-  { photo: 'img/entrepreneurs/real/photo-1.webp', cutout: 'img/entrepreneurs/person-1.webp', company: 'Kone Agroécologique', name: 'Mariétou KONE', place: 'Zégoua, Sikasso', sector: 'Agriculture durable', wins: ['Formalisation de l’entreprise lancée', 'Ventes en hausse grâce à une production planifiée'], color: 'lime' },
-  { photo: 'img/entrepreneurs/real/photo-2.webp', cutout: 'img/entrepreneurs/person-7.webp', company: 'Ferme Agro Amala', name: 'Cheick Amad Amala DOUMBIA', place: 'Pelengana, Ségou', sector: 'Agriculture et élevage', wins: ['RCCM et compte bancaire obtenus', 'Gestion comptable tracée'], color: 'lime' },
-  { photo: 'img/entrepreneurs/real/photo-3.webp', cutout: 'img/entrepreneurs/person-3.webp', company: 'Agri Sam', name: 'Aboubacar Sidiki DRAMÉ', place: 'Sébougou, Ségou', sector: 'Embouche bovine', wins: ['Plan d’affaires structuré', 'Réseau commercial élargi'], color: 'navy' },
-  { photo: 'img/entrepreneurs/real/photo-4.webp', cutout: 'img/entrepreneurs/person-4.webp', company: 'Natu Agro', name: 'Kadidia BALLO dite Tindiè', place: 'Ségou', sector: 'Chips de pommes de terre', wins: ['Modèle d’affaires clarifié', 'Une page Facebook pro qui fait vendre'], color: 'lime' },
-  { photo: 'img/entrepreneurs/real/photo-5.webp', cutout: 'img/entrepreneurs/person-5.webp', company: 'An Ka', name: 'Rokia Siaka KANTÉ', place: 'Hamadaye, Sikasso', sector: 'Farine enrichie', wins: ['5 nouveaux points de vente', 'Lauréate « Her Progress Story » d’UBA'], color: 'blue' },
-  { photo: 'https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-2.webp', company: 'Fini Sô', name: 'Fatoumata Titai DIARRA', place: 'Korofina, Bamako', sector: 'Transformation du fonio', wins: ['Chiffre d’affaires en hausse, coûts maîtrisés', 'Plus de visibilité sur les réseaux sociaux'], color: 'blue' },
-  { photo: 'https://images.unsplash.com/photo-1563132337-f159f484226c?w=640&h=520&fit=crop&crop=faces&q=75', cutout: 'img/entrepreneurs/person-6.webp', company: 'Mira Délice', name: 'Mariam SANOGO', place: 'Macourani, Sikasso', sector: 'Agroalimentaire', wins: ['Entreprise formalisée', 'Présente dans 5 points de vente'], color: 'navy' },
+  {
+    photo: 'img/entrepreneurs/real/photo-4.webp', company: 'Karya Food', name: 'Ramatou DIAWARA', place: 'Bamako', sector: 'Restauration', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
+    wins: ['Chiffre d’affaires en hausse de 142 %', 'Gestion et marketing structurés', 'Un partenariat technologique avec Univers Tech et Communication'],
+    headline: 'Karya Food : +142 % de chiffre d’affaires avec le programme BAP2',
+    intro: 'Avec une hausse de 142 % de son chiffre d’affaires, Karya Food, dirigée par Ramatou Diawara, s’impose comme l’une des plus belles réussites du programme BAP2.',
+    story: [
+      { title: 'Une croissance hors norme', paras: ['Karya Food a vu son chiffre d’affaires augmenter de 142 % : l’une des plus belles progressions du Bamako Acceleration Program (BAP2).'] },
+      { title: 'L’accompagnement Donilab', paras: ['Grâce à l’accompagnement en gestion d’entreprise et en marketing, Ramatou Diawara a su structurer la croissance de Karya Food et saisir de nouvelles opportunités.'] },
+      { title: 'La force du réseau BAP2', paras: ['La collaboration de Karya Food avec Univers Tech et Communication, une autre entreprise du réseau, pour le développement d’un logiciel et de composants électroniques illustre l’impact du réseau BAP2.', 'Une belle dynamique qui ne fait que commencer.'] },
+    ],
+  },
+  {
+    photo: 'img/entrepreneurs/real/photo-5.webp', company: 'Widoo Design', name: 'Massira TOURÉ', place: 'Bamako', sector: 'Design', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
+    wins: ['Chiffre d’affaires en hausse de 38 %', 'Une activité structurée en gestion et marketing', 'Un recrutement en cours pour renforcer l’équipe'],
+    headline: 'Widoo Design : +38 % de chiffre d’affaires et une équipe qui s’agrandit',
+    intro: 'Grâce au programme BAP2, Massira Touré et son entreprise Widoo Design ont franchi un cap avec une progression de 38 % du chiffre d’affaires.',
+    story: [
+      { title: 'Un cap franchi', paras: ['Accompagnée dans le cadre du Bamako Acceleration Program (BAP2), Widoo Design a enregistré une belle progression de 38 % de son chiffre d’affaires.'] },
+      { title: 'L’accompagnement Donilab', paras: ['L’accompagnement en gestion et en marketing a permis à Massira Touré de structurer l’activité de Widoo Design et d’ouvrir de nouvelles perspectives.'] },
+      { title: 'Et maintenant', paras: ['Avec un recrutement en cours pour renforcer l’équipe, l’entreprise est sur la bonne voie pour aller encore plus loin.'] },
+    ],
+  },
+  {
+    photo: 'img/entrepreneurs/real/photo-6.webp', company: 'Touma Tomate', name: 'Fatoumata KEITA', place: 'Mali', sector: 'Agroalimentaire', programme: 'Orange Corners Mali', year: '2025',
+    wins: ['Un local deux fois plus grand', '4 nouveaux partenariats stratégiques', 'Une vingtaine de nouveaux clients'],
+    headline: 'Touma Tomate : l’audace et la résilience dans l’agroalimentaire malien',
+    intro: 'Touma Tomate, portée par Fatoumata Keita, incarne l’audace et la résilience entrepreneuriale. Avec Orange Corners Mali, l’entreprise a changé de dimension.',
+    story: [
+      { title: 'Une entreprise qui grandit', paras: ['Grâce au programme Orange Corners Mali, Touma Tomate a doublé la taille de son local et renforcé son équipe.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Fatoumata Keita a bénéficié d’un accompagnement en gestion financière signé Orange Corners, mis en œuvre par Donilab.'] },
+      { title: 'Ce qui a changé', paras: ['L’entreprise a établi 4 nouveaux partenariats stratégiques et séduit une vingtaine de nouveaux clients.', 'Touma Tomate trace aujourd’hui sa route dans l’agroalimentaire malien.'] },
+    ],
+  },
+  {
+    photo: 'img/entrepreneurs/real/photo-3.webp', company: 'Cajoucy', name: 'Kassim SIDIBÉ', place: 'Mali', sector: 'Jus de fruits locaux', programme: 'Orange Corners Mali', year: '2025',
+    wins: ['Chiffre d’affaires en hausse de 10 %', 'Une gestion financière renforcée', 'Des coûts de production optimisés'],
+    headline: 'Cajoucy : des jus 100 % maliens et 10 % de chiffre d’affaires en plus',
+    intro: 'Grâce à Orange Corners Mali, Cajoucy a franchi un cap. L’entreprise de Kassim Sidibé, qui met en carton le jus de pomme de cajou, a gagné 10 % de chiffre d’affaires.',
+    story: [
+      { title: 'Le jus de cajou en carton', paras: ['Cajoucy fabrique des nectars à partir de fruits locaux, dont le jus de pomme de cajou, conditionnés en briques d’un litre.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Pendant le programme Orange Corners Mali, l’entreprise a renforcé sa gestion financière, optimisé ses coûts de production et développé des stratégies commerciales.'] },
+      { title: 'Ce qui a changé', paras: ['Résultat : une hausse de 10 % du chiffre d’affaires. Un bel exemple d’impact concret pour l’entrepreneuriat local.'] },
+    ],
+  },
+  {
+    photo: 'img/entrepreneurs/real/photo-2.webp', company: 'LEAF SARL', name: 'Ibrahim Hamidou TRAORÉ', place: 'Mali', sector: 'Agroalimentaire', programme: 'BAP2, Bamako Acceleration Program', year: '2023',
+    wins: ['Un réseau de mentors et d’experts', 'De nouvelles stratégies commerciales et marketing', 'Une croissance mieux structurée'],
+    headline: 'LEAF SARL : un réseau de mentors pour structurer sa croissance',
+    intro: 'Grâce au programme BAP2, Ibrahim Hamidou Traoré et son entreprise LEAF SARL ont pu se connecter à un réseau de mentors et d’experts.',
+    story: [
+      { title: 'Un réseau qui ouvre des portes', paras: ['Le Bamako Acceleration Program (BAP2) a donné à LEAF SARL l’opportunité de se connecter à un réseau de mentors et d’experts.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Cet accompagnement a permis à l’entreprise d’explorer de nouvelles stratégies commerciales et marketing pour mieux structurer sa croissance.'] },
+      { title: 'Et maintenant', paras: ['Avec ces nouvelles perspectives, l’avenir s’annonce prometteur pour LEAF SARL.'] },
+    ],
+  },
 ];
 
 export const STORY = {
