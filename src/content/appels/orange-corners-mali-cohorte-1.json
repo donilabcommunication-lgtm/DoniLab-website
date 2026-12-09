@@ -7,7 +7,18 @@
   "audience": "Entrepreneurs de 18 à 35 ans, entreprise d’au moins 2 ans, en phase d’accélération",
   "zones": "Bamako, Ségou, Sikasso",
   "duration": "6 mois, d’avril à septembre 2024",
-  "perks": ["Formation", "Coworking", "Référent personnel", "Mentorat"],
+  "perks": [
+    "Formation",
+    "Coworking",
+    "Référent personnel",
+    "Mentorat"
+  ],
   "url": "",
-  "source": "https://www.orangecorners.com/country/mali/"
+  "source": "https://www.orangecorners.com/country/mali/",
+  "partners": [
+    {
+      "name": "Pays-Bas (RVO)",
+      "logo": "img/confiance/pays-bas.webp"
+    }
+  ]
 }

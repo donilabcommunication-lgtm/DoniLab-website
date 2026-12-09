@@ -7,7 +7,17 @@
   "audience": "Jeunes entrepreneurs maliens en phase d’incubation ou de croissance",
   "zones": "Bamako, Ségou, Sikasso",
   "duration": "6 mois",
-  "perks": ["Formation et coaching", "Mentorat", "Réseau d’investisseurs"],
+  "perks": [
+    "Formation et coaching",
+    "Mentorat",
+    "Réseau d’investisseurs"
+  ],
   "url": "",
-  "source": "https://www.developmentaid.org/grants/view/1576162/call-for-applications-orange-corners-mali-programme-cohort-4"
+  "source": "https://www.developmentaid.org/grants/view/1576162/call-for-applications-orange-corners-mali-programme-cohort-4",
+  "partners": [
+    {
+      "name": "Pays-Bas (RVO)",
+      "logo": "img/confiance/pays-bas.webp"
+    }
+  ]
 }

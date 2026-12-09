@@ -7,7 +7,21 @@
   "audience": "Associations, GIE et groupements dirigés par des femmes, au moins 2 ans d’existence",
   "zones": "Bamako, Koulikoro, Ségou, Sikasso, Kayes",
   "duration": "18 mois minimum",
-  "perks": ["Accompagnement personnalisé", "Renforcement des capacités", "Participation gratuite"],
+  "perks": [
+    "Accompagnement personnalisé",
+    "Renforcement des capacités",
+    "Participation gratuite"
+  ],
   "url": "",
-  "source": "https://www.malipages.com/appel-offre/selection-de-180-organisations-feminines/"
+  "source": "https://www.malipages.com/appel-offre/selection-de-180-organisations-feminines/",
+  "partners": [
+    {
+      "name": "Union européenne",
+      "logo": "img/confiance/union-europeenne.webp"
+    },
+    {
+      "name": "SNV",
+      "logo": "img/confiance/snv.webp"
+    }
+  ]
 }

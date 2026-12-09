@@ -32,7 +32,8 @@ function row(c) {
         ? '<span class="call-tag is-done">Terminé</span>'
         : `<span class="call-count" role="timer" aria-label="Temps restant"><span><b data-u="d">00</b>j</span><span><b data-u="h">00</b>h</span><span><b data-u="m">00</b>m</span><span><b data-u="s">00</b>s</span></span>`}
     </div>
-    ${done ? '' : '<div class="call-track" aria-hidden="true"><i></i></div>'}`;
+    ${done ? '' : '<div class="call-track" aria-hidden="true"><i></i></div>'}
+    ${(c.partners || []).length ? `<div class="call-partners"><small>Avec</small>${c.partners.filter((x) => x.logo).map((x) => `<span class="call-partner"><img src="${esc(x.logo)}" alt="" loading="lazy">${esc(x.name || '')}</span>`).join('')}</div>` : ''}`;
 }
 
 function callCard(c) {

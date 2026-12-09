@@ -298,6 +298,10 @@
 .call-tag { flex: none; padding: 5px 11px; border-radius: 14px; border: 1.5px solid currentColor; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
 .call-track { height: 4px; margin: 10px 0 0 58px; border-radius: 2px; background: var(--mist); overflow: hidden; }
 .call-track i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--lime); transition: width 1s linear; }
+.call-partners { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0 58px; }
+.call-partners small { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); }
+.call-partner { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--slate); }
+.call-partner img { height: 22px; width: auto; max-width: 60px; object-fit: contain; border-radius: 3px; }
 .call.is-closed .call-name b { color: var(--slate); }
 
 .call-pop { position: absolute; z-index: 30; top: -8px; left: -10px; right: -10px; padding: 20px 26px 22px; border-radius: 22px; background: #fff; box-shadow: 0 24px 60px rgba(15, 30, 51, .18), 0 0 0 1px rgba(15, 30, 51, .04);
@@ -328,7 +332,7 @@
   .call-name b { white-space: normal; font-size: 16px; }
   .call-tag { margin-left: 52px; }
   .call-count { margin-left: 52px; }
-  .call-track { margin-left: 0; }
+  .call-track, .call-partners { margin-left: 0; }
   .call-facts div { grid-template-columns: 1fr; gap: 0; }
   .call-pop { left: -6px; right: -6px; padding: 16px 18px 18px; }
 }

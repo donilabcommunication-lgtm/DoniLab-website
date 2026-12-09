@@ -151,6 +151,16 @@ collections:
       - { name: programme, label: Programme, widget: relation, collection: programmes, search_fields: [name], value_field: slug, display_fields: [name], required: false, hint: 'Ajoute le logo et le lien « Voir le programme ».' }
       - { name: opens, label: Date d’ouverture, widget: datetime, time_format: false, format: YYYY-MM-DD }
       - { name: deadline, label: Date et heure limites, widget: datetime, format: 'YYYY-MM-DDTHH:mm', picker_utc: true, hint: 'Heure de Bamako. Le compte à rebours s’arrête à cette heure.' }
+      - name: partners
+        label: Partenaires et bailleurs (logos)
+        widget: list
+        required: false
+        summary: '{{name}}'
+        media_folder: /public/img/confiance
+        public_folder: img/confiance
+        fields:
+          - { name: name, label: Nom, widget: string }
+          - { name: logo, label: Logo, widget: image, hint: 'Logos déjà en ligne dans img/confiance (Pays-Bas, UE, SNV, PNUD, GIZ…).' }
       - { name: url, label: Lien du formulaire Google, widget: string, required: false, hint: 'Lien du bouton « Candidater ». Vide = « Formulaire bientôt en ligne ».' }
       - { name: summary, label: Résumé (une ou deux phrases), widget: text, required: false }
       - { name: audience, label: Pour qui, widget: string, required: false }

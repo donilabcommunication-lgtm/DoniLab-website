@@ -7,7 +7,18 @@
   "audience": "Jeunes de 18 à 35 ans, porteurs d’une entreprise en incubation ou en croissance",
   "zones": "Bamako, Ségou, Sikasso",
   "duration": "6 mois, présence obligatoire",
-  "perks": ["Formation et coaching", "Mentorat avec un expert", "Préparation à l’investissement", "Coworking DoniLab"],
+  "perks": [
+    "Formation et coaching",
+    "Mentorat avec un expert",
+    "Préparation à l’investissement",
+    "Coworking DoniLab"
+  ],
   "url": "",
-  "source": ""
+  "source": "",
+  "partners": [
+    {
+      "name": "Pays-Bas (RVO)",
+      "logo": "img/confiance/pays-bas.webp"
+    }
+  ]
 }
