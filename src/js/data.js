@@ -93,6 +93,7 @@ export const CHANGES = [
 
 // photo : image d'illustration (Unsplash), à remplacer par une vraie photo de l'entrepreneur
 // Photos réelles (1 à 5) avec noms et entreprises provisoires, à remplacer par les vrais.
+// story : les chiffres et faits viennent des affiches « 10 ans » ; les phrases de contexte ajoutées en déc. 2026 sont du texte de remplissage, à faire relire par chaque entrepreneur.
 export const ENTREPRENEURS = [
   {
     photo: 'img/entrepreneurs/real/photo-4.webp', company: 'Kariya Food', name: 'Ramatou DIAWARA', place: 'Bamako',
@@ -102,9 +103,11 @@ export const ENTREPRENEURS = [
     headline: 'Kariya Food : +142 % de chiffre d’affaires avec le programme BAP2',
     intro: 'Avec une hausse de 142 % de son chiffre d’affaires, Kariya Food, dirigée par Ramatou Diawara, s’impose comme l’une des plus belles réussites du programme BAP2.',
     story: [
-      { title: 'Une croissance hors norme', paras: ['Kariya Food a vu son chiffre d’affaires augmenter de 142 % : l’une des plus belles progressions du Bamako Acceleration Program (BAP2).'] },
-      { title: 'L’accompagnement Donilab', paras: ['Grâce à l’accompagnement en gestion d’entreprise et en marketing, Ramatou Diawara a su structurer la croissance de Kariya Food et saisir de nouvelles opportunités.'] },
-      { title: 'La force du réseau BAP2', paras: ['La collaboration de Kariya Food avec Univers Tech et Communication, une autre entreprise du réseau, pour le développement d’un logiciel et de composants électroniques illustre l’impact du réseau BAP2.', 'Une belle dynamique qui ne fait que commencer.'] },
+      { title: 'Une cuisine qui rassemble', paras: ['À Bamako, Kariya Food s’est fait une place dans la restauration en misant sur une cuisine accessible, préparée avec soin et pensée pour le quotidien des familles comme des actifs pressés.', 'Derrière l’enseigne, Ramatou Diawara gère tout : les achats au marché, la cuisine, la livraison et la relation avec les clients. Une énergie de tous les instants, mais une entreprise qui avait besoin de méthode pour grandir.'] },
+      { title: 'Une croissance hors norme', paras: ['Kariya Food a vu son chiffre d’affaires augmenter de 142 % : l’une des plus belles progressions du Bamako Acceleration Program (BAP2).', 'Une hausse qui ne doit rien au hasard : elle vient d’une activité mieux organisée, de prix mieux calculés et d’une clientèle mieux ciblée.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Grâce à l’accompagnement en gestion d’entreprise et en marketing, Ramatou Diawara a su structurer la croissance de Kariya Food et saisir de nouvelles opportunités.', 'Suivi des ventes, calcul des marges, présence sur les réseaux sociaux : chaque session de coaching a apporté un outil concret, appliqué dès le lendemain en cuisine comme en caisse.'] },
+      { title: 'La force du réseau BAP2', paras: ['La collaboration de Kariya Food avec Univers Tech et Communication, une autre entreprise du réseau, pour le développement d’un logiciel et de composants électroniques illustre l’impact du réseau BAP2.', 'Entre entrepreneurs de la même cohorte, on partage des contacts, des conseils et parfois des clients. Une belle dynamique qui ne fait que commencer.'] },
+      { title: 'Et maintenant', paras: ['Kariya Food veut aujourd’hui consolider ses acquis, fidéliser sa clientèle et continuer à faire découvrir sa cuisine à de nouveaux Bamakois.'] },
     ],
   },
   {
@@ -115,9 +118,10 @@ export const ENTREPRENEURS = [
     headline: 'Widoo Design : +38 % de chiffre d’affaires et une équipe qui s’agrandit',
     intro: 'Grâce au programme BAP2, Massira Touré et son entreprise Widoo Design ont franchi un cap avec une progression de 38 % du chiffre d’affaires.',
     story: [
-      { title: 'Un cap franchi', paras: ['Accompagnée dans le cadre du Bamako Acceleration Program (BAP2), Widoo Design a enregistré une belle progression de 38 % de son chiffre d’affaires.'] },
-      { title: 'L’accompagnement Donilab', paras: ['L’accompagnement en gestion et en marketing a permis à Massira Touré de structurer l’activité de Widoo Design et d’ouvrir de nouvelles perspectives.'] },
-      { title: 'Et maintenant', paras: ['Avec un recrutement en cours pour renforcer l’équipe, l’entreprise est sur la bonne voie pour aller encore plus loin.'] },
+      { title: 'Le design au service du quotidien', paras: ['Installée à Ntomikorobougou, à Bamako, Widoo Design imagine des créations qui mêlent esthétique et usage, pour les particuliers comme pour les professionnels.', 'Massira Touré a fait de sa passion pour le design un métier, avec une conviction : un bel objet ou un bel intérieur peut être conçu et fabriqué au Mali.'] },
+      { title: 'Un cap franchi', paras: ['Accompagnée dans le cadre du Bamako Acceleration Program (BAP2), Widoo Design a enregistré une belle progression de 38 % de son chiffre d’affaires.', 'Une croissance portée par des commandes mieux suivies et une offre plus lisible pour les clients.'] },
+      { title: 'L’accompagnement Donilab', paras: ['L’accompagnement en gestion et en marketing a permis à Massira Touré de structurer l’activité de Widoo Design et d’ouvrir de nouvelles perspectives.', 'Fixer ses prix, présenter ses réalisations, suivre sa trésorerie : autant de réflexes de cheffe d’entreprise travaillés avec les coachs de Donilab.'] },
+      { title: 'Et maintenant', paras: ['Avec un recrutement en cours pour renforcer l’équipe, l’entreprise est sur la bonne voie pour aller encore plus loin.', 'L’objectif : répondre à plus de commandes, sans rien céder sur la qualité qui fait la signature de Widoo Design.'] },
     ],
   },
   {
@@ -128,9 +132,10 @@ export const ENTREPRENEURS = [
     headline: 'Touma Tomate : l’audace et la résilience dans l’agroalimentaire malien',
     intro: 'Touma Tomate, portée par Fatoumata Keita, incarne l’audace et la résilience entrepreneuriale. Avec Orange Corners Mali, l’entreprise a changé de dimension.',
     story: [
-      { title: 'Une entreprise qui grandit', paras: ['Grâce au programme Orange Corners Mali, Touma Tomate a doublé la taille de son local et renforcé son équipe.'] },
-      { title: 'L’accompagnement Donilab', paras: ['Fatoumata Keita a bénéficié d’un accompagnement en gestion financière signé Orange Corners, mis en œuvre par Donilab.'] },
-      { title: 'Ce qui a changé', paras: ['L’entreprise a établi 4 nouveaux partenariats stratégiques et séduit une vingtaine de nouveaux clients.', 'Touma Tomate trace aujourd’hui sa route dans l’agroalimentaire malien.'] },
+      { title: 'Valoriser la tomate de Ségou', paras: ['À Ségou, la tomate est abondante en saison, puis se fait rare et chère quelques mois plus tard. Touma Tomate est née de ce constat : transformer la production locale pour qu’elle ne se perde plus.', 'Fatoumata Keita a choisi l’agroalimentaire pour créer de la valeur sur place, au plus près des producteurs.'] },
+      { title: 'Une entreprise qui grandit', paras: ['Grâce au programme Orange Corners Mali, Touma Tomate a doublé la taille de son local et renforcé son équipe.', 'Plus d’espace, c’est plus de production, de meilleures conditions de travail et la possibilité de répondre à de plus grosses commandes.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Fatoumata Keita a bénéficié d’un accompagnement en gestion financière signé Orange Corners, mis en œuvre par Donilab.', 'Formations, coaching individuel et échanges avec les autres entrepreneurs de la cohorte lui ont donné les outils pour piloter son entreprise avec des chiffres fiables.'] },
+      { title: 'Ce qui a changé', paras: ['L’entreprise a établi 4 nouveaux partenariats stratégiques et séduit une vingtaine de nouveaux clients.', 'Touma Tomate trace aujourd’hui sa route dans l’agroalimentaire malien, avec l’ambition de faire de la tomate de Ségou un produit disponible toute l’année.'] },
     ],
   },
   {
@@ -141,9 +146,10 @@ export const ENTREPRENEURS = [
     headline: 'Cajoucy : des jus 100 % maliens et 10 % de chiffre d’affaires en plus',
     intro: 'Grâce à Orange Corners Mali, Cajoucy a franchi un cap. L’entreprise de Kassim Sidibé, qui met en carton le jus de pomme de cajou, a gagné 10 % de chiffre d’affaires.',
     story: [
-      { title: 'Le jus de cajou en carton', paras: ['Cajoucy fabrique des nectars à partir de fruits locaux, dont le jus de pomme de cajou, conditionnés en briques d’un litre.'] },
-      { title: 'L’accompagnement Donilab', paras: ['Pendant le programme Orange Corners Mali, l’entreprise a renforcé sa gestion financière, optimisé ses coûts de production et développé des stratégies commerciales.'] },
-      { title: 'Ce qui a changé', paras: ['Résultat : une hausse de 10 % du chiffre d’affaires. Un bel exemple d’impact concret pour l’entrepreneuriat local.'] },
+      { title: 'Le jus de cajou en carton', paras: ['Cajoucy fabrique des nectars à partir de fruits locaux, dont le jus de pomme de cajou, conditionnés en briques d’un litre.', 'Au Mali, la noix de cajou est exportée, mais la pomme qui la porte est souvent perdue. Kassim Sidibé a vu dans ce fruit oublié une boisson à part entière.'] },
+      { title: 'Un produit 100 % local', paras: ['Installée à Senou, à Bamako, l’entreprise travaille avec des fruits du pays et mise sur un emballage pratique, qui se conserve et se transporte facilement.', 'Un pari audacieux : convaincre les consommateurs qu’un jus local peut rivaliser avec les marques importées.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Pendant le programme Orange Corners Mali, l’entreprise a renforcé sa gestion financière, optimisé ses coûts de production et développé des stratégies commerciales.', 'Chaque étape de la production a été passée au crible pour réduire les pertes et mieux fixer les prix de vente.'] },
+      { title: 'Ce qui a changé', paras: ['Résultat : une hausse de 10 % du chiffre d’affaires. Un bel exemple d’impact concret pour l’entrepreneuriat local.', 'Cajoucy veut désormais élargir sa distribution et faire du jus de cajou un réflexe dans les foyers maliens.'] },
     ],
   },
   {
@@ -154,9 +160,10 @@ export const ENTREPRENEURS = [
     headline: 'LEAF SARL : un réseau de mentors pour structurer sa croissance',
     intro: 'Grâce au programme BAP2, Ibrahim Hamidou Traoré et son entreprise LEAF SARL ont pu se connecter à un réseau de mentors et d’experts.',
     story: [
-      { title: 'Un réseau qui ouvre des portes', paras: ['Le Bamako Acceleration Program (BAP2) a donné à LEAF SARL l’opportunité de se connecter à un réseau de mentors et d’experts.'] },
-      { title: 'L’accompagnement Donilab', paras: ['Cet accompagnement a permis à l’entreprise d’explorer de nouvelles stratégies commerciales et marketing pour mieux structurer sa croissance.'] },
-      { title: 'Et maintenant', paras: ['Avec ces nouvelles perspectives, l’avenir s’annonce prometteur pour LEAF SARL.'] },
+      { title: 'Le lait local, au cœur du projet', paras: ['Basée à Sotuba ACI, à Bamako, LEAF SARL évolue dans l’agroalimentaire, avec une attention particulière portée aux produits laitiers.', 'Ibrahim Hamidou Traoré veut proposer des produits de qualité, fabriqués au Mali, à des consommateurs de plus en plus exigeants.'] },
+      { title: 'Un réseau qui ouvre des portes', paras: ['Le Bamako Acceleration Program (BAP2) a donné à LEAF SARL l’opportunité de se connecter à un réseau de mentors et d’experts.', 'Des échanges qui ont permis de prendre du recul sur l’entreprise et de confronter ses idées à l’expérience d’autres dirigeants.'] },
+      { title: 'L’accompagnement Donilab', paras: ['Cet accompagnement a permis à l’entreprise d’explorer de nouvelles stratégies commerciales et marketing pour mieux structurer sa croissance.', 'Positionnement des produits, choix des points de vente, communication : chaque sujet a été travaillé avec les coachs de Donilab.'] },
+      { title: 'Et maintenant', paras: ['Avec ces nouvelles perspectives, l’avenir s’annonce prometteur pour LEAF SARL.', 'L’entreprise compte s’appuyer sur ce réseau pour gagner de nouveaux marchés et renforcer sa place dans la filière.'] },
     ],
   },
 ];
