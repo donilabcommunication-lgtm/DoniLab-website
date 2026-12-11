@@ -18,12 +18,16 @@
   "source": "Affiches Affinity « Mali Coton - PNUD » ; formulaire Google fermé au 11 déc. 2026 (dates exactes inconnues)",
   "partners": [
     {
-      "name": "PNUD",
-      "logo": "img/confiance/pnud.webp"
+      "name": "République du Mali",
+      "logo": "img/confiance/mali-armoiries.webp"
     },
     {
       "name": "Japon",
       "logo": "img/confiance/japon.webp"
+    },
+    {
+      "name": "PNUD",
+      "logo": "img/confiance/pnud.webp"
     }
   ]
 }
