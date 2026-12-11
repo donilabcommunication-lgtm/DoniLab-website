@@ -227,4 +227,4 @@ export const callTime = (s) => {
 };
 export const CALLS = fromFolder(import.meta.glob('../content/appels/*.json', { eager: true }))
   .map((c) => ({ ...c, opensAt: Date.parse(String(c.opens || '').slice(0, 10) + 'T00:00:00Z'), endsAt: callTime(c.deadline) }))
-  .sort((a, b) => b.endsAt - a.endsAt);
+  .sort((a, b) => (isNaN(b.endsAt) ? Infinity : b.endsAt) - (isNaN(a.endsAt) ? Infinity : a.endsAt) || 0); // sans date limite = en tête des terminés

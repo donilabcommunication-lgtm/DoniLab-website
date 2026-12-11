@@ -19,7 +19,7 @@ function row(c) {
   return `
     <div class="call-row">
       <span class="call-logo">${p?.logo ? `<img src="${esc(p.logo)}" alt="" loading="lazy">` : `<i>${esc((p?.name || c.title).split(/[\s,:]+/)[0].slice(0, 6))}</i>`}</span>
-      <span class="call-name"><b>${esc(c.title)}</b><small>${done ? 'Clôturé le ' + fmtDate(c.endsAt) : 'Date limite : ' + fmtDate(c.endsAt, true)}</small></span>
+      <span class="call-name"><b>${esc(c.title)}</b><small>${done ? (isNaN(c.endsAt) ? 'Clôturé' : 'Clôturé le ' + fmtDate(c.endsAt)) : 'Date limite : ' + fmtDate(c.endsAt, true)}</small></span>
       ${done
         ? '<span class="call-tag is-done">Terminé</span>'
         : `<span class="call-count" role="timer" aria-label="Temps restant"><span><b data-u="d">00</b>j</span><span><b data-u="h">00</b>h</span><span><b data-u="m">00</b>m</span><span><b data-u="s">00</b>s</span></span>`}

@@ -150,8 +150,8 @@ collections:
     fields:
       - { name: title, label: Titre de l’appel, widget: string, hint: 'Ex. Orange Corners Mali, cohorte 6' }
       - { name: programme, label: Programme, widget: relation, collection: programmes, search_fields: [name], value_field: slug, display_fields: [name], required: false, hint: 'Ajoute le logo et le lien « Voir le programme ».' }
-      - { name: opens, label: Date d’ouverture, widget: datetime, time_format: false, format: YYYY-MM-DD }
-      - { name: deadline, label: Date et heure limites, widget: datetime, format: 'YYYY-MM-DDTHH:mm', picker_utc: true, hint: 'Heure de Bamako. Le compte à rebours s’arrête à cette heure.' }
+      - { name: opens, label: Date d’ouverture, widget: datetime, time_format: false, format: YYYY-MM-DD, required: false }
+      - { name: deadline, label: Date et heure limites, widget: datetime, format: 'YYYY-MM-DDTHH:mm', picker_utc: true, required: false, hint: 'Heure de Bamako. Le compte à rebours s’arrête à cette heure. Vide = appel affiché « Terminé » sans date.' }
       - name: partners
         label: Partenaires et bailleurs (logos)
         widget: list
