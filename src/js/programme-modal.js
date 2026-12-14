@@ -57,7 +57,7 @@ function template(p, i) {
       <div class="pm-hero-top">
         <span class="pm-tag">${esc(p.cat)}</span>
       </div>
-      ${p.logo ? `<span class="pm-logo"><img src="${p.logo}" alt="${esc(p.name)}"></span>` : ''}
+      ${p.logo ? `<span class="pm-logo"><img src="${p.logo}" alt="Logo ${esc(p.name)}" loading="lazy" decoding="async"></span>` : ''}
     </div>
 
     <div class="pm-body">

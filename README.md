@@ -68,3 +68,16 @@ Configuration de la connexion GitHub (une seule fois) :
 4. En cas de changement de nom de domaine, mettre à jour la callback URL de l’application OAuth.
 
 Les fichiers de l’éditeur : `public/admin/config.yml` (champs), `api/auth.js` et `api/callback.js` (connexion).
+
+## Référencement (SEO)
+
+À chaque modification du site, on soigne aussi son référencement.
+
+- Chaque page a son `<title>`, sa meta description, son adresse canonique et ses balises d’aperçu (Open Graph, X/Twitter) dans son `<head>`.
+- Images d’aperçu (1200 × 630) : `public/og/<page>.jpg` ; image par défaut : `public/og-image.jpg`.
+- `build/seo.js` s’exécute à chaque build et, à partir de `src/js/data.js` et `src/content/` :
+  - crée une page par histoire d’entrepreneur, `histoire-<slug>.html`, avec son propre `<head>` (l’ancienne adresse `histoire.html?e=<slug>` est redirigée par `vercel.json`) ;
+  - ajoute les données structurées JSON-LD (fil d’Ariane, organisation, hubs, événements, programmes, publications, FAQ, articles) ;
+  - écrit `sitemap.xml` (toutes les pages, date de dernière modification tirée de git). Rien à faire à la main : un programme, un événement ou une histoire ajouté y apparaît tout seul.
+- L’image d’aperçu d’une histoire : `public/og/histoire-<nom de la photo>.jpg` si elle existe, sinon la photo de l’entrepreneur.
+- Nom de domaine : `https://donilab.vercel.app` est écrit dans les `<head>`, `public/robots.txt`, `src/js/data.js` (`SITE_URL`) et la donnée structurée de `index.html`. À remplacer partout le jour du passage à un nom de domaine.

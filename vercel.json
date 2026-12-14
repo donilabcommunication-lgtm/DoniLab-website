@@ -9,6 +9,30 @@
       "source": "/expertise",
       "destination": "/a-propos.html#expertise",
       "permanent": true
+    },
+    {
+      "source": "/histoire.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "e",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/histoire-:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/histoire",
+      "has": [
+        {
+          "type": "query",
+          "key": "e",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/histoire-:slug.html",
+      "permanent": true
     }
   ],
   "headers": [

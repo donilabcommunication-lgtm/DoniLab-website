@@ -6,7 +6,7 @@ import { lenis } from '../motion.js';
 const $ = (s) => document.querySelector(s);
 
 export function render() {
-  $('#expertise-media').innerHTML = EXPERTISES.map((x, i) => `<img src="img/${x.photo}.jpg" alt="${esc(x.title)} chez Donilab"${i ? '' : ' class="is-on"'}>`).join('');
+  $('#expertise-media').innerHTML = EXPERTISES.map((x, i) => `<img src="img/${x.photo}.jpg" alt="${esc(x.title)} chez Donilab" loading="lazy" decoding="async"${i ? '' : ' class="is-on"'}>`).join('');
   $('#expertise-index').innerHTML = EXPERTISES.map((x, i) => `<li><button type="button" data-i="${i}"${i ? '' : ' class="is-on"'}>${esc(x.title)}</button></li>`).join('');
   $('#expertise-steps').innerHTML = EXPERTISES.map((x, i) => `
     <article class="exp-step" id="${x.id}" data-i="${i}">

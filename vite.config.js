@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { resolve, basename } from 'node:path';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { icon, ARROW } from './src/js/icons.js';
+import { seo } from './build/seo.js';
 
 // Les 8 pages du site, dans l'ordre du menu
 const PAGES = ['index', 'a-propos', 'programmes', 'pour-les-entrepreneurs', 'histoire', 'hubs', 'rapport', 'evenements', 'contact', 'confidentialite', 'conditions', '404'];
@@ -45,7 +46,7 @@ function absolute404() {
 
 export default defineConfig({
   base: './', // chemins relatifs : le site marche à la racine comme dans un sous-dossier (GitHub Pages)
-  plugins: [partials(), absolute404()],
+  plugins: [partials(), absolute404(), seo()],
   build: {
     rollupOptions: {
       input: Object.fromEntries(PAGES.map((p) => [p, resolve(import.meta.dirname, `${p}.html`)])),

@@ -1,7 +1,7 @@
 // Histoire d'un entrepreneur (modèle « founder story ») : histoire.html?e=slug.
 // Le texte est composé à partir de ENTREPRENEURS (data.js). Champs facultatifs par entrepreneur :
 // headline, intro, quote, year, programme, story (tableau de { title, paras }) pour remplacer le texte généré.
-import { ENTREPRENEURS } from '../data.js';
+import { ENTREPRENEURS, SITE_URL, storyDescription } from '../data.js';
 import { esc, arrow } from '../render.js';
 import { entSlug, ventures, initVentures } from '../ventures.js';
 
@@ -60,20 +60,26 @@ function contactOf(e) {
 const slugId = (t) => entSlug({ company: t });
 
 export function render() {
-  const slug = new URLSearchParams(location.search).get('e');
+  // histoire-<slug>.html (page générée au build, slug dans data-story) ou ancienne adresse histoire.html?e=<slug>
+  const slug = document.body.dataset.story || new URLSearchParams(location.search).get('e');
   const i = Math.max(0, ENTREPRENEURS.findIndex((x) => entSlug(x) === slug));
   const e = ENTREPRENEURS[i];
   const s = storyOf(e);
   document.title = `${e.company} · Histoires d’entrepreneurs · Donilab`;
   // Référencement : chaque histoire a sa propre adresse, description et aperçu
-  const url = `https://donilab.vercel.app/histoire.html?e=${entSlug(e)}`;
-  const desc = `${e.company}${e.sector ? ` (${e.sector})` : ''} : l’histoire d’une entreprise accompagnée par Donilab au Mali. ${s.headline || ''}`.replace(/^(.{0,155})\s.*$/s, '$1…');
-  const meta = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
-  meta('link[rel="canonical"]', 'href', url);
-  meta('meta[property="og:url"]', 'content', url);
-  meta('meta[name="description"]', 'content', desc);
-  meta('meta[property="og:description"]', 'content', desc);
-  meta('meta[property="og:title"]', 'content', document.title);
+  // (déjà écrits dans la page générée ; recalculés ici pour l’ancienne adresse ?e=)
+  if (!document.body.dataset.story) {
+    const url = `${SITE_URL}/histoire-${entSlug(e)}.html`;
+    const desc = storyDescription(e, s.headline);
+    const meta = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
+    meta('link[rel="canonical"]', 'href', url);
+    meta('meta[property="og:url"]', 'content', url);
+    meta('meta[name="description"]', 'content', desc);
+    meta('meta[property="og:description"]', 'content', desc);
+    meta('meta[name="twitter:description"]', 'content', desc);
+    meta('meta[property="og:title"]', 'content', document.title);
+    meta('meta[name="twitter:title"]', 'content', document.title);
+  }
 
   document.querySelector('#story-hero').innerHTML = `
     <div class="wrap story-hero-grid">

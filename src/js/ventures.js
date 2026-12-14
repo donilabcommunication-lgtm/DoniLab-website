@@ -1,7 +1,7 @@
 // Entrepreneurs accompagnés : cartes photo + badge logo dans un carrousel (accueil et rapport).
 // Photos provisoires (photo dans data.js), logos provisoires générés ici : remplacez-les par les vrais logos
 // en ajoutant logo: 'img/entrepreneurs/nom.png' dans ENTREPRENEURS (data.js).
-import { ENTREPRENEURS } from './data.js';
+import { ENTREPRENEURS, entSlug } from './data.js';
 import { esc } from './render.js';
 import { REDUCED } from './motion.js';
 
@@ -20,15 +20,16 @@ const mark = (i, cls) => `<svg class="${cls}" viewBox="0 0 48 48" fill="currentC
 const GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 const CHEV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
-export const entSlug = (e) => e.company.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export { entSlug };
 
-export const storyUrl = (e) => `histoire.html?e=${entSlug(e)}`;
+// Chaque histoire a sa propre page (générée au build, voir build/seo.js) : histoire-<slug>.html
+export const storyUrl = (e) => `histoire-${entSlug(e)}.html`;
 
 export const card = (e, i) => `
   <a class="v-card" role="listitem" href="${storyUrl(e)}" aria-label="${esc(e.company)} : lire son histoire" data-cursor="Lire" draggable="false">
     <div class="v-photo tone-${TONES[i % TONES.length]}">
       <img class="v-img" src="${e.photo}" alt="${esc(e.name)}, ${esc(e.company)}" loading="lazy" decoding="async" draggable="false">
-      <span class="v-badge">${e.logo ? `<img src="${e.logo}" alt="">` : `${mark(i, 'v-badge-mark')}<b>${esc(e.company)}</b>`}</span>
+      <span class="v-badge">${e.logo ? `<img src="${e.logo}" alt="Logo ${esc(e.company)}" loading="lazy" decoding="async">` : `${mark(i, 'v-badge-mark')}<b>${esc(e.company)}</b>`}</span>
     </div>
     <div class="v-head"><h3>${esc(e.company)}</h3><span class="v-go">${GO}</span></div>
     <p class="v-text">${esc(e.sector)}, ${esc(e.place)}. ${esc(e.wins[0])}.</p>

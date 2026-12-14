@@ -94,6 +94,22 @@ export const CHANGES = [
 // photo : image d'illustration (Unsplash), à remplacer par une vraie photo de l'entrepreneur
 // Photos réelles (1 à 5) avec noms et entreprises provisoires, à remplacer par les vrais.
 // story : les chiffres et faits viennent des affiches « 10 ans » ; les phrases de contexte ajoutées en déc. 2026 sont du texte de remplissage, à faire relire par chaque entrepreneur.
+// Adresse du site en ligne (balises canonical, aperçus de liens, sitemap). À changer ici et dans
+// build/seo.js, public/robots.txt et les <head> des pages le jour du passage à un nom de domaine.
+export const SITE_URL = 'https://donilab.vercel.app';
+
+// « Kassim SIDIBÉ » → « Kassim Sidibé » (noms écrits en capitales dans ENTREPRENEURS)
+export const properName = (n) => n.split(/(\s+|-)/).map((w) => (w.length > 1 && w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w)).join('');
+
+// Description d'une histoire pour Google et les aperçus de liens (≈ 155 caractères max)
+export const storyDescription = (e, headline = e.headline) => {
+  const d = `${headline || e.company}. ${e.company} (${e.place}), une entreprise accompagnée par Donilab avec ${e.programme || 'ses programmes'}.`;
+  return d.length <= 160 ? d : d.slice(0, 157).replace(/[\s,.:;]+\S*$/, '') + '…';
+};
+
+// Adresse d'une histoire : histoire-<slug>.html (ex. « Kariya Food » → kariya-food)
+export const entSlug = (e) => e.company.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const ENTREPRENEURS = [
   {
     photo: 'img/entrepreneurs/real/photo-4.webp', company: 'Kariya Food', name: 'Ramatou DIAWARA', place: 'Bamako',
